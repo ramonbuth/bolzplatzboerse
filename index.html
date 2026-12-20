@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>BolzplatzBörse – Ruhrgebiet Edition</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Mobile Transfermarkt-App für Amateurfußball im Ruhrgebiet im modernen Glas-Design mit Aurora-Hintergrund. Mit Chat zwischen Spielern und Vereinen, Probetraining-Terminen, Umkreis-Radar der Vereine, Match-Prozenten für Gesuche, Top-Talenten, Merkliste und eigener Spielerkarte mit Wertungen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#05040d;--gl:rgba(26,20,64,.6);--gl2:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);--ink:#f5f3ff;--mute:#a7a3cf;--a:#8b5cf6;--b:#ec4899;--c:#22d3ee;--mint:#34d399;--g:linear-gradient(120deg,#8b5cf6,#ec4899);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1eeff;--gl:rgba(255,255,255,.75);--gl2:rgba(90,60,200,.07);--line:rgba(80,60,160,.16);--ink:#1b1540;--mute:#5f5a8a;--mint:#0f9f6e;--c:#0b88a3}}
+:root[data-theme="light"]{--bg:#f1eeff;--gl:rgba(255,255,255,.75);--gl2:rgba(90,60,200,.07);--line:rgba(80,60,160,.16);--ink:#1b1540;--mute:#5f5a8a;--mint:#0f9f6e;--c:#0b88a3}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(600px 420px at 100% 0,rgba(139,92,246,.25),transparent 70%),radial-gradient(500px 400px at 0 60%,rgba(236,72,153,.14),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+.app{max-width:480px;margin:0 auto;padding-bottom:130px;min-height:100vh}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;background:var(--gl);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{display:block;width:48px;height:48px;border-radius:14px;flex:none;box-shadow:0 0 22px rgba(139,92,246,.55)}
+.brand{flex:1;min-width:0;line-height:1.1}.brand b{display:block;font:800 22px/1.1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.4px;white-space:nowrap}.brand b span{color:#b794f6}.brand small{display:block;font-size:10px;letter-spacing:1.4px;color:var(--mute);font-weight:600;text-transform:uppercase;margin-top:4px}
+.pill{order:3;flex:1 1 100%;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--gl2);color:var(--ink);padding:7px 13px;border-radius:30px;font:600 14px inherit;cursor:pointer;white-space:nowrap}
+.bell{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--gl2);display:grid;place-items:center;position:relative;cursor:pointer;color:var(--ink);flex:none}
+.bell i,.nb{position:absolute;background:var(--b);border-radius:50%;box-shadow:0 0 10px var(--b)}
+.bell i{top:8px;right:9px;width:9px;height:9px}.bell i[hidden]{display:none}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding:18px 16px}
+h2{font:800 24px/1.2 Unbounded,sans-serif;margin:6px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:30px;padding:24px 22px;background:#120b30;color:#f5f3ff;margin-bottom:18px}
+.aur{position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,rgba(139,92,246,.75),transparent 40%),radial-gradient(circle at 75% 60%,rgba(236,72,153,.6),transparent 38%),radial-gradient(circle at 50% 90%,rgba(34,211,238,.4),transparent 35%);animation:au 14s ease-in-out infinite alternate}
+@keyframes au{to{transform:translate(8%,6%) rotate(12deg) scale(1.1)}}
+.hero>*:not(.aur){position:relative}
+.live{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;background:rgba(0,0,0,.3)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.hero h1{font:800 34px/1.1 Unbounded,sans-serif;margin:18px 0 10px}
+.hero p{color:#d9d3f7;margin:0 0 16px}
+.hs{display:flex;gap:18px;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
+.hs div{font-size:12px;color:#d9d3f7}.hs b{display:block;font:800 24px Unbounded,sans-serif;color:#fff}
+.btn{font:700 15px inherit;border:1px solid var(--line);border-radius:16px;padding:13px 18px;cursor:pointer;background:rgba(255,255,255,.12);color:inherit}
+.btn.pr{background:var(--g);border:0;color:#fff;box-shadow:0 8px 26px rgba(236,72,153,.4)}.btn.w{width:100%}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.tile{border:1px solid var(--line);background:var(--gl);backdrop-filter:blur(12px);border-radius:20px;padding:16px 6px;text-align:center;cursor:pointer;color:var(--ink);font:inherit}
+.tile .e{font-size:28px;display:block}.tile b{display:block}.tile span{color:var(--mute);font-size:13px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
+.sec h3{margin:0;font:800 16px Unbounded,sans-serif}.sec a{color:var(--c);font-weight:600;font-size:14px}
+.car{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 14px;scroll-snap-type:x mandatory}
+.pc{flex:none;width:150px;scroll-snap-align:start;border-radius:20px;padding:12px;color:#1a1200;background:linear-gradient(150deg,#fff0b0,#e8ae2c 55%,#9c6a08);cursor:pointer;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(232,174,44,.25)}
+.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-100%);animation:sh 5s ease-in-out infinite}
+@keyframes sh{60%,100%{transform:translateX(100%)}}
+.pc strong{font:800 34px/1 Unbounded,sans-serif}.pc em{float:right;font:800 14px Unbounded,sans-serif;font-style:normal;background:rgba(0,0,0,.18);border-radius:7px;padding:3px 7px}
+.pc b{display:block;margin:12px 0 2px;font-weight:700;line-height:1.2}.pc small{display:block;opacity:.75}
+.ad{display:grid;grid-template-columns:52px 1fr;gap:12px;border:1px solid var(--line);background:var(--gl);backdrop-filter:blur(12px);border-radius:24px;padding:16px;margin-bottom:12px}
+.ring{--p:80;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--mint) calc(var(--p)*1%),var(--gl2) 0);display:grid;place-items:center;position:relative;flex:none}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+.ring b{position:relative;font:800 13px Unbounded,sans-serif}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tg{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:9px;padding:4px 9px;border:1px solid var(--line);background:var(--gl2);color:var(--a)}
+.tg.c{color:var(--c);text-transform:none;font-size:12px}.ago{margin-left:auto;color:var(--mute);font-size:13px}
+.ad h4{font-size:17px;line-height:1.3;margin:8px 0 4px;font-weight:700}
+.ad p{margin:0 0 10px;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ft{display:flex;align-items:center;gap:8px}.ft div{flex:1;font-size:13px;color:var(--mute)}.ft b{color:var(--ink)}
+.kb{background:var(--g);color:#fff;border:0;border-radius:13px;padding:10px 16px;font:700 14px inherit;cursor:pointer}
+.hb{background:none;border:1px solid var(--line);border-radius:13px;width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--mute)}.hb[aria-pressed="true"]{color:var(--b);border-color:var(--b)}
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--gl);border-radius:18px;padding:0 16px;margin-bottom:12px;color:var(--mute)}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:16px inherit;padding:15px 0;outline:0;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.chip{font:600 15px inherit;border:1px solid var(--line);background:var(--gl);color:var(--ink);border-radius:30px;padding:9px 18px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--g);border:0;color:#fff}
+.rad{border:1px solid var(--line);border-radius:30px;background:var(--gl);padding:8px;margin-bottom:16px}
+.rad svg{width:100%;height:auto;display:block;stroke-width:1}
+.sw{transform-origin:160px 160px;animation:sp 5s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pu{animation:pl 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{from{transform:scale(.6);opacity:.8}to{transform:scale(1.8);opacity:0}}
+.club{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--gl);border-radius:22px;padding:14px;margin-bottom:10px}
+.cr{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font:800 14px Unbounded,sans-serif;color:#fff;flex:none}
+.club .i{flex:1;min-width:0}.club b{display:block;font-weight:700}.club .l{color:var(--a);font-weight:600;font-size:14px}.club small{display:block;color:var(--mute);font-size:13px}.club .su{color:var(--mint);font-weight:600;font-size:13px}
+.ib{border:1px solid var(--line);background:var(--gl2);color:var(--ink);border-radius:13px;padding:10px 14px;font:700 14px inherit;cursor:pointer}
+.cv{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--gl);border-radius:22px;padding:14px;margin-bottom:10px;cursor:pointer;color:var(--ink);font:inherit}
+.cv .i{flex:1;min-width:0}.cv b{display:flex;justify-content:space-between}.cv b small{color:var(--mute);font-weight:500}
+.cv .lm{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.un{background:var(--b);color:#fff;border-radius:20px;font:700 12px inherit;padding:2px 8px;box-shadow:0 0 12px var(--b)}
+#th{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+#th[hidden]{display:none}
+.th-h{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--gl);max-width:480px;width:100%;margin:0 auto}
+#ml{flex:1;overflow-y:auto;padding:16px;max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.m{max-width:80%;padding:10px 14px;border-radius:20px;font-size:15px;line-height:1.4}
+.m small{display:block;font-size:11px;opacity:.6;margin-top:2px;text-align:right}
+.m.t{align-self:flex-start;background:var(--gl2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.m{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:6px}
+.ev{display:grid;gap:2px;min-width:190px}.ev span{opacity:.9}.ev em{font-style:normal;font-weight:700;font-size:13px}.ev em.ok{color:#a7ffd9}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mute);animation:db 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes db{50%{transform:translateY(-4px)}}
+.qr{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;max-width:480px;width:100%;margin:0 auto}
+.qr button{flex:none;font:600 13px inherit;border:1px solid var(--line);background:var(--gl2);color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer}
+.evp{max-width:480px;width:100%;margin:0 auto;padding:10px 16px;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;border-top:1px solid var(--line)}
+.evp[hidden]{display:none}
+.ib2{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));max-width:480px;width:100%;margin:0 auto}
+.ib2 input{flex:1}.ib2 button{width:46px;border-radius:15px;border:1px solid var(--line);background:var(--gl2);color:var(--ink);font-size:20px;cursor:pointer}
+.ib2 .sd{background:var(--g);border:0;color:#fff}
+.me{position:relative;border-radius:30px;padding:22px;color:#1a1200;background:linear-gradient(150deg,#fff0b0,#e8ae2c 55%,#9c6a08);margin-bottom:16px;overflow:hidden;box-shadow:0 14px 40px rgba(232,174,44,.25)}
+.me::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-100%);animation:sh 6s ease-in-out infinite}
+.me strong{font:800 64px/1 Unbounded,sans-serif}.me em{font:800 20px Unbounded,sans-serif;font-style:normal;margin-left:10px;background:rgba(0,0,0,.18);padding:3px 10px;border-radius:9px}
+.me h2{margin:14px 0 2px;font-size:22px}.me p{margin:0 0 10px;opacity:.75}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;font:800 17px Unbounded,sans-serif;border-top:2px solid rgba(0,0,0,.2);padding-top:12px}
+.sts span{font:600 12px "Plus Jakarta Sans";opacity:.7;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stats div{border:1px solid var(--line);background:var(--gl);border-radius:18px;padding:14px 4px;text-align:center;color:var(--mute);font-size:13px}
+.stats b{display:block;font:800 24px Unbounded,sans-serif;color:var(--ink)}
+.sb{border:1px solid var(--line);background:var(--gl);border-radius:24px;padding:18px 20px;margin-bottom:16px}
+.sb h3{margin:0 0 6px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--a)}
+.sb div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute)}.sb div:last-child{border:0}.sb b{color:var(--ink);text-align:right}
+.bd{display:flex;gap:8px;flex-wrap:wrap}.bd span{border:1px solid var(--line);background:var(--gl2);border-radius:30px;padding:6px 14px;font-size:14px;font-weight:600}
+.bar{height:8px;border-radius:8px;background:var(--gl2);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--g)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:456px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:8px 4px;border:1px solid var(--line);border-radius:30px;background:var(--gl);backdrop-filter:blur(22px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+nav button{background:none;border:0;color:var(--mute);font:600 12px inherit;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:6px 0;position:relative}
+nav button[aria-current="page"]{color:var(--ink)}nav button[aria-current="page"] svg{color:var(--b);filter:drop-shadow(0 0 8px var(--b))}
+nav .fab span{width:58px;height:58px;border-radius:20px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:34px;margin-top:-32px;box-shadow:0 8px 26px rgba(236,72,153,.55)}
+.nb{top:0;right:24%;width:auto;min-width:18px;height:18px;font:700 11px/18px inherit;color:#fff;padding:0 5px;border-radius:9px}.nb[hidden]{display:none}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+dialog{border:1px solid var(--line);border-radius:26px;padding:22px;width:min(94vw,440px);background:var(--bg);color:var(--ink);max-height:88vh}
+dialog::backdrop{background:rgba(4,2,16,.75);backdrop-filter:blur(6px)}
+dialog h3{margin:0 0 10px;font:800 20px Unbounded,sans-serif}dialog p{color:var(--mute);margin:6px 0}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 3px;font-weight:600}
+input,select,textarea{width:100%;font:16px inherit;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--gl2);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:10px;margin-top:16px}.acts .btn{flex:1;padding:13px}.acts .btn:not(.pr){background:var(--gl2);color:var(--ink)}
+.nt{padding:12px 0;border-bottom:1px solid var(--line)}.nt small{color:var(--mute);display:block}
+.rb{display:grid;grid-template-columns:40px 1fr 30px;gap:8px;align-items:center;font-size:13px;color:var(--mute)}.rb input{padding:0}
+.empty{border:1px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--mute)}
+.sw2{border:1px solid var(--line);border-radius:30px;padding:6px 14px;font:600 14px inherit;background:var(--gl2);color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.aur,.sw,.pu,.pc::after,.me::after,.dots i{animation:none}*{transition:none!important}}
+#au{position:fixed;inset:0;z-index:50;overflow-y:auto;background:radial-gradient(500px 360px at 80% 0,rgba(139,92,246,.35),transparent 70%),radial-gradient(420px 320px at 0 90%,rgba(236,72,153,.2),transparent 70%),var(--bg);padding:calc(24px + env(safe-area-inset-top,0px)) 16px 40px}#au[hidden]{display:none}.aw{max-width:420px;margin:0 auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--gl2);border:1px solid var(--line);padding:5px;border-radius:16px;margin-bottom:6px}.seg button{border:0;background:none;color:var(--ink);font:700 15px inherit;padding:11px;border-radius:12px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--g);color:#fff}
+.er{color:#ff7b8a;min-height:22px;margin:8px 0 6px;font-size:14px}.lk{display:block;color:var(--c);margin:10px 0 0;cursor:pointer;font-size:14px;text-align:right}.or{display:flex;align-items:center;gap:10px;color:var(--mute);margin:16px 0;font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+label.ck{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:500;margin-top:14px}.ck input{width:auto}
+#ts{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-160%);z-index:60;max-width:92vw;background:var(--gl);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);transition:transform .3s}#ts.on{transform:translate(-50%,0)}
+#tz{position:fixed;inset:0;z-index:30;background:var(--bg);padding-top:env(safe-area-inset-top,0px);overflow-y:auto}#tz[hidden]{display:none}.tzw{max-width:480px;margin:0 auto;padding:14px 16px 40px}
+.vf{color:var(--c);font-size:13px}.rt{color:#fbbf24!important}.ad.bo{border-color:#fbbf24;box-shadow:0 0 26px rgba(251,191,36,.25)}.tg.bt{color:#fbbf24;text-transform:none;font-size:12px}.tg.vt{color:var(--c);text-transform:none;font-size:12px}
+.rtb{margin-top:6px;border:0;border-radius:10px;padding:6px 10px;font:700 12px inherit;background:rgba(255,255,255,.22);color:#fff;cursor:pointer}
+.stars{display:flex;gap:6px;margin:10px 0}.st{background:none;border:0;font-size:34px;color:#fbbf24;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<img class="logo" alt="BolzplatzBörse Logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAASFBMVEX////+/v7+/v37+/va2tu9lP2umdS4kPy2j/iUeb8oJi8PDhQNDBIMDBENCxMNCxINCxENCxAMCxIMCxELCxEMCxAJCAwBAQPDqI68AAAH2ElEQVR42rWaiXrjKAyA8RHHGDqmZcDv/6YriVMYO2m+We22TTOJftANjbAgxthawq/GGG1M/t5IfGV6Q3m2faHguhkmSgbYWj883b6Yvy0DzCtAoGi+fuM8EvJe7BVBlP2+AbAZ4NR2aN0S2C7fBhR32AqgF3k4dSb8BmBN+dKc8OOcfEjna8I1wN5JHRtFy+6MfDzkdqhL40dziVv15ipMrFXysT4WIOwvAK9Xb9tUoTdr+XiujxVdbXLi9EzUKtXvCgCe6/MRXd0Q7BXAGP+ugImegHjIv+BqnsP1L6LR7+S7guoDQR2qBZxMlC3slseb8nwmArq6iotuLSoA2HkWev+VPAsBXK1+LkpArEUM8PylrI9HqBs9gjA8Hj8BgGAw9QmCl8JPAUDwXmd//g8ACKaNCP0oKibyHwPQD1XOX2XyhzugWNW9cv9vACHbuh2lBVyYiCVAkwek33rl9T3AXADW9T6T0fxY8Y6tSxBVaPVN9Hisy00tCu5V7pATqxiG7yBXwRaAbWuDpvLtQIxLYrBlVqXo0IsQs8qBei52KRMaAJaZwztjvnMlw15gCLBm9x7bLKZJyNhB8ySijX4FgNUp/QNNOJYUHQHYMkMGg3tJ/zBMI7w66A3rQBHN2MScDMuLZs1dMc1f1DLRgMcX6J9Q/zCJJQIquQU81xgZpJiZ12ls+mtwrxhQ/zCO6OcWYG4AUMH2+I9kFmZgGFvQvV4tYhoHEvKCMWwTwvChpPZBstB5dASnAwDd+/drzvoBMGvXA5jXAHiTUgGgjVK7cysUaGWVl2T/hNjCFmKwwf9tw/EdAKlV6ji0Ko/UBvpBj/PzkAmT2HKkxljKPrgEmKR02zws71v58Mg7shrEkKgAp1S4q6YFgEoxVaEkq/TI03bsl1NzJgRAHQxvACytEpRCqg5gdznhI7EEa8OQeiwVYCmJY16W6wj4GysBRYkL6gAxE8ECXXYA9h3AMwBypoIzZ3/I4FN4iqonc0Iy0U1HO+9A+2zkaVgAMMZfgIBT6QnAp9/XgMoEYJej/o1KTx+Q0000p6aTk7XfpnEsa/ZbSt1xorSqfTAOWwHoHsCcAPR+1Bj9ShGFVhpDAzB8h4qyY9/1rjuAXphqXDLFqIAY9U55e1CkDpgNkAzazwUQLLTvp3J9kwewZDlPlFu4+vADmTOdATHGhrGqFKj/VwCr3eE3uSTFaPhDLTApwijheAyg1/f9FtBJNA1d2eMXFM5gKqhD4TltMQbiBtDpXu0JEDHvhOkGtoDOFdN5nMj2UO62FAOVB/ZWXpnoD4a5mJbNcVOA0cBcEn5OKWjRQPtLwGkH4EM0y0TOjACIdo/ewDEihRAGGYRo0WwKoD5kn3eAGkbUmSrGiH4mLBgrbmscZxkbRFAcfxoE5H5Jtygc4KNh0L7JRmiL/DQE8BiqFIRWBSgmMrY6O593EAsN5uixQTajQLT70ANgY9EHtK09Tk19HwSKP5uIyvMYbERCFsKF0yCU9yWSkYp2CFZh+ZXY2cnFRl7OJNLlfUHgpIaGYeSx0zML5TxIfjgBoBRhaYNe43S6pgClsdzhZBf3iAQZK8XZRN3hN+YBbQGXB8kVJD/Hq+kYalHr5NJ+TtM1ztZaoUNhAwpaQRT/fdC4TsW5Khb4KqvNGWC6ADqYwkBH9XrAVjMFJ2MU4eMpTFmqqdf7e4CV1m+hL2ERhVpqMdFARvgPaVS4rWVjBU4F+pQH1WVlAayPJ71f+W+HR5hD+aWqRd/4TBwg6p45lIJ6Dwijv8XVK2cgUlSuaqmxwJPxepANRluwkekByiGw6JcL2Qks5YKFKJUnOO7lww4HxEg1PR9kQDg5wgrhrUseT2VMZPCu9NVV9ml2JEDKB9Fc2GOirXTjCu0dzD4uYTyFKQQ7DCYydMuj0q/59MsB8WrZ8OscOrqga2FlIgLQmZhnCr/7ekRv5vcAKBVJMPUEAP0e9Yez71KO73DqUM7B9/q4rTU/gSx9HyQdO5hI/vHUiXHjDBDubfl1jWZBWmVaOaPxy2u/SOf/6DRRnwBsDITNuIOf0QKAHQIZwCm0j7Lp7NsD0FVFuCUGn8hyyKS+g+WLn5PL9T+Z4AAj4wQU3oaAy9tmjWFVrx/044VIlDAdtQCrf0L4xGFqmOYbwZyo9GNrPvLoFb6EYR3T2eTeJOJOhonpL5Uiz3e6AtB33ejHtnUp48AFi+luWgBLNF0OZB9IvYHogwagcQ4aP9dfDY89AJaVRZw2/r7+uW4GWjcATByv5s/tQ7dFzejbAAwV0M+2EM7NZJmgOs1FvB+E1P89YYz6WQS1gNBgdb4h+8Xq490FNw5l8wnw20CF8XQa8UDom2a/h2oRyzUrZpxwl2ikm86b6tCd002nHyRCCSZxLxN2UDiGXqhvmn52RD7NYGzfCwxIh1HtUF1N192/1Sv/FcKVTjN3Akd/pai79/VfAHK4UvbfyuXao6OF7QJSuPZbZvPn1zv97ADCvB3DtQdgK4oTinkFsBfBNN4Cwk182obWZwI7o7WKiPASsGcz6Zaga0BvGxiu5RqRDSw632m9A+CfXKj34NX5Tz+2ujhmgI4TqkTrOwLCVfdnLh3v5Pb7QNqFbQFclVaXH+oIgFehKtjlPh04W02Xn4LQ7AMv+96NVsEOUKaJJm4ywz4GcfqrRX8H/wE/dLlrGWv5dwAAAABJRU5ErkJggg==">
+<div class="brand"><b>Bolzplatz<span>Börse</span></b><small>Ruhrgebiet Edition</small></div>
+<button class="pill" data-a="loc"><svg style="width:17px;height:17px" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg><span id="city"></span></button>
+<button class="bell" data-a="bell" aria-label="Mitteilungen"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg><i id="bd"></i></button>
+</header>
+<main>
+<section id="v0">
+<div class="hero"><div class="aur"></div><span class="live">Wintertransferphase live</span><h1>Finde dein<br>nächstes Team.</h1><p>Chatte direkt mit Vereinen, vereinbare Probetrainings und werde gefunden.</p>
+<div class="row2"><button class="btn pr" data-a="tile" data-v="Alle">Gesuche ansehen</button><button class="btn" data-a="new">+ Inserieren</button></div>
+<div class="hs" id="hs"></div></div>
+<div class="tiles" id="tiles"></div>
+<div class="sec"><h3>Top-Talente</h3><a>Wechselbereit</a></div>
+<div class="car" id="car"></div>
+<div class="sec"><h3>Gesuche</h3></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="qa" type="search" placeholder="Liga, Position, Stadt…"></label>
+<div class="chips" id="chips"></div>
+<div id="ads"></div>
+</section>
+<section id="v1" hidden>
+<h2>Vereine im <span class="gt">Radar</span></h2><p class="sub" id="vsub"></p>
+<div class="rad" id="rad"></div>
+<div id="clubs"></div>
+<button class="btn w" data-a="newclub" style="margin-top:6px">+ Meinen Verein eintragen</button>
+</section>
+<section id="v2" hidden>
+<h2>Nachrichten</h2><p class="sub">Deine Chats mit Vereinen und Spielern</p>
+<div id="inbox"></div>
+</section>
+<section id="v3" hidden>
+<div class="me" id="me"></div>
+<div class="stats" id="pst"></div>
+<div class="sb" id="stb"></div>
+<div class="sb"><h3>Erfolge</h3><div class="bd" id="bg" style="display:flex;border:0;padding:6px 0 0"></div><label style="margin-top:14px">Profil zu <span id="pcn"></span> % vollständig</label><div class="bar"><i id="pcb"></i></div></div>
+<div class="sb" id="hl"></div><div class="sb" id="set"></div><button class="btn w" data-a="tz" style="margin-bottom:10px">📅 Termine &amp; Kader</button>
+<div class="sb" id="acc"></div>
+<div class="row2" style="margin-bottom:10px"><button class="sw2" data-a="rd" id="rd"></button></div>
+<button class="btn pr w" data-a="pubp">Eigenes Spieler-Gesuch veröffentlichen</button>
+<button class="btn w" data-a="edit" style="margin-top:10px">Profil bearbeiten</button>
+</section>
+</main>
+<nav><div id="nv"></div></nav>
+</div>
+<div id="th" hidden>
+<div class="th-h"><button class="ib" data-a="back" aria-label="Zurück">←</button><div class="cr" id="thc" style="width:42px;height:42px;border-radius:14px"></div><div style="flex:1"><b id="thn"></b><div style="font-size:12px;color:var(--mint)">● online</div></div></div>
+<div id="ml"></div>
+<div class="qr" id="qr"></div>
+<div class="evp" id="evp" hidden><select id="dy"></select><select id="tm"><option>18:00</option><option>18:30</option><option selected>19:00</option><option>19:30</option></select><button class="kb" data-a="evs">Senden</button></div>
+<div class="ib2"><button data-a="evp" aria-label="Probetraining vorschlagen">📅</button><input id="mi" placeholder="Nachricht schreiben…" aria-label="Nachricht"><button class="sd" data-a="send" aria-label="Senden">➤</button></div>
+</div>
+<div id="au" hidden><div class="aw"><img id="alg" class="logo" style="width:76px;height:76px;border-radius:22px;margin:0 auto 14px" alt=""><h2 style="text-align:center">Willkommen bei Bolzplatz<span class="gt">Börse</span></h2><p class="sub" id="aum" style="text-align:center">Finde dein nächstes Team im Ruhrgebiet.</p><div id="aub"></div></div></div>
+<div id="tz" hidden><div class="tzw" id="tzc"></div></div>
+<div id="ts" role="status"></div>
+<dialog id="dd"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== KONFIGURATION: hier die Werte aus Supabase eintragen (Project Settings, API) =====
+   URL: Projekt-URL, z. B. https://abcdefgh.supabase.co
+   KEY: öffentlicher Schlüssel (anon oder publishable). NIEMALS den geheimen service_role-Schlüssel eintragen. */
+var CFG={URL:"https://yjzimvjhfwmnugmidrzx.supabase.co",KEY:"sb_publishable_AuVwGIfqq5KCB46Nb-ixkQ_Ygg2_u9m"};
+/* ===== ENDE KONFIGURATION ===== */
+var CITY={"Castrop-Rauxel":[51.56,7.31],"Herne":[51.54,7.22],"Dortmund":[51.51,7.47],"Bochum":[51.48,7.22],"Recklinghausen":[51.61,7.2],"Waltrop":[51.62,7.4]};
+var CAT=["Torwart","Abwehr","Mittelfeld","Sturm","Trainer"],LG=["Kreisliga C","Kreisliga B","Kreisliga A","Bezirksliga","Landesliga","Westfalenliga"],COL=["#7c3aed","#c026d3","#4f46e5","#2563eb","#db2777","#0891b2"],ST=["TEM","SCH","PAS","DRI","ABW","PHY"];
+var ADS=[
+["v","Torwart","SG Rauxel 04 sucht spielstarken Torwart","Für den Kampf um den Klassenerhalt suchen wir ab sofort einen erfahrenen Keeper. Training Di und Do abends, Aufwandsentschädigung möglich.","Bezirksliga","Castrop-Rauxel","vor 18 Min.","SG Rauxel 04"],
+["v","Sturm","SV Ickern II sucht Mittelstürmer (9er)","Ambitionierte Zweitvertretung sucht treffsicheren Stürmer mit Tempo und Abschlussstärke. Super Kameradschaft.","Kreisliga A","Castrop-Rauxel","vor 1 Std.","SV Ickern II"],
+["v","Mittelfeld","VfB Henrichenburg sucht Sechser","Spielstarker Mittelfeldmotor gesucht. Wir bieten einen Platz in der Startelf und moderne Trainingsbedingungen.","Kreisliga A","Waltrop","vor 2 Std.","VfB Henrichenburg"],
+["v","Trainer","FC Ruhrblick sucht Co-Trainer","Für die erste Mannschaft suchen wir Unterstützung im Trainerteam. Lizenz von Vorteil, Motivation Pflicht.","Landesliga","Bochum","vor 4 Std.","FC Ruhrblick"],
+["v","Abwehr","TuS Bladenhorst sucht Linksverteidiger","Laufstarker Außenverteidiger gesucht. Wir spielen modernen Fußball mit hohem Pressing.","Kreisliga B","Herne","vor 6 Std.","TuS Bladenhorst"],
+["s","Torwart","Keeper, 34, sucht Team in der Nähe","Erfahrener Torwart mit Kapitänsbinde, zuverlässig bei Training und Spiel. Ablösefrei.","Kreisliga B","Dortmund","gestern","Privat"],
+["v","Sturm","BSV Emscher sucht Flügelspieler","Schnelle Außen für unser Umschaltspiel gesucht. Fahrtkosten werden erstattet.","Kreisliga C","Recklinghausen","gestern","BSV Emscher"]
+].map(function(a,i){return{id:i+1,k:a[0],c:a[1],t:a[2],x:a[3],l:a[4],o:a[5],a:a[6],v:a[7]}});
+var CL=[["SG Rauxel 04","Bezirksliga Staffel 9","Castrop-Rauxel","Torwart, RA"],["SV Ickern II","Kreisliga A","Castrop-Rauxel","Sturm, IV"],["VfB Henrichenburg","Kreisliga A","Waltrop","6er, Torwart"],["TuS Bladenhorst","Kreisliga B","Herne","LV, Mittelfeld"],["FC Ruhrblick","Landesliga","Bochum","Flügel, Co-Trainer"],["BSV Emscher","Kreisliga C","Recklinghausen","Alle Positionen"]].map(function(c,i){return{id:i+1,n:c[0],l:c[1],o:c[2],s:c[3],col:COL[i],rt:[[4.6,23],[4.2,11],[4.8,31],[3.9,8],[4.4,17],[0,0]][i],v:i!==5}});
+var TAL=[["Jonas K.","ST",23,"Marburg","Kreisliga A",[88,82,64,79,34,72]],["Emre K.","OM",20,"Dortmund","Kreisliga A",[90,68,72,85,36,58]],["Lena H.","ZM",21,"Bochum","Kreisliga B",[70,58,83,76,64,62]],["Mehmet A.","IV",29,"Herne","Bezirksliga",[62,40,66,52,84,86]],["Paul V.","TW",24,"Recklinghausen","Bezirksliga",[55,32,64,50,85,70]],["Luca F.","OM",25,"Bochum","Landesliga",[86,74,80,88,40,60]]].map(function(t,i){return{id:i+1,n:t[0],pos:t[1],age:t[2],o:t[3],l:t[4],st:t[5]}});
+var P={name:"Max Mustermann",pos:"Zentrales Mittelfeld",cat:"Mittelfeld",fuss:"Beidfüßig",ready:true,sp:24,to:7,as:11,last:"Kreisliga A Herren",wish:"Kreisliga A",age:26,rad:15,st:[72,66,81,74,68,70]};
+var S={city:"Castrop-Rauxel",view:0,chip:"Alle",fav:[],mine:[],th:null,typ:null};
+var CV=[{id:1,n:"SG Rauxel 04",unread:1,msgs:[{f:"t",t:"Hallo, wir haben dein Profil gesehen. Hast du Lust auf ein Probetraining?",h:"21:14"}]},{id:2,n:"TuS Bladenhorst",unread:0,msgs:[{f:"m",t:"Hi, ist die Stelle als Linksverteidiger noch frei?",h:"Gestern"},{f:"t",t:"Ja, wir freuen uns über jede Bewerbung. Training ist Mo und Mi um 19 Uhr.",h:"Gestern"}]}];
+S.ev=[];var KD=[],HL=[],RT={},NF=[],AL=true;
+try{var s=JSON.parse(localStorage.getItem("am2")||"null");if(s){S.city=s.city;S.mine=s.mine||[];S.fav=s.fav||[];P=s.P||P;CV=s.CV||CV;S.ev=s.ev||[];KD=s.KD||[];HL=s.HL||[];RT=s.RT||{};NF=s.NF||[];AL=s.AL!==false}}catch(e){}
+if(!s||!s.KD){var d1=new Date(),d2=new Date();d1.setDate(d1.getDate()+2);d2.setDate(d2.getDate()+5);S.ev=[{id:1,t:"Training SG Rauxel 04",d:iso(d1),h:"19:00",k:"Training",o:"Sportplatz Rauxel"},{id:2,t:"Auswärtsspiel in Herne",d:iso(d2),h:"15:00",k:"Spiel",o:"Herne"}];KD=[["Tobias B.","Torwart"],["Mehmet A.","Abwehr"],["Niklas B.","Abwehr"],["Jana W.","Abwehr"],["Sven R.","Mittelfeld"],["Lena H.","Mittelfeld"],["Emre K.","Mittelfeld"],["Jonas K.","Sturm"]].map(function(p,i){return{id:i+1,n:p[0],pos:p[1]}})}
+function save(){try{localStorage.setItem("am2",JSON.stringify({city:S.city,mine:S.mine,fav:S.fav,P:P,CV:CV,ev:S.ev,KD:KD,HL:HL,RT:RT,NF:NF,AL:AL}))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ini(n){return esc(String(n).split(" ").filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase())}
+function col(n){var h=0;for(var i=0;i<n.length;i++)h+=n.charCodeAt(i);return COL[h%COL.length]}
+function now(){return new Date().toTimeString().slice(0,5)}
+function km(o){var a=CITY[S.city],b=CITY[o]||a,dy=(a[0]-b[0])*111,dx=(a[1]-b[1])*111*Math.cos(a[0]*Math.PI/180);return Math.max(1,Math.round(Math.hypot(dx,dy)))}
+var REAL=[],USR=null,sb=null,CL0=CL.slice(),POSN={Torwart:"Torwart",Abwehr:"Abwehr",Mittelfeld:"Zentrales Mittelfeld",Sturm:"Stürmer",Trainer:"Trainer"};
+function all(){return REAL.length?REAL:ADS}
+function ovr(st){return Math.round(st.reduce(function(a,b){return a+b},0)/6)}
+function mt(a){var dl=Math.abs(LG.indexOf(a.l)-LG.indexOf(P.wish));return Math.max(12,Math.min(99,Math.round((a.c===P.cat?50:a.c==="Trainer"?8:20)+(dl===0?30:dl===1?20:dl===2?10:3)+Math.max(0,20-km(a.o)*.8))))}
+function adCard(a){var m=mt(a);return '<div class="ad'+(a.boost?' bo':'')+'"><div class="ring" style="--p:'+m+'"><b>'+m+'</b></div><div><div class="tags"><span class="tg">'+(a.k==="v"?"Verein sucht":"Spieler sucht")+'</span><span class="tg c">'+esc(a.c)+'</span>'+(a.rid?'':'<span class="tg">Beispiel</span>')+(a.boost?'<span class="tg bt">⚡ Hervorgehoben</span>':'')+(vf(a.v)?'<span class="tg vt">✓ Verifiziert</span>':'')+'<span class="ago">'+a.a+'</span></div><h4>'+esc(a.t)+'</h4><p>'+esc(a.x)+'</p><div class="ft"><div><b>'+esc(a.l)+'</b> · '+esc(a.o)+' ('+km(a.o)+' km)</div><button class="hb" data-a="fav" data-v="'+a.id+'" aria-pressed="'+(S.fav.indexOf(a.id)>-1)+'" aria-label="Merken">'+(S.fav.indexOf(a.id)>-1?"♥":"♡")+'</button>'+(a.mine?'<button class="kb" data-a="delad" data-v="'+a.id+'">Löschen</button>':'<button class="kb" data-a="chatad" data-v="'+a.id+'">Chat</button>')+'</div></div></div>'}
+function unread(){return CV.reduce(function(s,c){return s+c.unread},0)}
+function home(){var A=all(),n=function(c){return A.filter(function(a){return a.c===c}).length};
+ $("hs").innerHTML=[[A.length,"Gesuche"],[CL.length,"Vereine"],[TAL.length,"Talente"]].map(function(x){return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join("");
+ $("tiles").innerHTML=[["🧤","Torwart",n("Torwart"),"Torwart"],["⚡","Offensiv",n("Sturm"),"Sturm"],["📋","Trainer",n("Trainer"),"Trainer"]].map(function(t){return '<button class="tile" data-a="tile" data-v="'+t[3]+'"><span class="e">'+t[0]+'</span><b>'+t[1]+'</b><span>'+t[2]+' aktiv</span></button>'}).join("");
+ $("car").innerHTML=TAL.map(function(t){return '<div class="pc" data-a="tal" data-v="'+t.id+'"><strong>'+ovr(t.st)+'</strong><em>'+t.pos+'</em><b>'+t.n+'</b><small>'+t.age+' J. · '+t.o+'</small><small>'+t.l+'</small></div>'}).join("")}
+function ads(){var q=$("qa").value.toLowerCase();var r=all().filter(function(a){var h=(a.t+a.x+a.l+a.o+a.c).toLowerCase().indexOf(q)>-1;
+  if(S.chip==="Merkliste")return S.fav.indexOf(a.id)>-1&&h;if(S.chip==="Umkreis")return km(a.o)<=P.rad&&h;return(S.chip==="Alle"||a.c===S.chip)&&h}).sort(function(a,b){return(b.boost?1000:0)+mt(b)-(a.boost?1000:0)-mt(a)});
+ $("chips").innerHTML=["Alle"].concat(CAT,["Merkliste","Umkreis"]).map(function(c){return '<button class="chip" data-a="chip" data-v="'+c+'" aria-pressed="'+(S.chip===c)+'">'+(c==="Umkreis"?"Bis "+P.rad+" km":c==="Merkliste"?"♥ Merkliste":c)+'</button>'}).join("");
+ $("ads").innerHTML=r.length?r.map(adCard).join(""):'<div class="empty">Keine Gesuche gefunden. Ändere den Filter oder erstelle ein eigenes Inserat.</div>'}
+function clubs(){$("vsub").textContent="Alle Klubs im Umkreis von "+S.city+". Tippe auf einen Punkt.";
+ var a=CITY[S.city],R=140,dots=CL.map(function(k,i){var b=CITY[k.o]||a,dy=(b[0]-a[0])*111,dx=(b[1]-a[1])*111*Math.cos(a[0]*Math.PI/180),d=Math.hypot(dx,dy),g=Math.atan2(dx,dy);if(d<5){d=7+i*2;g=i*1.9}
+  var r=R*Math.min(1,Math.sqrt(d/50)),x=160+r*Math.sin(g),y=160-r*Math.cos(g);return '<g data-a="club" data-v="'+k.id+'" style="cursor:pointer"><circle class="pu" cx="'+x+'" cy="'+y+'" r="13" fill="'+k.col+'" stroke="none"/><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+k.col+'" stroke="#fff" stroke-width="1.5"/><text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" stroke="none">'+ini(k.n)+'</text></g>'}).join("");
+ var rings=[10,25,50].map(function(d){var r=R*Math.sqrt(d/50);return '<circle cx="160" cy="160" r="'+r+'" fill="none" stroke="var(--line)"/><text x="162" y="'+(160-r+11)+'" font-size="9" fill="var(--mute)" stroke="none">'+d+' km</text>'}).join("");
+ $("rad").innerHTML='<svg viewBox="0 0 320 320" role="img" aria-label="Radar der Vereine"><defs><radialGradient id="rg"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".3"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".02"/></radialGradient><linearGradient id="sg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".5"/></linearGradient></defs><circle cx="160" cy="160" r="150" fill="url(#rg)" stroke="none"/>'+rings+'<path d="M160 10V310M10 160H310" stroke="var(--line)"/><g class="sw"><path d="M160 160L160 12A148 148 0 0 1 258 49Z" fill="url(#sg)" stroke="none"/></g><circle cx="160" cy="160" r="7" fill="#22d3ee" stroke="none"/>'+dots+'</svg>';
+ $("clubs").innerHTML=CL.slice().sort(function(a,b){return km(a.o)-km(b.o)}).map(function(c){return '<div class="club"><div class="cr" style="background:'+c.col+'">'+ini(c.n)+'</div><div class="i"><b>'+esc(c.n)+(c.v?' <span class="vf" title="Verifiziert">✓ verifiziert</span>':"")+'</b><span class="l">'+esc(c.l)+'</span>'+rtg(c)+'<small>📍 '+esc(c.o)+' ('+km(c.o)+' km)</small>'+(c.s?'<span class="su">Sucht: '+esc(c.s)+'</span>':"")+'</div><button class="ib" data-a="club" data-v="'+c.id+'">Info</button></div>'}).join("")}
+function inbox(){$("inbox").innerHTML=CV.length?CV.map(function(c){var l=c.msgs[c.msgs.length-1];return '<button class="cv" data-a="open" data-v="'+c.id+'"><div class="cr" style="background:'+col(c.n)+'">'+ini(c.n)+'</div><div class="i"><b>'+esc(c.n)+'<small>'+l.h+'</small></b><div class="lm">'+(l.f==="m"?"Du: ":"")+esc(l.ev?"📅 Probetraining "+l.ev.w:l.t)+'</div></div>'+(c.unread?'<span class="un">'+c.unread+'</span>':"")+'</button>'}).join(""):'<div class="empty">Noch keine Chats. Tippe bei einem Gesuch auf „Chat“.</div>'}
+function prof(){var o=ovr(P.st);$("me").innerHTML='<strong>'+o+'</strong><em>'+({Torwart:"TW",Abwehr:"IV",Mittelfeld:"ZM",Sturm:"ST",Trainer:"TR"}[P.cat])+'</em><h2>'+esc(P.name)+'</h2><p>'+esc(P.pos)+' · '+esc(P.fuss)+' · '+S.city+'</p><div class="sts">'+P.st.map(function(v,k){return '<div><span>'+ST[k]+'</span>'+v+'</div>'}).join("")+'</div>';
+ $("pst").innerHTML=[[P.sp,"Spiele"],[P.to,"Tore"],[P.as,"Assists"]].map(function(s){return '<div><b>'+s[0]+'</b>'+s[1]+'</div>'}).join("");
+ $("stb").innerHTML='<h3>Spieler-Steckbrief</h3>'+[["Letzte Liga",P.last],["Wunschliga",P.wish],["Alter",P.age+" Jahre"],["Umkreis","bis "+P.rad+" km"]].map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'}).join("");
+ var b=[];if(P.sp>=20)b.push("🏟️ Vielspieler");if(P.to>=7)b.push("🎯 Torgefahr");if(P.as>=10)b.push("🎁 Vorbereiter");if(o>=75)b.push("⭐ Starke Wertung");if(P.ready)b.push("✅ Wechselbereit");
+ $("bg").innerHTML=b.map(function(x){return '<span>'+x+'</span>'}).join("")||"Noch keine Erfolge";var pc=Math.min(100,40+b.length*12+(P.name?0:0));$("pcn").textContent=pc;$("pcb").style.width=pc+"%";
+ $("rd").textContent=P.ready?"✓ Wechselbereit":"Nicht auf der Suche";$("rd").style.color=P.ready?"var(--mint)":"var(--mute)"}
+function refresh(){$("city").textContent=S.city;home();ads();clubs();inbox();prof();acc();hlr();setr();nav()}
+var NV=[["Entdecken",'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["Radar",'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-5"/>'],["Inserat",""],["Chat",'<path d="M4 5h16v11H9l-5 4z"/>'],["Profil",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>']];
+function nav(){var u=unread();$("bd").hidden=!(u||NS>0);$("nv").innerHTML=NV.map(function(n,i){var v=i>2?i-1:i;return i===2?'<button class="fab" data-a="new"><span>+</span>Inserat</button>':'<button data-a="go" data-v="'+v+'" aria-current="'+(S.view===v?"page":"false")+'"><svg viewBox="0 0 24 24">'+n[1]+'</svg>'+n[0]+(v===2&&u?'<span class="nb">'+u+'</span>':"")+'</button>'}).join("")}
+function go(v){S.view=v;for(var k=0;k<4;k++)$("v"+k).hidden=k!==v;nav();window.scrollTo(0,0)}
+function dlg(h){$("dd").innerHTML=h;$("dd").showModal()}
+function conv(n){var c=CV.filter(function(x){return x.n===n})[0];if(!c){c={id:Date.now(),n:n,unread:0,msgs:[]};CV.unshift(c);save()}return c}
+function open(id){S.th=id;var c=CV.filter(function(x){return x.id==id})[0];c.unread=0;$("th").hidden=false;$("thn").textContent=c.n;$("thc").textContent=ini(c.n);$("thc").style.background=col(c.n);
+ var d=[];for(var i=1;i<=7;i++){var x=new Date();x.setDate(x.getDate()+i);d.push([iso(x),x.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})])}
+ $("dy").innerHTML=d.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("");
+ $("qr").innerHTML=["Wann ist Training?","Wie sieht es mit Ablöse aus?","Ich habe Interesse 👍"].map(function(q){return '<button data-a="q" data-v="'+q+'">'+q+'</button>'}).join("");msgs();nav();save()}
+function msgs(){var c=CV.filter(function(x){return x.id==S.th})[0];if(!c)return;
+ $("ml").innerHTML=c.msgs.map(function(m){return '<div class="m '+m.f+'">'+(m.ev?'<div class="ev"><b>📅 Probetraining</b><span>'+m.ev.w+'</span><em class="'+m.ev.s+'">'+(m.ev.s==="ok"?"✓ Zugesagt":"Vorgeschlagen")+'</em>'+(m.ev.s==="ok"?'<button class="rtb" data-a="rate" data-v="'+c.id+'">★ Verein bewerten</button>':'')+'</div>':esc(m.t))+'<small>'+m.h+'</small></div>'}).join("")+(S.typ===c.id?'<div class="m t"><span class="dots"><i></i><i></i><i></i></span></div>':"");$("ml").scrollTop=1e6}
+function say(id,m){var c=CV.filter(function(x){return x.id==id})[0];c.msgs.push(m);CV.splice(CV.indexOf(c),1);CV.unshift(c);S.typ=id;if(S.th==id)msgs();
+ setTimeout(function(){var t=(m.t||"").toLowerCase(),r=m.ev?"Passt perfekt, wir sagen zu. Bring Schuhe und Schienbeinschoner mit!":/training|wann/.test(t)?"Training ist Di und Do um 19 Uhr. Schlag gern einen Termin für ein Probetraining vor.":/ablöse|geld/.test(t)?"Über Ablöse reden wir nach dem Probetraining. Eine Aufwandsentschädigung ist verhandelbar.":/hallo|hi |moin/.test(t)?"Moin! Schön, dass du dich meldest. Wie kann ich helfen?":"Danke dir! Wir sprechen kurz mit dem Trainer. Wann hättest du Zeit für ein Probetraining?";
+  if(m.ev){m.ev.s="ok";if(m.ev.d){S.ev.push({id:Date.now(),t:"Probetraining bei "+c.n,d:m.ev.d,h:m.ev.tm,k:"Probetraining",o:c.n});notify("Termin bestätigt","Probetraining bei "+c.n+", "+m.ev.w)}}S.typ=null;c.msgs.push({f:"t",t:r,h:now()});if(S.th!=id)c.unread++;msgs();inbox();nav();save()},1500);inbox();save()}
+function send(){var v=$("mi").value.trim();if(!v||!S.th)return;$("mi").value="";say(S.th,{f:"m",t:v,h:now()})}
+function newAd(pre){pre=pre||{};dlg('<h3>Neues Inserat</h3><label>Ich bin</label><select id="nk"><option value="v">Verein und suche Spieler oder Trainer</option><option value="s"'+(pre.k==="s"?" selected":"")+'>Spieler und suche einen Verein</option></select><label>Kategorie</label><select id="nc">'+CAT.map(function(c){return '<option'+(pre.c===c?" selected":"")+'>'+c+'</option>'}).join("")+'</select><label>Titel</label><input id="nt" maxlength="70" value="'+esc(pre.t||"")+'" placeholder="z. B. Suche Innenverteidiger"><label>Beschreibung</label><textarea id="nx" rows="3" maxlength="200">'+esc(pre.x||"")+'</textarea><div class="two"><div><label>Liga</label><select id="nl">'+LG.map(function(l){return '<option'+(l===pre.l?" selected":"")+'>'+l+'</option>'}).join("")+'</select></div><div><label>Ort</label><select id="no">'+Object.keys(CITY).map(function(c){return '<option'+(c===S.city?" selected":"")+'>'+c+'</option>'}).join("")+'</select></div></div><div class="acts"><button class="btn" data-a="x">Abbrechen</button><button class="btn pr" data-a="pub">Veröffentlichen</button></div>')}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,v=t.dataset.v;
+ if(a==="go"){go(+v)}
+ if(a==="tile"){S.chip=v;ads();go(0);$("ads").scrollIntoView({behavior:"smooth"})}
+ if(a==="chip"){S.chip=v;ads()}
+ if(a==="fav"){var k=S.fav.indexOf(+v);if(k>-1)S.fav.splice(k,1);else S.fav.push(+v);save();ads()}
+ if(a==="chatad"){var ad=all().filter(function(x){return x.id==v})[0],c=conv(ad.v==="Privat"?"Torwart (34)":ad.v);go(2);open(c.id);if(!c.msgs.length)say(c.id,{f:"m",t:"Hallo, ich interessiere mich für „"+ad.t+"“.",h:now()})}
+ if(a==="new")newAd();if(a==="x")$("dd").close();
+ if(a==="loc")dlg('<h3>Standort wählen</h3>'+Object.keys(CITY).map(function(c){return '<button class="chip" style="width:100%;margin-bottom:8px;text-align:left" data-a="city" data-v="'+c+'">'+(c===S.city?"✓ ":"")+c+'</button>'}).join(""));
+ if(a==="city"){S.city=v;save();$("dd").close();refresh()}
+ if(a==="bell"){NS=0;nav()}
+ if(a==="bell")dlg('<h3>Mitteilungen</h3>'+NF.map(function(n){return '<div class="nt"><b>'+esc(n.t)+'</b> '+esc(n.b)+'<small>'+n.h+'</small></div>'}).join("")+(unread()?'<div class="nt"><b>'+unread()+' ungelesene Nachricht(en)</b><small>Öffne den Chat-Tab</small></div>':"")+'<div class="nt"><b>SG Rauxel 04</b> hat dein Profil angesehen<small>vor 12 Min.</small></div><div class="nt"><b>Neues Gesuch</b> in deinem Umkreis: Sechser gesucht<small>vor 1 Std.</small></div><div class="acts"><button class="btn" data-a="x">Schließen</button></div>');
+ if(a==="club"){var c2=CL.filter(function(x){return x.id==v})[0];dlg('<h3>'+esc(c2.n)+'</h3><p>'+esc(c2.l)+' · '+esc(c2.o)+' ('+km(c2.o)+' km)</p>'+(c2.s?'<p style="color:var(--mint);font-weight:600">Sucht: '+esc(c2.s)+'</p>':'')+'<div class="acts"><button class="btn" data-a="x">Schließen</button><button class="btn pr" data-a="chatcl" data-v="'+c2.id+'">Chat starten</button></div>')}
+ if(a==="chatcl"){var c3=CL.filter(function(x){return x.id==v})[0],cv=conv(c3.n);$("dd").close();if(!cv.msgs.length)cv.msgs.push({f:"m",t:"Hallo, ich interessiere mich für euren Verein.",h:now()});go(2);open(cv.id)}
+ if(a==="tal"){var p=TAL.filter(function(x){return x.id==v})[0];dlg('<h3>'+p.n+' · '+ovr(p.st)+'</h3><p>'+p.pos+' · '+p.age+' Jahre · '+p.l+' · '+p.o+'</p>'+p.st.map(function(s,k){return '<div class="rb"><span>'+ST[k]+'</span><div class="bar" style="margin:0"><i style="width:'+s+'%"></i></div><b>'+s+'</b></div>'}).join("")+'<div class="acts"><button class="btn" data-a="x">Schließen</button><button class="btn pr" data-a="chatt" data-v="'+p.id+'">Chat starten</button></div>')}
+ if(a==="chatt"){var p2=TAL.filter(function(x){return x.id==v})[0],c4=conv(p2.n);$("dd").close();if(!c4.msgs.length)c4.msgs.push({f:"m",t:"Hallo "+p2.n.split(" ")[0]+", wir suchen Verstärkung. Hast du Interesse?",h:now()});go(2);open(c4.id)}
+ if(a==="open")open(+v);
+ if(a==="back"){$("th").hidden=true;S.th=null;$("evp").hidden=true;inbox();nav()}
+ if(a==="send")send();
+ if(a==="q"){$("mi").value=v;send()}
+ if(a==="evp")$("evp").hidden=!$("evp").hidden;
+ if(a==="evs"){$("evp").hidden=true;say(S.th,{f:"m",t:"",h:now(),ev:{w:$("dy").selectedOptions[0].text+", "+$("tm").value+" Uhr",d:$("dy").value,tm:$("tm").value,s:"offen"}})}
+ if(a==="pub"){pubAd()}
+ if(a==="rd"){P.ready=!P.ready;save();prof();syncProfile()}
+ if(a==="pubp")newAd({k:"s",c:P.cat,t:P.pos+" sucht neuen Verein",x:P.age+" Jahre, "+P.fuss.toLowerCase()+", "+P.sp+" Spiele, "+P.to+" Tore. Wunschliga: "+P.wish+".",l:P.wish});
+ if(a==="edit")dlg('<h3>Profil bearbeiten</h3><label>Name</label><input id="en" value="'+esc(P.name)+'"><div class="two"><div><label>Kategorie</label><select id="ec">'+CAT.map(function(c){return '<option'+(c===P.cat?" selected":"")+'>'+c+'</option>'}).join("")+'</select></div><div><label>Wunschliga</label><select id="ew">'+LG.map(function(l){return '<option'+(l===P.wish?" selected":"")+'>'+l+'</option>'}).join("")+'</select></div></div><div class="two"><div><label>Alter</label><input id="ea" type="number" value="'+P.age+'"></div><div><label>Tore</label><input id="et" type="number" value="'+P.to+'"></div></div>'+P.st.map(function(s,k){return '<div class="rb"><span>'+ST[k]+'</span><input type="range" min="30" max="99" value="'+s+'" data-r="'+k+'"><b>'+s+'</b></div>'}).join("")+'<label>Umkreis: <span id="rv">'+P.rad+'</span> km</label><input id="er" type="range" min="5" max="50" value="'+P.rad+'" style="padding:0"><div class="acts"><button class="btn" data-a="x">Abbrechen</button><button class="btn pr" data-a="pe">Speichern</button></div>');
+ if(a==="pe"){P.name=$("en").value||P.name;P.cat=$("ec").value;P.pos={Torwart:"Torwart",Abwehr:"Abwehr",Mittelfeld:"Zentrales Mittelfeld",Sturm:"Stürmer",Trainer:"Trainer"}[P.cat];P.wish=$("ew").value;P.age=+$("ea").value;P.to=+$("et").value;P.rad=+$("er").value;[].forEach.call(document.querySelectorAll("#dd [data-r]"),function(r){P.st[+r.dataset.r]=+r.value});save();$("dd").close();refresh();syncProfile()}
+});
+$("dd").addEventListener("input",function(e){if(e.target.dataset.r)e.target.nextSibling.textContent=e.target.value;if(e.target.id==="er")$("rv").textContent=e.target.value});
+$("mi").addEventListener("keydown",function(e){if(e.key==="Enter")send()});
+$("qa").oninput=ads;
+var AC=null,LOG=false,GUEST=false,AM="up";
+async function hs(p,s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s+p));return[].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function au(){var up=AM==="up";$("aub").innerHTML='<div class="seg"><button data-a="aut" data-v="in" aria-pressed="'+!up+'">Anmelden</button><button data-a="aut" data-v="up" aria-pressed="'+up+'">Registrieren</button></div>'
+ +(up?'<label>Name</label><input id="an" autocomplete="name" maxlength="40">':'')+'<label>E-Mail</label><input id="ae" type="email" autocomplete="email" inputmode="email"><label>Passwort</label><input id="ap" type="password" autocomplete="'+(up?"new-password":"current-password")+'" placeholder="mind. 8 Zeichen">'
+ +(up?'<label>Ich bin</label><select id="ar"><option>Spieler</option><option>Verein</option><option>Trainer</option></select><label class="ck"><input type="checkbox" id="at"> Ich akzeptiere Nutzungsbedingungen und Datenschutz</label>':'<a class="lk" data-a="afg">Passwort vergessen?</a>')
+ +'<p class="er" id="aer" role="alert"></p><button class="btn pr w" data-a="ago">'+(up?"Konto erstellen":"Anmelden")+'</button><div class="or"><span>oder</span></div><div class="two"><button class="btn" disabled>Google (folgt)</button><button class="btn" disabled>Apple (folgt)</button></div><button class="btn w" style="margin-top:10px" data-a="agu">Als Gast umschauen</button>'}
+function acc(){$("acc").innerHTML=LOG&&AC?'<h3>Konto</h3><div><span>E-Mail</span><b>'+esc(AC.email)+'</b></div><div><span>Rolle</span><b>'+esc(AC.role)+'</b></div><div style="border:0;padding:10px 0 0;justify-content:flex-start"><button class="ib" data-a="out">Abmelden</button><button class="ib" data-a="delacc">Konto löschen</button></div>':'<h3>Konto</h3><p style="margin:6px 0 12px;color:var(--mute)">Du schaust als Gast. Melde dich an, um zu chatten und zu inserieren.</p><button class="btn pr w" data-a="out">Anmelden oder registrieren</button>'}
+function showAu(m,mode){AM=mode||"up";$("aum").textContent=m||"Finde dein nächstes Team im Ruhrgebiet.";au();$("au").hidden=false}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(t&&!LOG&&/^(new|chatad|chatcl|chatt|pubp|newclub)$/.test(t.dataset.a)){e.stopImmediatePropagation();if($("dd").open)$("dd").close();showAu("Zum Chatten und Inserieren brauchst du ein Konto.")}},true);
+var BASE=location.origin+location.pathname;
+function amsg(e){var m=String(e&&e.message||"");
+ if(/already registered|already been registered/i.test(m))return"Diese E-Mail ist schon registriert. Melde dich an.";
+ if(/invalid login/i.test(m))return"E-Mail oder Passwort stimmt nicht.";
+ if(/not confirmed/i.test(m))return"Bitte bestätige zuerst den Link in deiner E-Mail.";
+ if(/rate limit|too many/i.test(m))return"Zu viele Versuche. Bitte warte einen Moment.";
+ if(/weak|password/i.test(m))return"Das Passwort ist zu schwach. Nimm mindestens 8 Zeichen.";
+ return"Das hat nicht geklappt. Bitte versuche es erneut."}
+document.addEventListener("click",async function(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,v=t.dataset.v;
+ if(a==="aut"){AM=v;au()}
+ if(a==="agu"){GUEST=true;$("au").hidden=true}
+ if(a==="afg")dlg('<h3>Passwort zurücksetzen</h3><label>E-Mail</label><input id="fe" type="email" autocomplete="email" value="'+esc(($("ae")||{}).value||"")+'"><p id="fm"></p><div class="acts"><button class="btn" data-a="x">Schließen</button><button class="btn pr" data-a="fgs">Link senden</button></div>');
+ if(a==="fgs"){var fe=$("fe").value.trim();if(!sb||!/^\S+@\S+\.\S+$/.test(fe)){$("fm").textContent="Bitte gib eine gültige E-Mail-Adresse ein.";return}
+  try{await sb.auth.resetPasswordForEmail(fe,{redirectTo:BASE})}catch(x){}
+  $("fm").textContent="Falls zu dieser E-Mail ein Konto existiert, ist eine Nachricht mit einem Link unterwegs."}
+ if(a==="ago"){var em=$("ae").value.trim().toLowerCase(),pw=$("ap").value,er=$("aer");er.textContent="";er.style.color="";
+  if(!sb){er.textContent="Die Datenbank ist noch nicht verbunden.";return}
+  if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent="Bitte gib eine gültige E-Mail-Adresse ein.";return}
+  if(pw.length<8){er.textContent="Das Passwort braucht mindestens 8 Zeichen.";return}
+  t.disabled=true;
+  try{if(AM==="up"){var nm=$("an").value.trim();if(!nm){er.textContent="Bitte gib deinen Namen ein.";return}if(!$("at").checked){er.textContent="Bitte akzeptiere die Bedingungen.";return}
+    var r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm.slice(0,60),role:$("ar").value},emailRedirectTo:BASE}});
+    if(r.error){er.textContent=amsg(r.error);return}
+    if(!r.data.session){AM="in";au();var e2=$("aer");e2.style.color="var(--mint)";e2.textContent="Fast geschafft: Wir haben dir eine E-Mail geschickt. Bestätige den Link und melde dich dann an.";return}
+    await setUser(r.data.session)}
+   else{var r2=await sb.auth.signInWithPassword({email:em,password:pw});if(r2.error){er.textContent=amsg(r2.error);return}await setUser(r2.data.session)}}
+  catch(x){er.textContent="Das hat nicht geklappt. Bitte prüfe deine Verbindung."}
+  finally{t.disabled=false}}
+ if(a==="out"){if(sb&&LOG){try{await sb.auth.signOut()}catch(x){}await setUser(null)}GUEST=false;showAu("",LOG?"up":"in")}
+ if(a==="delacc")dlg('<h3>Konto löschen?</h3><p>Dein Konto, dein Profil und deine Inserate werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.</p><div class="acts"><button class="btn" data-a="x">Abbrechen</button><button class="btn pr" data-a="delok">Endgültig löschen</button></div>');
+ if(a==="delok"){if(!sb||!LOG)return;var d=await sb.rpc("delete_my_account");if(d.error){toast("Das Konto konnte nicht gelöscht werden.");return}try{await sb.auth.signOut()}catch(x){}try{localStorage.removeItem("am2")}catch(x){}location.reload()}
+ if(a==="npset"){var np=$("np").value;if(np.length<8){$("npe").textContent="Mindestens 8 Zeichen.";return}var u=await sb.auth.updateUser({password:np});if(u.error){$("npe").textContent=amsg(u.error);return}$("dd").close();toast("Passwort geändert.")}
+ if(a==="delad"){var ad0=REAL.filter(function(x){return x.id==v})[0];if(ad0&&sb){var dr=await sb.from("ads").delete().eq("id",ad0.rid);if(dr.error)toast("Das Inserat konnte nicht gelöscht werden.");else{toast("Inserat gelöscht.");await loadData()}}}
+ if(a==="newclub")dlg('<h3>Verein eintragen</h3><label>Vereinsname</label><input id="cn" maxlength="60"><div class="two"><div><label>Liga</label><select id="cl">'+LG.map(function(l){return '<option>'+l+'</option>'}).join("")+'</select></div><div><label>Ort</label><select id="co">'+Object.keys(CITY).map(function(c){return '<option'+(c===S.city?" selected":"")+'>'+c+'</option>'}).join("")+'</select></div></div><p style="font-size:13px">Neue Vereine erscheinen ohne Haken. Die Verifizierung prüfen wir separat.</p><div class="acts"><button class="btn" data-a="x">Abbrechen</button><button class="btn pr" data-a="clubsave">Eintragen</button></div>');
+ if(a==="clubsave"){var cn=$("cn").value.trim();if(cn.length<2){$("cn").focus();return}var cr=await sb.from("clubs").insert({name:cn.slice(0,60),league:$("cl").value,city:$("co").value});if(cr.error){toast("Der Verein konnte nicht gespeichert werden.");return}$("dd").close();await loadData();toast("Verein eingetragen.")}
+});
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t||!LOG)return;var a=t.dataset.a,v=t.dataset.v;
+ if(a==="chatad"){var ad=all().filter(function(x){return x.id==v})[0];if(ad&&ad.rid){e.stopImmediatePropagation();dlg('<h3>Chat folgt</h3><p>Der Chat zwischen echten Nutzern kommt im nächsten Schritt. Der Button ist schon da, damit ihr den Ablauf sehen könnt.</p><div class="acts"><button class="btn" data-a="x">Verstanden</button></div>')}}
+ if(a==="chatcl"){var c=CL.filter(function(x){return x.id==v})[0];if(c&&c.real){e.stopImmediatePropagation();dlg('<h3>Chat folgt</h3><p>Der Chat mit echten Vereinen kommt im nächsten Schritt.</p><div class="acts"><button class="btn" data-a="x">Verstanden</button></div>')}}
+},true);
+function rel(x){var s=(Date.now()-new Date(x).getTime())/1000;if(s<60)return"gerade eben";if(s<3600)return"vor "+Math.floor(s/60)+" Min.";if(s<86400)return"vor "+Math.floor(s/3600)+" Std.";var d=Math.floor(s/86400);return d===1?"gestern":"vor "+d+" Tagen"}
+async function loadData(){if(!sb){refresh();return}
+ try{var a=await sb.from("ads").select("*").order("created_at",{ascending:false}).limit(100);
+  if(!a.error){var uid=USR&&USR.id;REAL=a.data.map(function(r){return{id:r.id+1000000,rid:r.id,k:r.kind==="verein_sucht"?"v":"s",c:r.category,t:r.title,x:r.body,l:r.league||"",o:r.city||"",a:rel(r.created_at),v:r.kind==="verein_sucht"?"Verein":"Spieler",mine:!!uid&&r.author_id===uid,boost:!!r.boosted_until&&new Date(r.boosted_until)>new Date()}})}
+  var c=await sb.from("clubs").select("*").order("created_at",{ascending:false}).limit(100);
+  if(!c.error)CL=c.data.length?c.data.map(function(r,i){return{id:r.id+1000000,rid:r.id,n:r.name,l:r.league||"",o:r.city||"",s:"",col:COL[i%COL.length],rt:[0,0],v:!!r.verified,real:1}}):CL0}catch(x){}
+ refresh()}
+async function syncProfile(){if(!sb||!LOG||!USR)return;
+ var r=await sb.from("profiles").update({name:String(P.name||"").slice(0,60),playing_position:P.cat,age:Math.min(80,Math.max(14,+P.age||26)),wish_league:P.wish,radius_km:Math.min(100,Math.max(1,+P.rad||15)),ready:!!P.ready}).eq("id",USR.id);
+ if(r.error)toast("Das Profil konnte nicht gespeichert werden.")}
+async function pubAd(){var tt=$("nt").value.trim();if(tt.length<5){toast("Der Titel braucht mindestens 5 Zeichen.");$("nt").focus();return}
+ if(!sb||!LOG){$("dd").close();showAu("Zum Inserieren brauchst du ein Konto.");return}
+ var r=await sb.from("ads").insert({kind:$("nk").value==="s"?"spieler_sucht":"verein_sucht",category:$("nc").value,title:tt.slice(0,70),body:($("nx").value||"").slice(0,200),league:$("nl").value,city:$("no").value});
+ if(r.error){toast("Das Inserat konnte nicht gespeichert werden.");return}
+ $("dd").close();await loadData();go(0);toast("Inserat veröffentlicht.")}
+async function setUser(s){USR=s&&s.user||null;LOG=!!USR;
+ if(LOG){var p=null;try{var r=await sb.from("profiles").select("*").eq("id",USR.id).maybeSingle();p=r.data}catch(x){}
+  AC={email:USR.email,role:(p&&p.role)||"Spieler"};
+  if(p){if(p.name)P.name=p.name;if(p.playing_position&&CAT.indexOf(p.playing_position)>-1){P.cat=p.playing_position;P.pos=POSN[P.cat]}if(p.age)P.age=p.age;if(p.wish_league&&LG.indexOf(p.wish_league)>-1)P.wish=p.wish_league;if(p.radius_km)P.rad=p.radius_km;P.ready=p.ready!==false}
+  $("au").hidden=true}
+ else AC=null;
+ await loadData()}
+function recov(){dlg('<h3>Neues Passwort</h3><label>Neues Passwort</label><input id="np" type="password" autocomplete="new-password" placeholder="mind. 8 Zeichen"><p id="npe" style="color:#ff7b8a"></p><div class="acts"><button class="btn" data-a="x">Abbrechen</button><button class="btn pr" data-a="npset">Speichern</button></div>')}
+async function boot(){
+ try{if(window.supabase&&/^https:\/\/\S+$/.test(CFG.URL)&&CFG.KEY.length>20)sb=window.supabase.createClient(CFG.URL,CFG.KEY)}catch(x){sb=null}
+ if(!sb){$("au").hidden=false;$("aub").innerHTML='<p style="color:var(--mute)">Die Verbindung zur Datenbank ist noch nicht eingerichtet. Trage Projekt-URL und öffentlichen Schlüssel im Block „KONFIGURATION“ am Anfang des Skripts ein.</p><button class="btn w" data-a="agu">Mit Beispieldaten ansehen</button>';return}
+ try{var r=await sb.auth.getSession();await setUser(r.data.session)}catch(x){await loadData()}
+ if(!LOG&&!GUEST)showAu("","up");
+ sb.auth.onAuthStateChange(function(ev,s){
+  if(ev==="PASSWORD_RECOVERY")setTimeout(function(){$("au").hidden=true;recov()},0);
+  else if(ev==="SIGNED_IN"&&s&&s.user&&(!USR||USR.id!==s.user.id))setTimeout(function(){setUser(s)},0);
+  else if(ev==="SIGNED_OUT"&&LOG)setTimeout(function(){setUser(null)},0)})}$("alg").src=document.querySelector("header .logo").src;
+boot();
+var NS=0,TT="t",RV=0,RC=null,SIMD=false;
+function pad(n){return(n<10?"0":"")+n}
+function iso(x){return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())}
+function toast(m){var e=$("ts");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},4200)}
+function notify(ti,b){NF.unshift({t:ti,b:b,h:now()});NF=NF.slice(0,15);NS++;toast(ti+": "+b);try{if(window.Notification&&Notification.permission==="granted")new Notification(ti,{body:b})}catch(e){}save();nav()}
+function vf(n){return CL.some(function(c){return c.n===n&&c.v})}
+function rtg(c){var u=RT[c.n]||{s:0,n:0},n=c.rt[1]+u.n;return n?'<small class="rt">★ '+((c.rt[0]*c.rt[1]+u.s)/n).toFixed(1)+' ('+n+' Bewertungen)</small>':'<small>Noch keine Bewertung</small>'}
+function stars(n){return[1,2,3,4,5].map(function(i){return '<button class="st" data-a="star" data-v="'+i+'" aria-label="'+i+' Sterne">'+(i<=n?"★":"☆")+'</button>'}).join("")}
+function tz(){var h='<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><button class="ib" data-a="tzb" aria-label="Zurück">←</button><h2 style="margin:0">Team-Zentrale</h2></div><div class="seg"><button data-a="tzt" data-v="t" aria-pressed="'+(TT==="t")+'">Termine</button><button data-a="tzt" data-v="k" aria-pressed="'+(TT==="k")+'">Kader</button></div>';
+ if(TT==="t"){var e=S.ev.slice().sort(function(a,b){return(a.d+a.h)<(b.d+b.h)?-1:1});
+  h+='<button class="btn pr w" style="margin:12px 0" data-a="eva">＋ Termin hinzufügen</button>'+(e.length?e.map(function(v){var dt=new Date(v.d+"T"+v.h);return '<div class="club"><div class="cr" style="background:'+(v.k==="Spiel"?"#db2777":v.k==="Training"?"#4f46e5":"#0891b2")+';font-size:12px;line-height:1.2;text-align:center">'+dt.toLocaleDateString("de-DE",{weekday:"short"})+'<br>'+dt.getDate()+'.'+(dt.getMonth()+1)+'.</div><div class="i"><b>'+esc(v.t)+'</b><span class="l">'+v.k+' · '+v.h+' Uhr</span>'+(v.o?'<small>📍 '+esc(v.o)+'</small>':'')+'</div><button class="ib" data-a="evd" data-v="'+v.id+'" aria-label="Löschen">✕</button></div>'}).join(""):'<div class="empty">Noch keine Termine. Probetrainings aus dem Chat erscheinen hier automatisch.</div>')}
+ else{var SO={Torwart:2,Abwehr:5,Mittelfeld:5,Sturm:3},gap=null,mx=0;
+  h+='<div class="sb" style="margin-top:12px"><h3>Kader · '+KD.length+' Spieler</h3>'+CAT.slice(0,4).map(function(c){var n=KD.filter(function(p){return p.pos===c}).length,g=SO[c]-n;if(g>mx){mx=g;gap=c}return '<div><span>'+c+'</span><b>'+n+' / '+SO[c]+(g>0?' · '+g+' fehlt':' ✓')+'</b></div>'}).join("")+'</div>'+(gap?'<button class="btn pr w" style="margin-bottom:12px" data-a="kgap" data-v="'+gap+'">⚡ Gesuch für '+gap+' erstellen</button>':'<p style="color:var(--mint);font-weight:600">Dein Kader ist komplett.</p>')
+  +KD.map(function(p){return '<div class="club"><div class="cr" style="background:'+col(p.n)+'">'+ini(p.n)+'</div><div class="i"><b>'+esc(p.n)+'</b><span class="l">'+p.pos+'</span></div><button class="ib" data-a="kd" data-v="'+p.id+'" aria-label="Entfernen">✕</button></div>'}).join("")
+  +'<div class="two" style="margin-top:12px"><input id="kn" placeholder="Name" maxlength="30" aria-label="Name"><select id="kp" aria-label="Position">'+CAT.slice(0,4).map(function(c){return '<option>'+c+'</option>'}).join("")+'</select></div><button class="btn w" style="margin-top:8px" data-a="kadd">Spieler hinzufügen</button>'}
+ $("tzc").innerHTML=h}
+function hlr(){$("hl").innerHTML='<h3>Highlights</h3>'+(HL.length?HL.map(function(x){return '<div><a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer" style="color:var(--c);font-weight:600;text-decoration:none">▶ '+esc(x.t)+'</a><button class="ib" data-a="hld" data-v="'+x.id+'" aria-label="Entfernen">✕</button></div>'}).join(""):'<p style="margin:6px 0;color:var(--mute)">Füge Links zu deinen Spielszenen hinzu, z. B. von YouTube oder Instagram.</p>')+'<button class="ib" style="margin-top:10px" data-a="hla">＋ Highlight hinzufügen</button>'}
+function setr(){$("set").innerHTML='<h3>Mitteilungen</h3><p style="margin:6px 0 0;color:var(--mute)">Push-Mitteilungen und Such-Alarm folgen im nächsten Schritt.</p>';return;$("set").innerHTML='<h3>Mitteilungen</h3><div><span>Such-Alarm für neue Gesuche</span><button class="sw2" data-a="alarm">'+(AL?"✓ An":"Aus")+'</button></div>'}
+function sim(){return;if(SIMD||!AL)return;SIMD=true;setTimeout(function(){if(!AL||!LOG)return;var o=Object.keys(CITY).filter(function(c){return km(c)<=P.rad})[0]||S.city,c=P.cat==="Trainer"?"Mittelfeld":P.cat;ADS.unshift({id:Date.now(),k:"v",c:c,t:"SV Teutonia sucht "+c+" ab sofort",x:"Neues Gesuch passend zu deinem Profil. Wir freuen uns auf deine Nachricht.",l:P.wish,o:o,a:"gerade eben",v:"SV Teutonia"});notify("Neues Gesuch in deinem Umkreis","SV Teutonia sucht "+c);home();ads()},15000)}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,v=t.dataset.v;
+ if(a==="tz"){if($("dd").open)$("dd").close();$("tz").hidden=false;tz()}
+ if(a==="tzb")$("tz").hidden=true;
+ if(a==="tzt"){TT=v;tz()}
+ if(a==="eva")dlg('<h3>Neuer Termin</h3><label>Titel</label><input id="et1" maxlength="40" placeholder="z. B. Heimspiel gegen …"><div class="two"><div><label>Typ</label><select id="et2"><option>Spiel</option><option>Training</option><option>Probetraining</option></select></div><div><label>Uhrzeit</label><input id="et3" type="time" value="19:00"></div></div><label>Datum</label><input id="et4" type="date" value="'+iso(new Date())+'"><label>Ort</label><input id="et5" maxlength="40"><div class="acts"><button class="btn" data-a="x">Abbrechen</button><button class="btn pr" data-a="evs2">Speichern</button></div>');
+ if(a==="evs2"){var ti=$("et1").value.trim(),da=$("et4").value;if(!ti||!da){$("et1").focus();return}S.ev.push({id:Date.now(),t:ti,k:$("et2").value,h:$("et3").value||"19:00",d:da,o:$("et5").value});save();$("dd").close();tz()}
+ if(a==="evd"){S.ev=S.ev.filter(function(x){return x.id!=v});save();tz()}
+ if(a==="kadd"){var n=$("kn").value.trim();if(!n){$("kn").focus();return}KD.push({id:Date.now(),n:n,pos:$("kp").value});save();tz()}
+ if(a==="kd"){KD=KD.filter(function(x){return x.id!=v});save();tz()}
+ if(a==="kgap"){$("tz").hidden=true;if(!LOG){showAu("Zum Inserieren brauchst du ein Konto.");return}newAd({k:"v",c:v,t:"Verein sucht "+v,l:"Kreisliga A"})}
+ if(a==="rate"){RC=CV.filter(function(x){return x.id==v})[0];RV=0;dlg('<h3>'+esc(RC.n)+' bewerten</h3><p>Wie war dein Probetraining?</p><div class="stars" id="sr">'+stars(0)+'</div><textarea id="rcm" rows="2" style="width:100%" placeholder="Kommentar (optional)"></textarea><div class="acts"><button class="btn" data-a="x">Abbrechen</button><button class="btn pr" data-a="rsend">Bewertung senden</button></div>')}
+ if(a==="star"){RV=+v;$("sr").innerHTML=stars(RV)}
+ if(a==="rsend"){if(!RV)return;var u=RT[RC.n]||{s:0,n:0};u.s+=RV;u.n++;RT[RC.n]=u;save();$("dd").close();clubs();toast("Danke! Deine Bewertung für "+RC.n+" ist gespeichert.")}
+ if(a==="hla")dlg('<h3>Highlight hinzufügen</h3><label>Titel</label><input id="ht" maxlength="40" placeholder="z. B. Tor gegen Herne"><label>Link (https)</label><input id="hu" type="url" placeholder="https://…"><p id="her" style="color:#ff7b8a"></p><div class="acts"><button class="btn" data-a="x">Abbrechen</button><button class="btn pr" data-a="hls">Speichern</button></div>');
+ if(a==="hls"){var ht=$("ht").value.trim(),hu=$("hu").value.trim();if(!ht||!/^https:\/\/\S+$/.test(hu)){$("her").textContent="Bitte Titel und einen Link mit https:// eingeben.";return}HL.push({id:Date.now(),t:ht,u:hu});save();$("dd").close();hlr()}
+ if(a==="hld"){HL=HL.filter(function(x){return x.id!=v});save();hlr()}
+ if(a==="alarm"){AL=!AL;if(AL){try{Notification.requestPermission()}catch(x){}sim()}save();setr()}
+});
+refresh();go(0);
+
+</script>
+</body>
+</html>
