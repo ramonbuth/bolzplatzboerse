@@ -27,6 +27,7 @@ jobs:
           echo '<!doctype html><title>Bolzplatzboerse</title>' > www/index.html
           convert icon-512.png -resize 1024x1024 assets/icon-only.png || cp icon-512.png assets/icon-only.png
           npm init -y
+          npm i @capacitor/share@6 @capacitor/filesystem@6
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           cat > capacitor.config.json <<'EOF'
           {
