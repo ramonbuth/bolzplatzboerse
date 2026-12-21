@@ -34,7 +34,7 @@ jobs:
             "appName": "Bolzplatzbörse",
             "webDir": "www",
             "server": {
-              "url": "https://ramonbuth.github.io/bolzplatzboerse/",
+              "url": "https://xn--bolzplatzbrse-rmb.de/",
               "androidScheme": "https"
             }
           }
