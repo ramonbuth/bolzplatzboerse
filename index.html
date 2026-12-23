@@ -755,7 +755,7 @@ function strength(){const c=[[!!P.name,10],[!!P.cat,5],[!!P.wish,5],[P.edited,15
 const lvlOf=s=>s<35?"Rookie":s<65?"Talent":s<90?"Stammspieler":"Kapitän";
 const first=()=>String(P.name||"").split(" ")[0];
 const unread=()=>CV.reduce((s,c)=>s+c.unread,0);
-function toast(m){const e=$("ts");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3800)}
+function toast(m,ms){const e=$("ts");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),ms||3800)}
 function notify(t,b){NF.unshift({t,b,h:fmtT(new Date())});NF=NF.slice(0,15);toast(t+": "+b);sysNotify(t,b)}
 function sheet(h){$("sh").innerHTML=`<button class="sx" data-a="x" aria-label="Schließen">${ic("x")}</button>`+h;$("shw").hidden=false;$("sh").scrollTop=0}
 function closeSheet(){$("shw").hidden=true;$("sh").innerHTML=""}
@@ -1232,12 +1232,19 @@ Object.assign(A,{phdel:()=>phDel(),wadel:()=>waDel()});
 /* ===== Vereinswappen ===== */
 const waFeld=()=>LOG&&USR?`<label>Vereinswappen</label><div class="phr waf"><span class="wav">${wap(P.wa?"":P.club||P.name||"?",P.wa?USR.id:"","gr")}</span><div><label class="btn sm" for="w-ph">${ic("cam")}${P.wa?"Wappen ändern":"Wappen wählen"}</label><input id="w-ph" type="file" accept="image/*" hidden><button type="button" class="btn sm" data-a="wadel" ${P.wa?"":"hidden"}>Entfernen</button></div></div><p class="hint">Es erscheint bei allen deinen Gesuchen. Nimm nur das Wappen deines eigenen Vereins, das du verwenden darfst.</p>`:"";
 function waNeu(){WNO.delete(USR.id);const f=document.querySelector(".waf");if(f){f.querySelector(".wav").innerHTML=wap(P.club||P.name||"?",P.wa?USR.id:"","gr");f.querySelector("[data-a=wadel]").hidden=!P.wa;f.querySelector("label.btn").innerHTML=ic("cam")+(P.wa?"Wappen ändern":"Wappen wählen")}save();renderAds();syncProfile()}
-async function waUp(f){if(!f||!sb||!USR||isS())return;if(!/^image\//.test(f.type)){toast("Bitte wähle ein Bild aus.");return}if(f.size>25e6){toast("Das Bild ist zu groß.");return}
- try{toast("Wappen wird hochgeladen …");const u=URL.createObjectURL(f),im=new Image();im.src=u;try{await im.decode()}finally{URL.revokeObjectURL(u)}
-  const S0=360,w=im.naturalWidth||S0,h=im.naturalHeight||S0,sc=Math.min(328/w,328/h),cv=document.createElement("canvas");cv.width=cv.height=S0;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S0,S0);x.imageSmoothingQuality="high";x.drawImage(im,(S0-w*sc)/2,(S0-h*sc)/2,w*sc,h*sc);
-  const tb=q=>new Promise(r=>cv.toBlob(r,"image/jpeg",q));let b=await tb(.9);if(b&&b.size>29e4)b=await tb(.65);if(!b||b.size>29e4)throw 0;
-  const r=await sb.storage.from("avatars").upload(USR.id+"/w.jpg",b,{upsert:true,contentType:"image/jpeg",cacheControl:"300"});if(r.error)throw 0;P.wa=Date.now();waNeu();toast("Wappen gespeichert.")}
- catch(e){toast("Das Wappen konnte nicht hochgeladen werden.")}}
+/* Bild lesen: erst in den Speicher holen, dann zwei Wege versuchen. Manche Handys können nur einen davon. */
+async function bildLesen(f){let b=f;try{b=new Blob([await f.arrayBuffer()],{type:f.type||"image/png"})}catch(e){}
+ try{const m=await createImageBitmap(b);if(m.width&&m.height)return{q:m,w:m.width,h:m.height}}catch(e){}
+ const d=await new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(x.result);x.onerror=()=>j(new Error("lesen"));x.readAsDataURL(b)});
+ return new Promise((r,j)=>{const m=new Image();m.onload=()=>r({q:m,w:m.naturalWidth||360,h:m.naturalHeight||360});m.onerror=()=>j(new Error("format"));m.src=d})}
+const waGrund=e=>{const m=String(e&&(e.message||e.error)||"");return/^(lesen|format)$/.test(m)?"Dieses Bild kann dein Handy nicht öffnen. Mach einen Screenshot vom Wappen und nimm den.":/bucket not found/i.test(m)?"Der Bilder-Speicher ist noch nicht eingerichtet.":/row-level security|unauthorized|not authorized|jwt/i.test(m)?"Die Datenbank hat das Hochladen abgelehnt. Melde dich einmal ab und wieder an."+gWarum(m):/fetch|network|load failed/i.test(m)?"Keine Verbindung. Bitte versuche es noch einmal.":"Das Wappen konnte nicht hochgeladen werden."+gWarum(m)};
+async function waUp(f){if(!f||!sb||!USR||isS())return;if(f.type&&!/^image\//.test(f.type)){toast("Bitte wähle ein Bild aus.");return}if(f.size>25e6){toast("Das Bild ist zu groß.");return}
+ try{toast("Wappen wird hochgeladen …");const im=await bildLesen(f),S0=360,sc=Math.min(328/im.w,328/im.h),cv=document.createElement("canvas");cv.width=cv.height=S0;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S0,S0);x.imageSmoothingQuality="high";x.drawImage(im.q,(S0-im.w*sc)/2,(S0-im.h*sc)/2,im.w*sc,im.h*sc);
+  const tb=q=>new Promise(r=>cv.toBlob(r,"image/jpeg",q));let b=await tb(.9);if(b&&b.size>29e4)b=await tb(.65);if(!b||b.size>29e4)throw new Error("format");
+  const S1=sb.storage.from("avatars"),p=USR.id+"/w.jpg",o={contentType:"image/jpeg",cacheControl:"300"};let r=await S1.upload(p,b,{...o,upsert:true});
+  if(r.error){const e1=r.error;try{await S1.remove([p])}catch(e){}r=await S1.upload(p,b,o);if(r.error)throw e1}
+  P.wa=Date.now();waNeu();toast("Wappen gespeichert.")}
+ catch(e){toast(waGrund(e),7000)}}
 async function waDel(){if(!sb||!USR)return;const r=await sb.storage.from("avatars").remove([USR.id+"/w.jpg"]);if(r&&r.error){toast("Das Wappen konnte nicht entfernt werden.");return}P.wa=0;waNeu();WNO.add(USR.id);renderAds();toast("Wappen entfernt.")}
 document.addEventListener("change",e=>{const t=e.target;if(t&&t.id==="w-ph"){waUp(t.files&&t.files[0]);t.value=""}});
 
