@@ -735,8 +735,8 @@ function vAds(){const A=allAds();if(isV())return S.vw==="a"?A.filter(a=>a.k==="v
  return isS()?A.filter(a=>a.k==="v"||a.mine):A}
 const mAds=()=>vAds().filter(a=>!!a.f===(S.mk==="f"));
 const vWord=n=>isV()&&S.vw!=="a"?"Spieler":n===1?"Gesuch":"Gesuche";
-/* Route immer zum angegebenen Verein: genaue Adresse, sonst Vereinsname und Ort. Ohne beides gibt es keine Route. */
-const routeZu=a=>{const q=a.pz||a.ve||"";return q?((" "+q.toLowerCase().replace(/[,;.]/g," ")+" ").includes(" "+a.o.toLowerCase()+" ")?q:q+", "+a.o):""};
+/* Route nur zur eingetragenen Adresse. Der Vereinsname allein führt in Maps oft an den falschen Ort. */
+const routeZu=a=>{const q=a.pz||"";return q?((" "+q.toLowerCase().replace(/[,;.]/g," ")+" ").includes(" "+a.o.toLowerCase()+" ")?q:q+", "+a.o):""};
 const allClubs=()=>CL.length?CL:SAMPLE_CL;
 function km(o){const a=CITY[S.city],b=CITY[o]||a,dy=(a[0]-b[0])*111,dx=(a[1]-b[1])*111*Math.cos(a[0]*Math.PI/180);return Math.max(1,Math.round(Math.hypot(dx,dy)))}
 function matchOf(a){const li=lgLv(a.l),lp=lgLv(P.wish),dl=Math.abs(li-lp),d=km(a.o),C=[];
@@ -815,7 +815,7 @@ function renderAds(){const q=S.q.toLowerCase(),fl=S.chip==="Merkliste";
 function openAd(id){const a=[...allAds(),...PL].find(x=>String(x.id)===String(id));if(!a)return;if(a.pl)return openPlayer(a);const cv0=adConv(a);const m=matchOf(a),ring=!(AC&&AC.role==="Verein")&&!a.mine,f=fahrt(m.d),dt=dayTxt(a.tr);
  sheet(`<div class="tags"><span class="tg">${kindT(a)}</span><span class="tg c">${esc(a.c)}</span>${a.sample?'<span class="tg">Beispiel</span>':""}</div>
 ${a.k==="v"?`<div class="wh">${wap(waN(a),a.uid,"gr")}<h3>${esc(a.t)}</h3></div>`:`<h3>${esc(a.t)}</h3>`}<p>${esc(a.x||"Keine Beschreibung.")}</p>
-<div class="kv">${a.ve?`<div><span>Verein</span><b>${esc(a.ve)}</b></div>`:""}<div><span>Ort</span><b>${a.pz?esc(a.pz)+"<br>":""}${esc(a.o)}, ${m.d} km</b></div>${krOf(a.o)?`<div><span>Kreis</span><b>${esc(krOf(a.o))}</b></div>`:""}<div><span>Anfahrt</span><b>etwa ${f.auto} Min. mit dem Auto${routeZu(a)?`<br><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(routeZu(a))}" target="_blank" rel="noopener noreferrer">Route zu ${esc(a.ve||a.pz)}</a>`:""}</b></div><div><span>Liga</span><b>${esc(lgN(a)||(a.f?"Frauen, keine Angabe":"Keine Angabe"))}</b></div>${dt?`<div><span>Training</span><b>${dt}</b></div>`:""}${a.vb?`<div><span>Einstellung</span><b class="vb">${esc(VIBE[a.vb])}</b></div>`:""}<div><span>Online</span><b>${esc(a.a)}</b></div></div>
+<div class="kv">${a.ve?`<div><span>Verein</span><b>${esc(a.ve)}</b></div>`:""}<div><span>Ort</span><b>${a.pz?esc(a.pz)+"<br>":""}${esc(a.o)}, ${m.d} km</b></div>${krOf(a.o)?`<div><span>Kreis</span><b>${esc(krOf(a.o))}</b></div>`:""}${routeZu(a)?`<div><span>Anfahrt</span><b>etwa ${f.auto} Min. mit dem Auto<br><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(routeZu(a))}" target="_blank" rel="noopener noreferrer">Route zu ${esc(a.ve||a.pz)}</a></b></div>`:""}<div><span>Liga</span><b>${esc(lgN(a)||(a.f?"Frauen, keine Angabe":"Keine Angabe"))}</b></div>${dt?`<div><span>Training</span><b>${dt}</b></div>`:""}${a.vb?`<div><span>Einstellung</span><b class="vb">${esc(VIBE[a.vb])}</b></div>`:""}<div><span>Online</span><b>${esc(a.a)}</b></div></div>
 ${ring?`<details class="fold"><summary>Warum ${m.t} % Match?${ic("down")}</summary><div>${m.C.map(c=>`<div class="bar"><span>${esc(c.k)}</span><div><i style="width:${c.max?c.pts/c.max*100:0}%"></i></div><b>${c.unk?"–":c.pts+"/"+c.max}</b></div><p class="hint" style="margin:3px 0 0">${esc(c.txt)}</p>`).join("")}</div></details>`:""}
 ${a.mine||a.sample||!a.uid?"":`<a class="lk" role="button" data-a="rpad" data-v="${esc(a.id)}">${ic("flag")}Gesuch melden</a>`}
 ${isS()&&a.k==="v"&&!cv0&&!a.mine?'<p class="hint">Der Verein bekommt deinen Steckbrief und kann dich einladen.</p>':""}
@@ -1044,7 +1044,7 @@ function newAdSheet(pre){pre=pre||{};NFR=S.mk==="f"?1:0;const ro=AC&&AC.role;NT=
  sheet(`<h3>${ro==="Trainer"?"Neues Gesuch":NT==="v"?"Dein Verein sucht":"Du suchst einen Verein"}</h3><div class="typ" style="grid-template-columns:1fr 1fr"${ro==="Trainer"?"":" hidden"}><button data-a="nt" data-v="v" class="${NT==="v"?"on":""}">Verein sucht</button><button data-a="nt" data-v="s" class="${NT==="s"?"on":""}">Spieler sucht</button></div>
 <label>Bereich</label><div class="typ" style="grid-template-columns:1fr 1fr;margin-top:0"><button type="button" data-a="nfr" data-v="0" class="${NFR?"":"on"}">Herren</button><button type="button" data-a="nfr" data-v="1" class="${NFR?"on":""}">Frauen</button></div>
 <label>Position</label><select id="nc">${CAT.map(c=>`<option${pre.c===c?" selected":""}>${c}</option>`).join("")}</select>
-<div id="nvb"${NT==="v"?"":" hidden"}>${waFeld()}<label for="nve">Verein</label><input id="nve" maxlength="60" value="${esc(nwV().ve||P.club||"")}" placeholder="z. B. SV Musterstadt 04"><label for="npz">Adresse vom Sportplatz (empfohlen)</label><input id="npz" maxlength="90" value="${esc(nwV().pz||"")}" placeholder="Straße und Hausnummer"><p class="hint">Damit führt die Route genau zu euch. Ohne Adresse suchen wir nach dem Vereinsnamen.</p></div>
+<div id="nvb"${NT==="v"?"":" hidden"}>${waFeld()}<label for="nve">Verein</label><input id="nve" maxlength="60" value="${esc(nwV().ve||P.club||"")}" placeholder="z. B. SV Musterstadt 04"><label for="npz">Adresse vom Sportplatz (empfohlen)</label><input id="npz" maxlength="90" value="${esc(nwV().pz||"")}" placeholder="Straße und Hausnummer"><p class="hint">Damit zeigt dein Gesuch den Weg zu euch. Ohne Adresse gibt es keine Route.</p></div>
 <label>Titel</label><input id="nt" maxlength="70" value="${esc(pre.t||"")}" placeholder="${NT==="v"?"z. B. Wir suchen einen Innenverteidiger":"z. B. Innenverteidiger sucht neuen Verein"}">
 <label>Beschreibung</label><textarea id="nx" rows="3" maxlength="185" placeholder="${NT==="v"?"Was bietet ihr? Was erwartet ihr?":"Was bringst du mit? Was ist dir wichtig?"}">${esc(pre.x||"")}</textarea>
 <div class="two"><div><label>Liga</label><select id="nl">${lgOpts(pre.l||P.wish,NFR)}</select></div><div><label>Ort</label><select id="no">${cityOpts(S.city)}</select></div></div>
@@ -1290,6 +1290,9 @@ function renderBn(){const el=$("bn");if(!el)return;const it=bnItems(),sm=seasonM
  setInterval(()=>{const c=bc();if(!c||document.hidden||S.view!==0||BN.n<2||Date.now()-BN.idle<12000||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const w=c.scrollWidth/BN.n,k=Math.round(c.scrollLeft/w);c.scrollTo({left:((k+1)%BN.n)*w,behavior:"smooth"})},5500)})();
 renderBn();
+
+/* Anderer Verein im Formular: die gemerkte Adresse vom letzten Gesuch nicht mitnehmen */
+document.addEventListener("input",e=>{const t=e.target;if(!t||t.id!=="nve")return;const v=nwV(),p=$("npz");if(p&&v.pz&&p.value===v.pz&&t.value.trim().toLowerCase()!==String(v.ve||"").trim().toLowerCase())p.value=""});
 
 
 /* ===== Boost ===== */
