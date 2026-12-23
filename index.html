@@ -890,8 +890,8 @@ ${up?'<label>Name oder Vereinsname</label><input id="an" autocomplete="name" max
 <label>E-Mail</label><input id="ae" type="email" autocomplete="email" inputmode="email">
 <label>Passwort</label><input id="ap" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="mind. 8 Zeichen">
 ${up?'<label>Ich bin</label><select id="ar"><option>Spieler</option><option>Verein</option><option>Trainer</option></select>'+(PRIV?'<label>Einladungscode</label><input id="ac" autocomplete="off" autocapitalize="characters" maxlength="30">':"")+'<label class="ck" style="margin-top:18px"><input type="checkbox" id="at"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a class="lk" role="button" data-a="lg" data-v="agb">AGB</a>.</span></label><p class="hint">Wie wir mit deinen Daten umgehen, steht im <a class="lk" role="button" data-a="lg" data-v="ds">Datenschutz</a>.</p>':'<a class="lk" role="button" data-a="afg">Passwort vergessen?</a>'}
-<p class="er" id="aer" role="alert"></p><button class="btn pr w" data-a="ago">${up?"Konto erstellen":"Anmelden"}</button>${up?"":`<div class="od"><span>oder</span></div><button class="btn w cdb" data-a="cgo">${ic("mail")}Code per E-Mail schicken</button>`}${PRIV?"":'<button class="btn w" data-a="agu">Als Gast umschauen</button>'}${legalLinks()}`}
-function showAu(m,mode){AM=mode||AM;$("aum").textContent=m||"Finde dein nächstes Team im Ruhrgebiet.";au();$("au").hidden=false}
+<p class="er" id="aer" role="alert"></p><button class="btn pr w" data-a="ago">${up?"Konto erstellen":"Anmelden"}</button>${up?"":`<div class="od"><span>oder</span></div>${gCan()?gBtn():""}<button class="btn w cdb" data-a="cgo">${ic("mail")}Code per E-Mail schicken</button>`}${PRIV?"":'<button class="btn w" data-a="agu">Als Gast umschauen</button>'}${legalLinks()}`}
+function showAu(m,mode){AM=mode||AM;$("aum").textContent=m||"Finde dein nächstes Team im Ruhrgebiet.";au();$("au").hidden=false;gCheck()}
 
 /* ---------- Daten ---------- */
 async function loadData(){if(!sb){renderAll();return}
@@ -1151,8 +1151,9 @@ async function boot(){
  try{if(window.supabase&&/^https:\/\/\S+$/.test(CFG.URL)&&CFG.KEY.length>20)sb=window.supabase.createClient(CFG.URL,CFG.KEY)}catch(e){sb=null}
  renderAll();
  if(!sb){$("au").hidden=false;$("aub").innerHTML='<p style="color:var(--mute)">Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.</p>'+(PRIV?"":'<button class="btn w" data-a="agu">Mit Beispieldaten ansehen</button>');return}
- try{const r=await sb.auth.getSession();await setUser(r.data.session)}catch(e){await loadData()}
- if(!LOG&&!GUEST){let seen=false;try{seen=!!localStorage.getItem("bbseen")}catch(e){}showAu("",PRIV||seen?"in":"up")}
+ if(GRET){const g=GRET;GRET=null;if(await gEnd(g))renderAll();else await loadData()}
+ else try{const r=await sb.auth.getSession();await setUser(r.data.session)}catch(e){await loadData()}
+ if(!LOG&&!GUEST&&$("au").hidden){let seen=false;try{seen=!!localStorage.getItem("bbseen")}catch(e){}showAu("",PRIV||seen?"in":"up")}
  sb.auth.onAuthStateChange((ev,s)=>{
   if(ev==="PASSWORD_RECOVERY")setTimeout(()=>{$("au").hidden=true;recov()},0);
   else if(ev==="SIGNED_IN"&&s&&s.user&&(!USR||USR.id!==s.user.id))setTimeout(()=>setUser(s),0);
@@ -1366,7 +1367,7 @@ const LEGAL={
 <h4>2. Welche Daten verarbeiten wir?</h4><p><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Prüfwert gespeichert, nicht lesbar), Name und Rolle.</p><p><b>Profil:</b> Position, Alter, Verein, Wunschliga, Umkreis, Größe, starker Fuß, Stärken, Kurztext, Stationen, Spielerfahrung, Saisonzahlen, Trainingstage, Links und Suchalarme. Bis auf Name, Position, Alter, Wunschliga und Umkreis sind die Angaben freiwillig. Das gilt auch für das Profilfoto.</p><p><b>Nutzung:</b> Gesuche, Vereinsseiten, Chatnachrichten mit Uhrzeit und Lesestatus, Bewertungen, Meldungen und Sperren.</p><p><b>Technik:</b> Beim Aufruf fallen bei unseren Dienstleistern IP-Adresse, Zeitpunkt und Browserdaten an.</p>
 <h4>3. Wofür und auf welcher Grundlage?</h4><p>Konto, Profil, Gesuche, Chat und Bestätigungsmail brauchen wir, um dir die App bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO). Meldungen, Sperren und technische Daten dienen der Sicherheit und dem Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO). Profilfoto und Benachrichtigungen gibt es nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen, indem du das Foto entfernst oder die Hinweise abschaltest.</p>
 <h4>4. Wer sieht deine Daten?</h4><p>Gesuche und Vereinsseiten können ${PRIV?"angemeldete Nutzer":"alle Besucher der App"} sehen. Dein Profil sehen Nutzer, mit denen du chattest. Zeigst du Interesse an einem Gesuch, bekommt der Verein deinen Steckbrief. Schaltest du „Wechselbereit“ ein, sehen angemeldete Vereine deinen Vornamen, dein Alter, Position, Wunschliga, Ort, Bereich (Herren oder Frauen) und deinen Kurztext. Das ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO), erst ab 18 Jahren möglich, jederzeit abschaltbar und endet nach 60 Tagen. Bewertungen sehen angemeldete Nutzer. Chats sehen nur die beiden Beteiligten. Profilfotos liegen in einem öffentlichen Ordner: Wer den genauen Link kennt, kann das Bild öffnen. Gemeldete Inhalte sieht der Betreiber.</p>
-<h4>5. Welche Dienstleister nutzen wir?</h4><p><b>Supabase</b> (Supabase Pte. Ltd., Singapur): Datenbank, Anmeldung, Chat und Bilder. Serverstandort: ${A_R}.</p><p><b>GitHub Pages</b> (GitHub Inc., USA): Auslieferung der App.</p><p><b>jsDelivr:</b> liefert eine Programmbibliothek. Dabei wird deine IP-Adresse übertragen.</p><p><b>Brevo</b> (Sendinblue SAS, Frankreich): Versand der Bestätigungsmail. Dafür wird deine E-Mail-Adresse übermittelt.</p><p><b>IONOS</b> (Deutschland): Verwaltung unserer Internetadresse.</p><p>Bei Anbietern mit Sitz außerhalb der EU können Daten auch dorthin gelangen. Grundlage sind dann ein Angemessenheitsbeschluss (für die USA das EU-US Data Privacy Framework) oder die Standardvertragsklauseln der EU-Kommission.</p><p>Tippst du auf „Route öffnen“, wechselst du zu Google Maps. Erst dann werden Start- und Zielort an Google übermittelt.</p>
+<h4>5. Welche Dienstleister nutzen wir?</h4><p><b>Supabase</b> (Supabase Pte. Ltd., Singapur): Datenbank, Anmeldung, Chat und Bilder. Serverstandort: ${A_R}.</p><p><b>GitHub Pages</b> (GitHub Inc., USA): Auslieferung der App.</p><p><b>jsDelivr:</b> liefert eine Programmbibliothek. Dabei wird deine IP-Adresse übertragen.</p><p><b>Brevo</b> (Sendinblue SAS, Frankreich): Versand der Bestätigungsmail. Dafür wird deine E-Mail-Adresse übermittelt.</p><p><b>IONOS</b> (Deutschland): Verwaltung unserer Internetadresse.</p><p>Bei Anbietern mit Sitz außerhalb der EU können Daten auch dorthin gelangen. Grundlage sind dann ein Angemessenheitsbeschluss (für die USA das EU-US Data Privacy Framework) oder die Standardvertragsklauseln der EU-Kommission.</p><p><b>Google</b> (Google Ireland Ltd., Irland): nur wenn du „Mit Google anmelden“ wählst. Google erfährt dann, dass du dich hier anmeldest. Wir bekommen von Google deine E-Mail-Adresse, deinen Namen und die Adresse deines Profilbilds.</p><p>Tippst du auf „Route öffnen“, wechselst du zu Google Maps. Erst dann werden Start- und Zielort an Google übermittelt.</p>
 <h4>6. Speicher auf deinem Gerät</h4><p>Wir setzen keine Werbe- oder Analyse-Cookies ein. Die App speichert auf deinem Gerät nur, was sie zum Funktionieren braucht: Anmeldung, Standort-Auswahl, Merkliste, Profil und deine Schritte im Wechsel-Helfer (§ 25 Abs. 2 TDDDG).</p>
 <h4>7. Wie lange speichern wir?</h4><p>Bis du die Inhalte oder dein Konto löschst. Das geht unter Profil → Konto. Meldungen bewahren wir auf, solange es zum Schutz der Nutzer nötig ist. Dienstleister löschen Protokolle und Sicherungen nach ihren eigenen Fristen.</p>
 <h4>8. Deine Rechte</h4><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dafür an ${A_M}. Du kannst dich außerdem bei einer Datenschutzbehörde beschweren, in Nordrhein-Westfalen bei der Landesbeauftragten für Datenschutz und Informationsfreiheit in Düsseldorf.</p>
@@ -1587,6 +1588,37 @@ Object.assign(A,{vw:v=>{S.vw=v==="a"?"a":"p";S.lg="";S.chip="Alle";S.fc=null;ren
  inno:async(v,t)=>{const c=curCV();if(!c||(t&&t.disabled))return;if(t)t.disabled=true;await sendMsg(c.id,"::NI::")},
  plchat:v=>plChat(v),plrep:v=>{const a=PL.find(p=>p.uid===v);if(a)reportSheet({uid:v,name:a.t,ctx:"spielerliste"})},
  ff:(v,t)=>{FF=+v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t));const s=$("g-l");s.innerHTML=lgOpts(s.value,FF)},fsave:()=>findSave(),foff:()=>findOff()});
+
+/* ===== Mit Google anmelden. Der Knopf erscheint von selbst, sobald Google in Supabase eingeschaltet ist ===== */
+let GOK=false,GGET=false,GRET=null,GMSG="",sbG=null;const GAPP="de.bolzplatzboerse.app://login";
+const gStore={getItem:k=>{try{return localStorage.getItem(k)}catch(e){return null}},setItem:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},removeItem:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const gMark=v=>v===undefined?gStore.getItem("bbgo")==="1":v?gStore.setItem("bbgo","1"):gStore.removeItem("bbgo");
+/* Rückweg von Google: Code oder Fehler aus der Adresse lesen und die Adresse gleich aufräumen */
+const gParse=u=>{const q=new URLSearchParams((String(u).split("#")[0].split("?")[1]||"")),h=new URLSearchParams(String(u).split("#")[1]||"");const c=q.get("code"),e=q.get("error_description")||h.get("error_description")||q.get("error")||h.get("error");return c||e?{c,e}:null};
+if(gMark()){GRET=gParse(location.href);if(GRET)try{history.replaceState(null,"",location.pathname)}catch(e){}}
+const gCan=()=>GOK&&(!inApp()||(capHas("Browser")&&capHas("App")));
+/* Eigene Verbindung mit PKCE, damit die Links in den E-Mails wie bisher funktionieren */
+const gClient=()=>sbG||(sbG=window.supabase.createClient(CFG.URL,CFG.KEY,{auth:{flowType:"pkce",storageKey:"bb-google",storage:gStore,autoRefreshToken:false,detectSessionInUrl:false,persistSession:true}}));
+async function gCheck(){if(GGET||!sb)return;GGET=true;try{const r=await fetch(CFG.URL+"/auth/v1/settings",{headers:{apikey:CFG.KEY}});const j=await r.json();GOK=!!(j&&j.external&&j.external.google===true)}catch(e){GGET=false}if(GOK&&gCan()&&AM==="in"&&!$("au").hidden)gKnopf()}
+const gBtn=()=>'<button class="btn w cdb" data-a="goo" id="goo">Mit Google anmelden</button>';
+function gKnopf(){const o=document.querySelector("#aub .od");if(o&&!$("goo")&&gCan())o.insertAdjacentHTML("afterend",gBtn())}
+const gErr=m=>/database error|saving new user|einladung|signups? not allowed/i.test(m)?(PRIV?"Zu dieser Google-Adresse gibt es noch kein Konto. Registriere dich zuerst mit deinem Einladungscode und derselben E-Mail.":"Das Konto konnte nicht angelegt werden. Bitte versuche es noch einmal."):/denied|cancel/i.test(m)?"Die Anmeldung mit Google wurde abgebrochen.":"Die Anmeldung mit Google hat nicht geklappt. Versuche es noch einmal oder nimm den Code per E-Mail.";
+const gShow=m=>{showAu("","in");const e=$("aer");if(e){e.className="er";e.textContent=m}};
+async function gEnd(r){gMark(false);if(!r)return false;if(r.e||!r.c){gShow(gErr(String(r.e||"")));return false}
+ try{const g=gClient(),x=await g.auth.exchangeCodeForSession(r.c),s=x.data&&x.data.session;if(x.error||!s)throw x.error||0;
+  /* Sitzung an die normale Verbindung übergeben, die zweite wird geleert */
+  const y=await sb.auth.setSession({access_token:s.access_token,refresh_token:s.refresh_token});Object.keys(localStorage).filter(k=>k.startsWith("bb-google")).forEach(k=>localStorage.removeItem(k));sbG=null;
+  if(y.error||!y.data.session)throw y.error||0;if(!USR||USR.id!==y.data.session.user.id)await setUser(y.data.session);$("au").hidden=true;return true}
+ catch(e){sbG=null;gShow(gErr(String(e&&e.message||"")));return false}}
+Object.assign(A,{goo:async(v,t)=>{const er=$("aer");er.className="er";er.textContent="";t.disabled=true;
+ try{const r=await gClient().auth.signInWithOAuth({provider:"google",options:{redirectTo:inApp()?GAPP:BASE,skipBrowserRedirect:true,queryParams:{prompt:"select_account"}}});if(r.error||!r.data.url)throw 0;gMark(true);
+  if(inApp()){await capP("Browser","open",{url:r.data.url});t.disabled=false}else location.assign(r.data.url)}
+ catch(e){gMark(false);t.disabled=false;er.textContent=gErr("")}}});
+/* In der App: Rückkehr über den eigenen Link, dazu die Zurück-Taste */
+if(inApp()&&capHas("App")&&window.Capacitor.nativeCallback){let zuletzt="";const an=u=>{u=String(u||"");if(!u.startsWith(GAPP)||u===zuletzt||!gMark())return;zuletzt=u;try{capP("Browser","close",{}).catch(()=>{})}catch(e){}gEnd(gParse(u)||{e:"abbruch"})};
+ try{window.Capacitor.nativeCallback("App","addListener",{eventName:"appUrlOpen"},d=>an(d&&d.url));
+  window.Capacitor.nativeCallback("App","addListener",{eventName:"backButton"},()=>{if(!$("shw").hidden)closeSheet();else if(!$("au").hidden)capP("App","minimizeApp",{});else if(!$("th").hidden)A.back();else if(S.view!==0)go(0);else capP("App","minimizeApp",{})});
+  window.addEventListener("load",()=>capP("App","getLaunchUrl",{}).then(d=>setTimeout(()=>an(d&&d.url),800)).catch(()=>{}))}catch(e){}}
 
 try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 boot();

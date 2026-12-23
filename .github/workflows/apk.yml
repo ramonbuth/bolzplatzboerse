@@ -26,7 +26,7 @@ jobs:
           mkdir -p www
           echo '<!doctype html><title>Bolzplatzboerse</title>' > www/index.html
           npm init -y
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/share@6 @capacitor/filesystem@6
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/share@6 @capacitor/filesystem@6 @capacitor/app@6 @capacitor/browser@6
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "de.bolzplatzboerse.app",
@@ -73,6 +73,17 @@ jobs:
           EOF
           cp $R/mipmap-anydpi-v26/ic_launcher.xml $R/mipmap-anydpi-v26/ic_launcher_round.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <application#' android/app/src/main/AndroidManifest.xml
+
+      - name: Rückweg von Google in die App
+        run: |
+          python3 - <<'EOF'
+          p='android/app/src/main/AndroidManifest.xml'
+          s=open(p,encoding='utf-8').read()
+          i=s.index('</intent-filter>')+len('</intent-filter>')
+          s=s[:i]+'<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="de.bolzplatzboerse.app" android:host="login"/></intent-filter>'+s[i:]
+          assert 'singleTask' in s
+          open(p,'w',encoding='utf-8').write(s)
+          EOF
 
       - name: APK bauen
         run: |
