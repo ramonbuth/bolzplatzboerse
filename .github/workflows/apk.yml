@@ -26,7 +26,7 @@ jobs:
           mkdir -p www
           echo '<!doctype html><title>Bolzplatzboerse</title>' > www/index.html
           npm init -y
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/share@6 @capacitor/filesystem@6 @capacitor/app@6 @capacitor/browser@6
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/share@6 @capacitor/filesystem@6 @capacitor/app@6 @capacitor/browser@6 @capacitor/push-notifications@6
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "de.bolzplatzboerse.app",
@@ -39,6 +39,8 @@ jobs:
           }
           EOF
           npx cap add android
+          cp app-icon/google-services.json android/app/google-services.json
+          mkdir -p android/app/src/main/res/drawable && cp app-icon/bb_push.xml android/app/src/main/res/drawable/bb_push.xml
 
       - name: Icon und Rechte
         run: |
@@ -47,7 +49,7 @@ jobs:
           for d in $R/mipmap-*dpi; do cp icon-192.png $d/ic_launcher.png; cp icon-192.png $d/ic_launcher_round.png; done
           cat > $R/values/ic_launcher_background.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
-          <resources><color name="ic_launcher_background">#0b0a0a</color></resources>
+          <resources><color name="ic_launcher_background">#0b0a0a</color><color name="bb_orange">#f05a16</color></resources>
           EOF
           mkdir -p $R/drawable-xxxhdpi $R/drawable-xxhdpi
           cp app-icon/bb_grund.png app-icon/bb_logo.png $R/drawable-xxxhdpi/
@@ -76,6 +78,8 @@ jobs:
           i=s.index('</intent-filter>')+len('</intent-filter>')
           s=s[:i]+'<intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="de.bolzplatzboerse.app" android:host="login"/></intent-filter>'+s[i:]
           assert 'singleTask' in s
+          m='<meta-data android:name="com.google.firebase.messaging.default_'
+          s=s.replace('</application>',m+'notification_icon" android:resource="@drawable/bb_push"/>'+m+'notification_color" android:resource="@color/bb_orange"/>'+m+'notification_channel_id" android:value="nachrichten"/></application>')
           open(p,'w',encoding='utf-8').write(s)
           EOF
 

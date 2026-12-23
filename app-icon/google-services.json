@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "22614852084",
+    "project_id": "bolzplatzboerse-cc0c7",
+    "storage_bucket": "bolzplatzboerse-cc0c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:22614852084:android:267fa056808107bf8179a1",
+        "android_client_info": {
+          "package_name": "de.bolzplatzboerse.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbpUsL4IVDEarqmel_Wn8Z1b4ARQtKIJ4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
