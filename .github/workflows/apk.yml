@@ -85,15 +85,34 @@ jobs:
 
       - name: APK bauen
         run: |
+          sed -i -E 's/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName "[^"]*"/versionName "1.${{ github.run_number }}"/' android/app/build.gradle
+          grep -E 'versionCode|versionName' android/app/build.gradle
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-          cd ..
-          cp android/app/build/outputs/apk/debug/app-debug.apk Bolzplatzboerse.apk
+          ./gradlew assembleRelease
+
+      - name: Mit dem festen Schlüssel unterschreiben
+        id: sign
+        env:
+          APP_KEY: ${{ secrets.APP_KEY }}
+        run: |
+          K="$RUNNER_TEMP/k"
+          trap 'rm -f "$K/k.pk8"' EXIT
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install cryptography
+          "$RUNNER_TEMP/v/bin/python" app-icon/signieren.py "$K" app-icon/app-zertifikat.pem
+          B=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "$B/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/a.apk
+          "$B/apksigner" sign --key "$K/k.pk8" --cert "$K/app-zertifikat.pem" --out Bolzplatzboerse.apk /tmp/a.apk
+          "$B/apksigner" verify --print-certs Bolzplatzboerse.apk
+          "$B/aapt" dump badging Bolzplatzboerse.apk | grep -E "^package|debuggable|POST_NOTIFICATIONS|FINE_LOCATION"
+          cp "$K/app-zertifikat.pem" .
 
       - name: Als Release bereitstellen
+        if: steps.sign.outputs.fest == 'ja'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
           name: Bolzplatzbörse APK ${{ github.run_number }}
-          files: Bolzplatzboerse.apk
+          files: |
+            Bolzplatzboerse.apk
+            app-zertifikat.pem
