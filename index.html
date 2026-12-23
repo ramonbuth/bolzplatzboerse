@@ -540,8 +540,12 @@ h2.t,.hero h1,.sec h3{font-weight:800}
 .cdh{font-size:25px;font-weight:750;letter-spacing:-.02em}.cdp{color:var(--soft);margin-top:8px;overflow-wrap:anywhere}
 .auth input.cdi{height:62px;font-size:28px;font-weight:700;letter-spacing:.22em;text-align:center}
 
+/* Handy im Modus "Desktopwebsite": Handy-Ansicht in normaler Größe zeigen */
+html.hd body{min-height:calc(100dvh / var(--z))}html.hd .th{height:auto}html.hd .sh{max-height:calc(92dvh / var(--z))}
+</style>
+<style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
-@media (min-width:900px){
+@media (min-width:900px) and (min-height:560px){
 body{--sbw:272px;--cl:340px;padding-left:var(--sbw)}
 .top{position:fixed;left:0;top:0;width:var(--sbw);max-width:none;margin:0;padding:22px 16px 0 20px;background:none;z-index:31}
 .top .brand{font-size:18px;overflow:visible}
@@ -569,14 +573,19 @@ body:has(#v2:not([hidden])) main{margin:0}
 /* Anmelden */
 .auth{padding-top:max(40px,calc(50vh - 400px))}.auth .in{max-width:440px;padding:34px;border-radius:30px;background:linear-gradient(#1a0f36cc,#0f0920cc);border:1px solid var(--line)}
 }
-@media (min-width:1180px){
+@media (min-width:1180px) and (min-height:560px){
 #ads{columns:2;column-gap:18px}#ads>.empty{column-span:all}.lga .ad{break-inside:avoid}.lgh{break-after:avoid;break-inside:avoid}.lga+.lga{margin-top:0;padding-top:16px}
 #v1:not([hidden]){display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:56px}
 #v1>.t,#v1>.sub{grid-column:1/-1}#rad{grid-row:3/5}#v1>.sec{grid-column:2;grid-row:3;margin-top:0}#clubs{grid-column:2;grid-row:4;align-self:start}.rw{width:100%;max-width:440px}
 #v3{max-width:none}#prof{columns:2;column-gap:18px}#prof>*{break-inside:avoid}#prof>*:first-child{margin-top:0}
 }
-@media (min-width:900px) and (max-width:1179px){body{--sbw:240px;--cl:250px}.top .brand{font-size:16px}.top{gap:8px;padding-left:14px}.top .logo{width:34px;height:34px}main{padding-left:26px;padding-right:26px}body:has(#v2:not([hidden])) .th,#v2::after{left:calc(var(--sbw) + var(--cl) + 44px)}}
+@media (min-width:900px) and (max-width:1179px) and (min-height:560px){body{--sbw:240px;--cl:250px}.top .brand{font-size:16px}.top{gap:8px;padding-left:14px}.top .logo{width:34px;height:34px}main{padding-left:26px;padding-right:26px}body:has(#v2:not([hidden])) .th,#v2::after{left:calc(var(--sbw) + var(--cl) + 44px)}}
 </style>
+<script>
+/* Handys mit eingeschalteter "Desktopwebsite" melden eine viel zu breite Seite. Dann Handy-Ansicht erzwingen. */
+(()=>{const f=()=>{const e=document.documentElement,g=document.getElementById("gross"),w=screen.width,z=w?window.innerWidth/w:1,an=navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=600&&window.innerWidth>=700&&z>1.3;
+e.classList.toggle("hd",an);g.media=an?"not all":"all";e.style.zoom=an?z:"";e.style.setProperty("--z",an?z:1)};let l=0;f();addEventListener("resize",()=>{if(innerWidth!==l){l=innerWidth;f()}})})();
+</script>
 </head>
 <body>
 <div class="bg"><i></i><i></i></div>
@@ -1192,6 +1201,7 @@ async function boot(){
  if(GRET){const g=GRET;GRET=null;if(await gEnd(g))renderAll();else await loadData()}
  else try{const r=await sb.auth.getSession();await setUser(r.data.session)}catch(e){await loadData()}
  if(!LOG&&!GUEST&&$("au").hidden){let seen=false;try{seen=!!localStorage.getItem("bbseen")}catch(e){}showAu("",PRIV||seen?"in":"up")}
+ gHeim();
  sb.auth.onAuthStateChange((ev,s)=>{
   if(ev==="PASSWORD_RECOVERY")setTimeout(()=>{$("au").hidden=true;recov()},0);
   else if(ev==="SIGNED_IN"&&s&&s.user&&(!USR||USR.id!==s.user.id))setTimeout(()=>setUser(s),0);
@@ -1634,6 +1644,9 @@ const gMark=v=>v===undefined?gStore.getItem("bbgo")==="1":v?gStore.setItem("bbgo
 /* Rückweg von Google: Code oder Fehler aus der Adresse lesen und die Adresse gleich aufräumen */
 const gParse=u=>{const q=new URLSearchParams((String(u).split("#")[0].split("?")[1]||"")),h=new URLSearchParams(String(u).split("#")[1]||"");const c=q.get("code"),e=q.get("error_description")||h.get("error_description")||q.get("error")||h.get("error");return c||e?{c,e}:null};
 if(gMark()){GRET=gParse(location.href);if(GRET)try{history.replaceState(null,"",location.pathname)}catch(e){}}
+/* Anmeldung kam aus der Android-App, Google hat aber auf die Webseite geleitet: zurück in die App. Nur sie kann den Code einlösen. */
+const GAPPC=(()=>{if(gMark()||inApp()||!(navigator.maxTouchPoints>0))return"";const r=gParse(location.href);if(!r||!r.c||!/^[\w-]{8,200}$/.test(r.c))return"";try{history.replaceState(null,"",location.pathname)}catch(e){}return GAPP+"?code="+encodeURIComponent(r.c)})();
+function gHeim(){if(!GAPPC)return;sheet(`<h3>Zurück zur App</h3><p>Google hat dich erkannt. Tippe auf den Knopf, dann geht es in der Bolzplatzbörse-App weiter.</p><div class="acts"><a class="btn pr w" id="gheim" style="text-decoration:none" href="${esc(GAPPC)}">In der App weitermachen</a></div>`);setTimeout(()=>{try{location.href=GAPPC}catch(e){}},300)}
 const gCan=()=>GOK&&(!inApp()||(capHas("Browser")&&capHas("App")));
 /* Eigene Verbindung mit PKCE, damit die Links in den E-Mails wie bisher funktionieren */
 const gClient=()=>sbG||(sbG=window.supabase.createClient(CFG.URL,CFG.KEY,{auth:{flowType:"pkce",storageKey:"bb-google",storage:gStore,autoRefreshToken:false,detectSessionInUrl:false,persistSession:true}}));
