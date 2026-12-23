@@ -286,11 +286,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(104px 
 .phr{display:flex;align-items:center;gap:16px}.phr>div{display:flex;flex-wrap:wrap;gap:8px}
 .phr label.btn{margin:0;display:inline-flex;color:var(--ink);font-weight:650;cursor:pointer}
 .hint{font-size:13.5px;color:var(--mute)!important}
-.duel{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;text-align:center;position:relative;padding:8px 0 12px}
-.duel b{font-size:21px;font-weight:700;color:var(--mute)}.duel b.w{color:#fff}
-.duel span{font-size:14px;color:var(--mute)}
-.duel.hd b{font-size:15px;color:var(--v3);overflow-wrap:anywhere}
-.dbar{position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:#e8798d;overflow:hidden}.dbar i{display:block;height:100%;background:var(--v2)}
 /* Bolzplatz-News */
 .bn{margin-top:18px}
 .bnh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -542,6 +537,20 @@ h2.t,.hero h1,.sec h3{font-weight:800}
 
 /* Handy im Modus "Desktopwebsite": Handy-Ansicht in normaler Größe zeigen */
 html.hd body{min-height:calc(100dvh / var(--z))}html.hd .th{height:auto}html.hd .sh{max-height:calc(92dvh / var(--z))}
+
+/* Profile je Rolle */
+.pa2{display:grid;grid-template-columns:1fr auto;gap:8px}.pa2 .btn{height:52px;gap:9px}.pa2 .btn .ic{width:20px;height:20px}
+#prof .list{margin-top:12px}#prof .card{margin-top:12px}
+.sk .skt{margin:9px 0 0}.sk .wa.gr{width:88px;height:95px}.sk .wa.gr img{width:88px;height:88px;border-radius:20px}.sk .wa.gr b{font-size:25px}
+.sk .skz,.card .skz{margin-top:14px}.skz b.lg{font-size:16px;line-height:25px}
+.card .skm{margin-top:12px}.card .skm+.days{margin-top:16px}.card .fx{margin-top:12px}.card h3+.days{margin-top:12px}
+.card .typ2+.bar{margin-top:12px}
+.stn div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.stn div:first-child{border-top:0}.stn b{font-weight:600;overflow-wrap:anywhere}.stn small{color:var(--mute);font-size:14px;white-space:nowrap}
+.fe button,.gsl button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;text-align:left;border-top:1px solid var(--line)}.fe .prg{margin-bottom:8px}.fe .prg+button,.gsl button:first-child{border-top:0}
+.fe button .ic{color:var(--v3);width:20px;height:20px}.fe .g,.gsl .g{flex:1;min-width:0;overflow-wrap:anywhere}.gsl button{padding:9px 0}.gsl small{display:block;color:var(--mute);font-size:13.5px}.gsl .go{width:16px;height:16px;opacity:.6}
+.sh .fold .fps{margin-top:8px}.sh .fps .chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:transparent}
+.sh .card{margin-top:12px}
+.card .kv{margin:8px 0 -8px}.fe>button:last-child,.gsl button:last-child,.stn div:last-child{margin-bottom:-8px}.gsl,.stn{margin-top:4px}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -678,25 +687,39 @@ const safeUrl=u=>/^https:\/\/[^\s<>"']{3,200}$/.test(String(u||""));
 
 /* ---------- Zustand ---------- */
 const S={city:"Castrop-Rauxel",view:0,chip:"Alle",q:"",fc:null,mk:"h",vw:"p",fav:[],th:null,tab:"k"};
-const defP=()=>({name:"",cat:"Mittelfeld",wish:"Kreisliga A",age:26,rad:15,ready:true,st:[60,60,60,60,60,60],foot:"Beidfüßig",height:0,club:"",bio:"",sp:0,to:0,as:0,mi:0,xp:0,career:[],hl:[],days:[0,0,0,0,0,0,0],vibe:3,av:0,wa:0,al:[],als:0,edited:false});
+/* Angaben für Vereine (vx) und Trainer (tx) */
+/* Listen nur hinten ergänzen: gespeichert wird die Nummer des Eintrags. */
+const BIET=["Kunstrasen","Rasenplatz","Flutlicht","Vereinsheim","Trikots gestellt","Hilfe bei Fahrtkosten","Physio","Torwarttraining","Jugendabteilung","Frauenteam","Zweite Mannschaft","Mannschaftsabende"];
+const LIZ=["Keine Lizenz","Basis-Coach","C-Lizenz","B-Lizenz","B+-Lizenz","A-Lizenz","A+-Lizenz","Pro-Lizenz"];
+const SYS=["4-4-2","4-3-3","4-2-3-1","4-1-4-1","3-5-2","3-4-3","5-3-2"];
+const IDEE=["Pressing","Ballbesitz","Konterspiel","Kompakte Abwehr","Flügelspiel","Standards","Talente fördern","Teamgeist","Disziplin","Fitness"];
+const AUFG=["Cheftrainer","Co-Trainer","Torwarttrainer","Jugendtrainer","Spielertrainer"];
+const vxLeer=()=>({o:"",g:0,m:0,z:"",a:"",b:[],k:"",w:""}),txLeer=()=>({l:-1,j:0,f:"",p:[],r:[]});
+const ixe=(a,L,n)=>Array.isArray(a)?[...new Set(a.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<L.length))].slice(0,n):[];
+const sauber=(s,n)=>String(s==null?"":s).trim().slice(0,n);
+function vxRein(x){x=x&&typeof x==="object"?x:{};const w=sauber(x.w,200);return{o:CITY[x.o]?x.o:"",g:num(x.g,1850,2100,0),m:num(x.m,0,60,0),z:sauber(x.z,30),a:sauber(x.a,90),b:ixe(x.b,BIET,12),k:sauber(x.k,40),w:w&&safeUrl(w)?w:""}}
+function txRein(x){x=x&&typeof x==="object"?x:{};return{l:Number.isInteger(x.l)&&x.l>=0&&x.l<LIZ.length?x.l:-1,j:num(x.j,0,60,0),f:SYS.includes(x.f)?x.f:"",p:ixe(x.p,IDEE,4),r:ixe(x.r,AUFG,5)}}
+const jahreT=n=>n+(n===1?" Jahr":" Jahre");
+const defP=()=>({name:"",cat:"Mittelfeld",wish:"Kreisliga A",age:26,rad:15,ready:true,st:[60,60,60,60,60,60],foot:"Beidfüßig",height:0,club:"",bio:"",sp:0,to:0,as:0,mi:0,xp:0,career:[],hl:[],days:[0,0,0,0,0,0,0],vibe:3,av:0,wa:0,al:[],als:0,edited:false,vx:vxLeer(),tx:txLeer()});
 let P=defP(),sb=null,USR=null,AC=null,LOG=false,GUEST=false,HAS_EXTRA=false;
 let ADS=[],CL=[],CV=[],SEEN={},CH=null,NF=[],BL=new Set();
 try{const s=JSON.parse(localStorage.getItem("bb4")||"null");if(s){if(CITY[s.city])S.city=s.city;if(s.mk==="f")S.mk="f";S.fav=Array.isArray(s.fav)?s.fav.slice(0,200):[];if(s.P)applyExtra(s.P,true)}}catch(e){}
 function save(){try{localStorage.setItem("bb4",JSON.stringify({uid:USR?USR.id:null,city:S.city,mk:S.mk,fav:S.fav,P:extraOf(P,true)}))}catch(e){}}
-function extraOf(p,withBasic){const o={st:p.st,foot:p.foot,height:p.height,club:p.club,bio:p.bio,sp:p.sp,to:p.to,as:p.as,mi:p.mi,xp:p.xp,career:p.career,hl:p.hl,days:p.days,vibe:p.vibe,av:p.av,wa:p.wa,al:p.al,als:p.als,edited:p.edited};if(withBasic){o.name=p.name;o.cat=p.cat;o.wish=p.wish;o.age=p.age;o.rad=p.rad;o.ready=p.ready}return o}
+function extraOf(p,withBasic){const o={st:p.st,foot:p.foot,height:p.height,club:p.club,bio:p.bio,sp:p.sp,to:p.to,as:p.as,mi:p.mi,xp:p.xp,career:p.career,hl:p.hl,days:p.days,vibe:p.vibe,av:p.av,wa:p.wa,al:p.al,als:p.als,edited:p.edited};if(!LOG||isV())o.vx=p.vx;if(!LOG||myRole()==="Trainer")o.tx=p.tx;if(withBasic){o.name=p.name;o.cat=p.cat;o.wish=p.wish;o.age=p.age;o.rad=p.rad;o.ready=p.ready}return o}
 function applyExtra(x,withBasic){if(!x||typeof x!=="object")return;
  P.av=num(x.av,0,9e15,0);P.wa=num(x.wa,0,9e15,0);
  if(Array.isArray(x.al))P.al=x.al.slice(0,3).map(a=>({k:["v","s",""].includes(a&&a.k)?a.k:"",c:CAT.includes(a&&a.c)?a.c:"",l:LG.includes(a&&a.l)?a.l:"",km:num(a&&a.km,5,60,15),f:a&&a.f?1:0}));
  P.als=num(x.als,0,9e15,P.als||0);
  if(Array.isArray(x.st)&&x.st.length===6)P.st=x.st.map(v=>num(v,1,99,60));
  if(["Beidfüßig","Rechts","Links"].includes(x.foot))P.foot=x.foot;
- P.height=num(x.height,0,230,P.height);P.club=String(x.club==null?P.club:x.club).slice(0,40);P.bio=String(x.bio==null?P.bio:x.bio).slice(0,160);
+ P.height=num(x.height,0,230,P.height);P.club=String(x.club==null?P.club:x.club).slice(0,40);P.bio=String(x.bio==null?P.bio:x.bio).slice(0,300);
  P.sp=num(x.sp,0,999,P.sp);P.to=num(x.to,0,999,P.to);P.as=num(x.as,0,999,P.as);P.mi=num(x.mi,0,9999,P.mi);P.xp=num(x.xp,0,60,P.xp);
  if(Array.isArray(x.career))P.career=x.career.slice(0,4).map(c=>({y:String(c&&c.y||"").slice(0,9),c:String(c&&c.c||"").slice(0,40)})).filter(c=>c.c);
  if(Array.isArray(x.hl))P.hl=x.hl.slice(0,3).map(h=>({t:String(h&&h.t||"Highlight").slice(0,40),u:String(h&&h.u||"")})).filter(h=>safeUrl(h.u));
  if(Array.isArray(x.days)&&x.days.length===7)P.days=x.days.map(v=>v?1:0);
  P.vibe=num(x.vibe,1,5,P.vibe);
  if(typeof x.edited==="boolean")P.edited=x.edited;
+ if(x.vx)P.vx=vxRein(x.vx);if(x.tx)P.tx=txRein(x.tx);
  if(withBasic){if(typeof x.name==="string")P.name=x.name.slice(0,60);if(CAT.includes(x.cat))P.cat=x.cat;if(LG.includes(x.wish))P.wish=x.wish;P.age=num(x.age,14,80,P.age);P.rad=num(x.rad,1,100,P.rad);if(typeof x.ready==="boolean")P.ready=x.ready}}
 
 /* ---------- Hilfen: Trainingstage, Vibe, Typ, Wert ---------- */
@@ -748,11 +771,6 @@ function matchOf(a){const li=lgLv(a.l),lp=lgLv(P.wish),dl=Math.abs(li-lp),d=km(a
  const U=C.filter(c=>!c.unk),sum=U.reduce((s,c)=>s+c.pts,0),mx=U.reduce((s,c)=>s+c.max,0);
  return{t:clamp(Math.round(sum/mx*100),12,99),C,d}}
 const ovr=st=>Array.isArray(st)?Math.round(st.reduce((a,b)=>a+b,0)/6):0;
-function strength(){const c=[[!!P.name,10],[!!P.cat,5],[!!P.wish,5],[P.edited,15],[!!P.bio,15],[!!P.club,10],[P.career.length>0,10],[P.hl.length>0,10],[P.days.some(Boolean),10],[P.height>0,10]];
- const sc=c.reduce((s,x)=>s+(x[0]?x[1]:0),0);
- const tips=[];if(!P.edited)tips.push("Bewerte deine Stärken");if(!P.bio)tips.push("Schreib einen Kurztext über dich");if(!P.club)tips.push("Trage deinen Verein ein");if(!P.career.length)tips.push("Füge eine Station hinzu");if(!P.hl.length)tips.push("Verlinke ein Highlight");if(!P.days.some(Boolean))tips.push("Gib deine Trainingstage an");
- return{sc:Math.min(100,sc),tips}}
-const lvlOf=s=>s<35?"Rookie":s<65?"Talent":s<90?"Stammspieler":"Kapitän";
 const first=()=>String(P.name||"").split(" ")[0];
 const unread=()=>CV.reduce((s,c)=>s+c.unread,0);
 function toast(m,ms){const e=$("ts");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),ms||3800)}
@@ -767,7 +785,7 @@ function parseMsg(b){b=String(b||"");
  if(b.startsWith("::OK::")&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(b.slice(6)))return{t:"ok",iso:b.slice(6)};
  if(b.startsWith("::NO::")&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(b.slice(6)))return{t:"no",iso:b.slice(6)};
  if(b==="::NI::")return{t:"ni"};
- const kd=b.startsWith("::CARD::")?"card":b.startsWith("::IN::")?"in":"";if(kd){try{const j=JSON.parse(b.slice(kd==="card"?8:6));return{t:kd,d:{name:String(j.n||"Spieler").slice(0,40),cat:CAT.includes(j.c)?j.c:"Mittelfeld",st:Array.isArray(j.s)&&j.s.length===6?j.s.map(v=>num(v,1,99,60)):null,club:String(j.cl||"").slice(0,40),league:LG.includes(j.l)?j.l:"",age:num(j.a,0,80,0),ready:!!j.r,sp:j.z?num(j.z[0],0,999,0):null,to:j.z?num(j.z[1],0,999,0):null,as:j.z?num(j.z[2],0,999,0):null}}}catch(e){}return{t:"txt",s:kd==="in"?"Interesse":"Steckbrief"}}
+ const kd=b.startsWith("::CARD::")?"card":b.startsWith("::IN::")?"in":"";if(kd){try{const j=JSON.parse(b.slice(kd==="card"?8:6));const kr=kartenRolle(j);if(kr)return{t:kd,d:kr};return{t:kd,d:{name:String(j.n||"Spieler").slice(0,40),cat:CAT.includes(j.c)?j.c:"Mittelfeld",st:Array.isArray(j.s)&&j.s.length===6?j.s.map(v=>num(v,1,99,60)):null,club:String(j.cl||"").slice(0,40),league:LG.includes(j.l)?j.l:"",age:num(j.a,0,80,0),ready:!!j.r,sp:j.z?num(j.z[0],0,999,0):null,to:j.z?num(j.z[1],0,999,0):null,as:j.z?num(j.z[2],0,999,0):null}}}catch(e){}return{t:"txt",s:kd==="in"?"Interesse":"Steckbrief"}}
  return{t:"txt",s:b}}
 const fmtPT=i=>{const d=new Date(i);return d.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})+", "+fmtT(d)+" Uhr"};
 function ptStatus(c,i){let s="open";c.msgs.forEach(m=>{const p=parseMsg(m.b);if((p.t==="ok"||p.t==="no")&&p.iso===i)s=p.t});return s}
@@ -841,7 +859,7 @@ function renderRadar(){const A=mAds(),C=allClubs(),o=CITY[S.city],R=128,MX=35,cn
 function renderInbox(){
  if(!LOG){$("inbox").innerHTML='<div class="empty">Melde dich an, um mit Vereinen und Spielern zu schreiben.<br><br><button class="btn pr" data-a="login">Anmelden</button></div>';return}
  $("inbox").innerHTML=CV.length?'<div class="list" style="margin:0">'+CV.map(c=>{const l=c.msgs.filter(m=>parseMsg(m.b).t!=="re").pop(),d=l?new Date(l.at):null;
-  return `<button class="cv ${c.unread?"un":""}" data-a="open" data-v="${esc(c.id)}">${av(c.n,"",avUrl(c.pid,c.pav))}<div class="i"><div class="r1"><b>${esc(c.n)}</b><time>${d?(d.toDateString()===new Date().toDateString()?fmtT(d):dayLabel(d)):""}</time></div>${c.ad?`<span class="ra">${esc(c.ad)}</span>`:""}<div class="lm">${l?(l.f==="m"?"Du: ":"")+esc(prevText(l)):"Schreib die erste Nachricht"}</div></div>${c.unread?`<span class="un-b">${c.unread}</span>`:""}</button>`}).join("")+"</div>":'<div class="empty">Noch keine Chats.<br>Öffne ein Gesuch und tippe auf „Nachricht schreiben“.</div>'}
+  return `<button class="cv ${c.unread?"un":""}" data-a="open" data-v="${esc(c.id)}">${c.role==="Verein"&&c.pwa?wap(c.n,c.pid,""):av(c.n,"",avUrl(c.pid,c.pav))}<div class="i"><div class="r1"><b>${esc(c.n)}</b><time>${d?(d.toDateString()===new Date().toDateString()?fmtT(d):dayLabel(d)):""}</time></div>${c.ad?`<span class="ra">${esc(c.ad)}</span>`:""}<div class="lm">${l?(l.f==="m"?"Du: ":"")+esc(prevText(l)):"Schreib die erste Nachricht"}</div></div>${c.unread?`<span class="un-b">${c.unread}</span>`:""}</button>`}).join("")+"</div>":'<div class="empty">Noch keine Chats.<br>Öffne ein Gesuch und tippe auf „Nachricht schreiben“.</div>'}
 
 /* ---------- Chat-Verlauf ---------- */
 function msgsHTML(c){let h="",ld="",prev=null;const RM=reacts(c);
@@ -855,7 +873,7 @@ function msgsHTML(c){let h="",ld="",prev=null;const RM=reacts(c);
   if(p.t==="pt"){cls=" kpt";const st=ptStatus(c,p.iso);
    inner=`<div class="pt"><div class="k">Probetraining</div><div class="d">${esc(fmtPT(p.iso))}</div>${p.ort?`<div class="o">${esc(p.ort)}</div>`:""}<div class="st ${st==="ok"?"ok":st==="no"?"no":"wa"}">${st==="ok"?"Zugesagt":st==="no"?"Abgesagt":mine?"Warte auf Antwort …":"Wartet auf deine Antwort"}</div>${st==="open"&&!mine?`<div class="a"><button class="btn pr sm" data-a="ptok" data-v="${p.iso}">Zusagen</button><button class="btn sm" data-a="ptno" data-v="${p.iso}">Absagen</button></div>`:""}${st==="ok"?`<div class="a"><button class="btn sm" data-a="ics" data-v="${p.iso}">${ic("cal")}In den Kalender</button></div>`:""}${tm}</div>`}
   else if(p.t==="in"){cls=" kcd";inner=inHTML(c,p,mine,tm)}
-  else if(p.t==="card"){cls=" kcd";inner=`<div class="wn" style="font-size:11.5px;font-weight:800;color:#d8b4fe;margin-bottom:6px;text-align:${mine?"right":"left"}">${mine?"Du":esc(c.n)} teilt einen Steckbrief</div>${steck(p.d,true)}${tm}`}
+  else if(p.t==="card"){cls=" kcd";inner=`<div class="wn" style="font-size:11.5px;font-weight:800;color:#d8b4fe;margin-bottom:6px;text-align:${mine?"right":"left"}">${mine?"Du":esc(c.n)} teilt ${p.d.ro==="v"?"das Vereinsprofil":"einen Steckbrief"}</div>${p.d.ro?miniRolle(p.d,mine?(P.wa&&USR?USR.id:""):c.pwa?c.pid:""):steck(p.d,true)}${tm}`}
   else{if(EMO.test(p.s.trim()))cls=" big";inner=(ng&&!cls?`<span class="wn">${mine?"Du":esc(c.n)}</span>`:"")+(cls?`<span class="em">${esc(p.s.trim())}</span>`:esc(p.s))+tm}
   const rs=RM[m.id],rk=rs?Object.values(rs).filter(Boolean):[],op=String(S.rx)===String(m.id)&&!thLock(c);
   h+=`<div class="row ${mine?"m":"t"}${cls}${ng?" ng":""}"><div class="bub" data-a="msgt" data-v="${esc(m.id)}">${inner}</div></div>${rk.length?`<div class="rxs ${mine?"m":""}"><button data-a="msgt" data-v="${esc(m.id)}" aria-label="Reaktionen">${[...new Set(rk)].join("")}${rk.length>1?`<b>${rk.length}</b>`:""}</button></div>`:""}${op?`<div class="rxb ${mine?"m":""}">${RX.map(e=>`<button data-a="rx" data-v="${esc(m.id)}|${e}" class="${rs&&rs.m===e?"on":""}" aria-label="Mit ${e} reagieren">${e}</button>`).join("")}</div>`:""}`;prev=m});
@@ -864,41 +882,15 @@ function renderMsgs(toBottom){const c=curCV(),ml=$("ml");if(!c||!ml)return;const
  ml.innerHTML=msgsHTML(c);if(toBottom||near)ml.scrollTop=ml.scrollHeight;else ml.scrollTop=top}
 function buildThread(c){const ad=ADS.find(a=>a.rid===c.adId);
  $("th").hidden=false;S.rx=null;
- $("th").innerHTML=`<header><button class="ib" data-a="back" aria-label="Zurück">${ic("back")}</button><button class="who" data-a="pprof">${av(c.n,"",avUrl(c.pid,c.pav))}<div style="min-width:0"><b>${esc(c.n)}</b><small>${c.role?esc(c.role)+" · ":""}Profil ansehen</small></div></button><button class="ib" data-a="tmenu" aria-label="Mehr">${ic("dots")}</button></header>
+ $("th").innerHTML=`<header><button class="ib" data-a="back" aria-label="Zurück">${ic("back")}</button><button class="who" data-a="pprof">${c.role==="Verein"&&c.pwa?wap(c.n,c.pid,""):av(c.n,"",avUrl(c.pid,c.pav))}<div style="min-width:0"><b>${esc(c.n)}</b><small>${c.role?esc(c.role)+" · ":""}Profil ansehen</small></div></button><button class="ib" data-a="tmenu" aria-label="Mehr">${ic("dots")}</button></header>
 ${c.ad?`<button class="ctx" data-a="ctxad">${ic("horn")}<div><b>${esc(c.ad)}</b></div>${ad?ic("go","go"):""}</button>`:""}
 ${rtBanner(c)}<div class="ml" id="ml"></div>
-${thLock(c)?`<p class="lock">${lockTxt(c)}</p>`:`<div class="qr"><button data-a="qpt">${ic("cal")}Probetraining</button><button data-a="qcard">${ic("card")}Mein Steckbrief</button>${quick().map(q=>`<button data-a="q" data-v="${esc(q[1])}">${esc(q[0])}</button>`).join("")}</div>
+${thLock(c)?`<p class="lock">${lockTxt(c)}</p>`:`<div class="qr"><button data-a="qpt">${ic("cal")}Probetraining</button><button data-a="qcard">${ic("card")}${isV()?"Unser Profil":"Mein Steckbrief"}</button>${quick().map(q=>`<button data-a="q" data-v="${esc(q[1])}">${esc(q[0])}</button>`).join("")}</div>
 <div id="emp" class="emp" hidden></div>
 <div class="cp"><button class="emb" data-a="emo" aria-label="Emojis" aria-expanded="false">${ic("smile")}</button><textarea id="mi" rows="1" maxlength="1000" placeholder="Nachricht schreiben …" aria-label="Nachricht"></textarea><button class="snd" data-a="send" aria-label="Senden"><svg viewBox="0 0 24 24"><path d="M3 20.5v-6l9-2.5-9-2.5v-6L22 12z"/></svg></button></div>`}`;
  renderMsgs(true)}
 
 /* ---------- Profil ---------- */
-function renderProfile(){const T=[["k","Steckbrief"],["d","Details"],["a","Konto"]];
- $("ptabs").innerHTML=T.map(t=>`<button data-a="ptab" data-v="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join("");
- const s=strength(),myAds=ADS.filter(a=>a.mine).length,pts=CV.reduce((n,c)=>n+c.msgs.filter(m=>{const p=parseMsg(m.b);return p.t==="pt"&&ptStatus(c,p.iso)==="ok"}).length,0);
- const li=(act,i,t,sub,v)=>`<button class="li" data-a="${act}">${ic(i)}<span class="g">${t}${sub?`<small>${sub}</small>`:""}</span>${v||ic("go","go")}</button>`;
- let h="";
- if(!LOG)h+=`<div class="card" style="margin:0 0 16px"><h3>Du schaust als Gast</h3><p style="margin-bottom:14px">Mit einem Konto wird dein Profil gespeichert und andere finden dich.</p><button class="btn pr w" data-a="login">Anmelden oder registrieren</button></div>`;
- if(S.tab==="k"){
-  const B=[["🎯","Torjäger",P.to>=10],["🏟️","Vielspieler",P.sp>=30],["🎁","Vorbereiter",P.as>=10],["✅","Spielbereit",LOG&&P.ready],["📣",isS()?"Sichtbar":"Erstes Gesuch",isS()?!!MEL:myAds>0],["💬","Gesprächig",CV.length>0],["🤝","Probe\u00adtraining",pts>0],["🎬","Highlight",P.hl.length>0],["⭐","Profil-Profi",s.sc>=80],["🧠","Stärken",P.edited],["📅","Immer bereit",P.days.filter(Boolean).length>=3],["👑","Kapitän",s.sc>=90]],on=B.filter(b=>b[2]).length;
-  h+=steck(myCard())+`<div class="pa"><button class="btn" data-a="pedit">${ic("edit")}Bearbeiten</button><button class="btn" data-a="share">${ic("share")}Teilen</button><button class="btn" data-a="pad">${ic("horn")}${isS()?"Sichtbar":"Gesuch"}</button></div>
-<div class="list">${isV()?"":`<div class="li"><span class="g">Wechselbereit<small>${isS()?MEL?"Vereine sehen dich, noch "+plTage()+" Tage":"Vereine können dich gerade nicht finden":"Offen für ein Probetraining"}</small></span><button class="sw2" role="switch" aria-checked="${isS()?!!MEL:P.ready}" data-a="rdy" aria-label="Wechselbereit"></button></div>`}${li("wh","swap","Wechsel-Helfer","Fristen und Schritte zum neuen Verein")}${li("wrap","gift","Saison-Rückblick "+seasonLbl())}</div>
-${s.sc<100?`<div class="card"><h3>Profil zu ${s.sc} % fertig<small>${lvlOf(s.sc)}</small></h3><div class="prg"><i style="width:${s.sc}%"></i></div>${s.tips.length?`<p>Als Nächstes: ${esc(s.tips[0])}</p>`:""}</div>`:""}
-<details class="card fold" style="border:0;padding:4px 16px"><summary>Erfolge<small>${on} von ${B.length}</small>${ic("down")}</summary><div><div class="bg3">${B.slice().sort((x,y)=>(y[2]?1:0)-(x[2]?1:0)).map(b=>`<div class="bd ${b[2]?"on":""}"><span>${b[0]}</span>${b[1]}</div>`).join("")}</div></div></details>`}
- else if(S.tab==="d"){
-  const ch=[["Wunschliga",P.wish],["Einstellung",VIBE[P.vibe]],["Umkreis","bis "+P.rad+" km"]].filter(Boolean);
-  h+=`<div class="card" style="margin-top:0"><h3>Über mich</h3><p>${P.bio?esc(P.bio):'<span style="color:var(--mute)">Noch kein Text. Erzähl in zwei Sätzen, was dich als Spieler ausmacht.</span>'}</p><div class="kv" style="margin-bottom:-8px">${ch.map(c=>`<div><span>${c[0]}</span><b>${esc(c[1])}</b></div>`).join("")}</div></div>
-${P.edited?`<div class="card"><h3>Stärken<small>selbst bewertet</small></h3>${P.st.map((v,k)=>`<div class="bar"><span>${STN[k]}</span><div><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("")}</div>`:""}
-<div class="card"><h3>Spielertyp</h3>${typCard()}</div>
-<div class="card"><h3>Trainingstage</h3><div class="days">${DAYS.map((d,i)=>`<span class="${P.days[i]?"on":""}">${d}</span>`).join("")}</div></div>
-<div class="card"><h3>Highlights</h3>${P.hl.length?P.hl.map(x=>`<a class="lnk" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${ic("play")}${esc(x.t)}</a>`).join(""):'<p style="color:var(--mute)">Verlinke Videos deiner besten Szenen.</p>'}</div>${ratingHTML(USR&&USR.id,true)}
-<button class="btn pr w" style="margin-top:16px" data-a="pedit">Profil bearbeiten</button>`}
- else{if(LOG&&AC)h+=`<div class="list" style="margin-top:0"><div class="li">${ic("mail")}<span class="g">E-Mail</span><span class="val">${esc(AC.email)}</span></div><div class="li">${ic("user")}<span class="g">Rolle</span><span class="val">${esc(AC.role)}</span></div></div>`;
-  h+=kontoExtra()+(LOG?`<div class="list" style="margin-top:28px"><button class="li" data-a="out">${ic("out")}<span class="g">Abmelden</span></button><button class="li red" data-a="delacc">${ic("bin")}<span class="g">Konto löschen</span></button></div>`:"")+legalLinks()}
- $("prof").innerHTML=h}
-
-function typCard(){if(!P.edited)return'<p style="color:var(--mute)">Bewerte zuerst deine Stärken, dann sagen wir dir, welcher Spielertyp du bist.</p><button class="btn sm" style="margin-top:10px" data-a="pedit">Stärken bewerten</button>';
- const t=typeOf(P.st);return `<div class="typ2"><b>${esc(t.n)}</b><span>${esc(t.why)}</span></div><p style="margin-top:8px">Passt am besten auf: <b>${esc(t.cat)}</b>${t.cat!==P.cat?` · Du suchst als ${esc(P.cat)}. Probier auch mal ${esc(t.cat)}-Gesuche.`:" · Das passt zu deiner Position."}</p>`}
 /* ---------- Navigation ---------- */
 const NV=[["Start",'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',0],["Radar",'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-5"/>',1],null,["Chat",'<path d="M4 5h16v11H9l-5 4z"/>',2],["Profil",'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',3]];
 function nav(){const u=unread();$("bd").hidden=!u;const nv=$("nv");
@@ -911,7 +903,7 @@ function go(v){S.view=v;for(let k=0;k<4;k++)$("v"+k).hidden=k!==v;nav();window.s
 function renderAll(){renderHero();renderAds();renderBn();renderRadar();renderInbox();renderProfile();nav()}
 
 /* ---------- Anmeldung ---------- */
-let PARTNER=null,AM="up",NT="v",NV_={tr:[],vb:3},PT={d:"",t:"19:00"},LS_UID=null;
+let AM="up",NT="v",NV_={tr:[],vb:3},PT={d:"",t:"19:00"},LS_UID=null;
 try{const s=JSON.parse(localStorage.getItem("bb4")||"null");LS_UID=s&&s.uid||null}catch(e){}
 const BASE=location.origin+location.pathname;
 function amsg(e){const m=String(e&&e.message||"");
@@ -958,7 +950,7 @@ async function setUser(s){USR=s&&s.user||null;LOG=!!USR;
   if(LS_UID!==USR.id){P=defP()}
   AC={email:USR.email,role:(p&&p.role)||"Spieler"};
   HAS_EXTRA=!!p&&("extra" in p);
-  if(p){if(p.name)P.name=p.name;if(CAT.includes(p.playing_position))P.cat=p.playing_position;if(p.age)P.age=p.age;if(LG.includes(p.wish_league))P.wish=p.wish_league;if(p.radius_km)P.rad=p.radius_km;P.ready=p.ready!==false;if(p.extra&&typeof p.extra==="object")applyExtra(p.extra)}
+  if(p){if(p.name)P.name=p.name;if(CAT.includes(p.playing_position))P.cat=p.playing_position;if(p.age)P.age=p.age;if(LG.includes(p.wish_league))P.wish=p.wish_league;if(p.radius_km)P.rad=p.radius_km;P.ready=p.ready!==false;if(AC.role==="Trainer")P.cat="Trainer";if(p.extra&&typeof p.extra==="object")applyExtra(p.extra)}
   LS_UID=USR.id;save();$("au").hidden=true;try{localStorage.setItem("bbseen","1")}catch(e){}}
  else{AC=null;HAS_EXTRA=false}
  await loadData();
@@ -979,13 +971,13 @@ async function sendMsg(cid,text){text=String(text).slice(0,1000);const r=await s
 async function loadChats(){if(!sb||!LOG||!USR)return;
  try{const c=await sb.from("conversations").select("id,ad_id,user_a,user_b,last_message_at").order("last_message_at",{ascending:false}).limit(50);
   if(c.error)return;
-  const ids=c.data.map(x=>x.id),oth={},names={},roles={},pavs={};c.data.forEach(x=>{oth[x.id]=x.user_a===USR.id?x.user_b:x.user_a});
+  const ids=c.data.map(x=>x.id),oth={},names={},roles={},pavs={},pwas={};c.data.forEach(x=>{oth[x.id]=x.user_a===USR.id?x.user_b:x.user_a});
   const pids=[...new Set(Object.values(oth))];await loadBlocks();await loadRatings(pids);
-  if(pids.length){let p=await sb.from("profiles").select("id,name,role,extra").in("id",pids);if(p.error)p=await sb.from("profiles").select("id,name,role").in("id",pids);if(!p.error)p.data.forEach(r=>{names[r.id]=r.name;roles[r.id]=r.role;const ex=r.extra&&typeof r.extra==="object"?+r.extra.av:0;pavs[r.id]=ex>0?ex:0})}
+  if(pids.length){let p=await sb.from("profiles").select("id,name,role,extra").in("id",pids);if(p.error)p=await sb.from("profiles").select("id,name,role").in("id",pids);if(!p.error)p.data.forEach(r=>{names[r.id]=r.name;roles[r.id]=r.role;const ex=r.extra&&typeof r.extra==="object"?+r.extra.av:0;pavs[r.id]=ex>0?ex:0;pwas[r.id]=r.extra&&+r.extra.wa>0?1:0})}
   const by={};if(ids.length){const m=await sb.from("messages").select("*").in("conversation_id",ids).order("created_at",{ascending:true}).limit(2000);if(!m.error)m.data.forEach(r=>{(by[r.conversation_id]=by[r.conversation_id]||[]).push(r)})}
   const sig=()=>{const c=curCV();return c?c.msgs.length+":"+c.msgs.filter(m=>m.rd).length:""},before=sig();
   CV=c.data.map(x=>{let un=0;const arr=(by[x.id]||[]).map(r=>{SEEN[r.id]=1;const mine=r.sender_id===USR.id;if(!mine&&!r.read_at&&!String(r.body).startsWith("::RE::")&&String(S.th)!==String(x.id))un++;return{id:r.id,f:mine?"m":"t",b:r.body,at:r.created_at,rd:!!r.read_at}});
-   const ad=ADS.find(q=>q.rid===x.ad_id);return{id:x.id,adId:x.ad_id,n:names[oth[x.id]]||"Nutzer",role:roles[oth[x.id]]||"",pid:oth[x.id],pav:pavs[oth[x.id]]||0,ad:ad?ad.t:"",unread:un,msgs:arr}});
+   const ad=ADS.find(q=>q.rid===x.ad_id);return{id:x.id,adId:x.ad_id,n:names[oth[x.id]]||"Nutzer",role:roles[oth[x.id]]||"",pid:oth[x.id],pav:pavs[oth[x.id]]||0,pwa:pwas[oth[x.id]]||0,ad:ad?ad.t:"",unread:un,msgs:arr}});
   CV=CV.filter(c=>!BL.has(c.pid));if(S.th&&!curCV()){S.th=null;$("th").hidden=true}
   renderInbox();renderHero();renderProfile();nav();if(S.th&&sig()!==before)renderMsgs(false)}catch(e){}}
 function openThread(id){const c=CV.find(x=>String(x.id)===String(id));if(!c)return;S.th=c.id;c.unread=0;markRead(c.id);buildThread(c);renderInbox();nav()}
@@ -1020,34 +1012,37 @@ async function shareCard(){const W=1080,H=1350,cv=document.createElement("canvas
  const pn=(a,b,w,h,r)=>{rr(a,b,w,h,r);x.fillStyle="rgba(8,4,20,.45)";x.fill();x.strokeStyle="rgba(196,167,255,.35)";x.lineWidth=2;x.stroke()};
  try{const im=new Image();im.src=LOGO;await im.decode();x.save();rr(70,64,92,92,26);x.clip();x.drawImage(im,70,64,92,92);x.restore()}catch(e){}
  T("Bolzplatzbörse",186,126,46,800,"#fff");
- /* Foto oder Trikot */
+ /* Foto, Wappen oder Trikot */
+ const vv=isV(),tt=LOG&&myRole()==="Trainer",vx=P.vx,tx=P.tx;
  pn(70,210,270,310,44);let ph=false;
- if(LOG&&USR&&P.av){try{const pi=new Image();pi.crossOrigin="anonymous";pi.src=avUrl(USR.id,P.av);await pi.decode();x.save();rr(70,210,270,310,44);x.clip();const sc=Math.max(270/pi.width,310/pi.height);x.drawImage(pi,70+(270-pi.width*sc)/2,210+(310-pi.height*sc)*.25,pi.width*sc,pi.height*sc);x.restore();ph=true}catch(e){}}
+ if(LOG&&USR&&(vv?P.wa:P.av)){try{const pi=new Image();pi.crossOrigin="anonymous";pi.src=vv?waUrl(USR.id):avUrl(USR.id,P.av);await pi.decode();x.save();rr(70,210,270,310,44);x.clip();if(vv){x.fillStyle="#fff";x.fillRect(70,210,270,310)}const sc=(vv?Math.min:Math.max)(270/pi.width,310/pi.height);x.drawImage(pi,70+(270-pi.width*sc)/2,210+(310-pi.height*sc)*(vv?.5:.25),pi.width*sc,pi.height*sc);x.restore();ph=true}catch(e){}}
  if(!ph){x.save();x.translate(97,275);x.scale(3,3);x.fillStyle="#d8c4ff";x.fill(new Path2D(JERSEY));x.restore()}
- rr(380,222,104,64,20);x.fillStyle="#a02fe0";x.fill();T(CODE[P.cat]||"",432,267,36,800,"#fff","center");
- if(P.ready){rr(502,222,280,64,32);x.fillStyle="rgba(52,211,153,.2)";x.fill();T("Wechselbereit",642,265,32,700,"#9ff0cd","center")}
- T(P.name||"Dein Name",380,374,74,800,"#fff","left",W-450);T(P.age+" Jahre",380,436,36,500,"#d6ccf3");T(P.wish,380,488,36,500,"#d6ccf3");
+ if(vv){rr(380,222,160,64,20);x.fillStyle="#a02fe0";x.fill();T("Verein",460,266,34,800,"#fff","center")}else{rr(380,222,104,64,20);x.fillStyle="#a02fe0";x.fill();T(CODE[P.cat]||"",432,267,36,800,"#fff","center")}
+ if(!vv&&(isS()?MEL||P.ready:P.ready)){rr(502,222,280,64,32);x.fillStyle="rgba(52,211,153,.2)";x.fill();T(tt?"Offen für Angebote":"Wechselbereit",642,265,32,700,"#9ff0cd","center",250)}
+ T((vv?vName():P.name)||"Dein Name",380,374,74,800,"#fff","left",W-450);T(vv?vx.o:P.age+" Jahre",380,436,36,500,"#d6ccf3");T(P.wish,380,488,36,500,"#d6ccf3");
  /* Feld */
  const fx=70,fy=560,fw=270,fh=392,k=fw/80;pn(fx,fy,fw,fh,24);x.strokeStyle="rgba(216,196,255,.5)";x.lineWidth=3;x.beginPath();x.moveTo(fx,fy+fh/2);x.lineTo(fx+fw,fy+fh/2);x.stroke();x.beginPath();x.arc(fx+fw/2,fy+fh/2,38,0,7);x.stroke();x.strokeRect(fx+22*k,fy,36*k,52);x.strokeRect(fx+22*k,fy+fh-52,36*k,52);
- const q=PXY[P.cat];if(q){const a=fx+q[0]*k,b=fy+q[1]/116*fh;x.fillStyle="rgba(192,38,211,.3)";x.beginPath();x.arc(a,b,52,0,7);x.fill();x.fillStyle="#a02fe0";x.beginPath();x.arc(a,b,37,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=4;x.stroke();T(CODE[P.cat],a,b+11,31,800,"#fff","center")}
- [["Position",P.cat],["Starker Fuß",P.foot],["Verein",P.club||"Vereinslos"],["Größe",P.height?P.height+" cm":""],["Erfahrung",P.xp?P.xp+(P.xp===1?" Jahr":" Jahre"):""]].filter(i=>i[1]).slice(0,4).forEach((i,n)=>{T(i[0],380,594+n*100,29,500,"#b3a6d9");T(i[1],380,638+n*100,42,700,"#fff","left",W-450)});
- T("Saison "+seasonLbl(),70,1024,34,700,"#fff");T("selbst eingetragen",W-70,1024,28,500,"#b3a6d9","right");
- [[P.sp,"Spiele"],[P.to,"Tore"],[P.as,"Vorlagen"],[P.mi,"Minuten"]].forEach((i,n)=>{const a=70+n*239;pn(a,1052,223,160,32);T(String(i[0]||0),a+111,1132,64,800,"#fff","center");T(i[1],a+111,1182,29,500,"#d6ccf3","center")});
+ if(tt&&tx.f)sysPkt(tx.f).forEach(p=>{x.beginPath();x.arc(fx+p[0]*k,fy+p[1]/116*fh,17,0,7);x.fillStyle="#a02fe0";x.fill();x.strokeStyle="#fff";x.lineWidth=4;x.stroke()});
+ const q=tt&&tx.f?null:PXY[P.cat];if(q){const a=fx+q[0]*k,b=fy+q[1]/116*fh;x.fillStyle="rgba(192,38,211,.3)";x.beginPath();x.arc(a,b,52,0,7);x.fill();x.fillStyle="#a02fe0";x.beginPath();x.arc(a,b,37,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=4;x.stroke();T(CODE[P.cat],a,b+11,31,800,"#fff","center")}
+ (vv?[["Wir suchen vor allem",P.cat],["Training",DAYS.filter((d,i)=>P.days[i]).join(", ")+(vx.z?" · "+vx.z:"")],["Wir bieten",vx.b.slice(0,2).map(i=>BIET[i]).join(", ")],["Einstellung",VIBE[P.vibe]]]:tt?[["Gesuchte Aufgabe",tx.r.map(i=>AUFG[i]).slice(0,2).join(", ")],["Lizenz",tx.l>=0?LIZ[tx.l]:""],["Spielidee",tx.p.slice(0,2).map(i=>IDEE[i]).join(", ")],["Verein",P.club],["Einstellung",VIBE[P.vibe]]]:[["Position",P.cat],["Starker Fuß",P.foot],["Verein",P.club||"Vereinslos"],["Größe",P.height?P.height+" cm":""],["Erfahrung",P.xp?P.xp+(P.xp===1?" Jahr":" Jahre"):""]]).filter(i=>i[1]).slice(0,4).forEach((i,n)=>{T(i[0],380,594+n*100,29,500,"#b3a6d9");T(i[1],380,638+n*100,42,700,"#fff","left",W-450)});
+ const kl=vv?[[ADS.filter(a=>a.mine).length||"","Gesuche"],[vx.m||"","Mannschaften"],[vx.g||"","Gegründet"]].filter(i=>i[0]):tt?[[tx.j||"","Jahre Trainer"],[tx.f,"System"]].filter(i=>i[0]):[[P.sp,"Spiele"],[P.to,"Tore"],[P.as,"Vorlagen"],[P.mi,"Minuten"]],kb=(956-16*(kl.length-1))/(kl.length||1);
+ if(!vv&&!tt){T("Saison "+seasonLbl(),70,1024,34,700,"#fff");T("selbst eingetragen",W-70,1024,28,500,"#b3a6d9","right")}
+ kl.forEach((i,n)=>{const a=62+n*(kb+16);pn(a,1052,kb,160,32);T(String(i[0]||0),a+kb/2,1132,64,800,"#fff","center",kb-20);T(i[1],a+kb/2,1182,29,500,"#d6ccf3","center")});
  T("bolzplatzbörse.de",W/2,1290,36,700,"#f0abfc","center");
  const blob=await new Promise(r=>{try{cv.toBlob(r,"image/png")}catch(e){r(null)}});if(!blob){toast("Das Bild konnte nicht erstellt werden.");return}
- await shareFile(blob,"steckbrief.png","Mein Steckbrief","Mein Steckbrief auf der Bolzplatzbörse: "+SITE)}
+ await shareFile(blob,"steckbrief.png",vv?"Unser Verein":"Mein Steckbrief",(vv?vName():"Mein Steckbrief")+" auf der Bolzplatzbörse: "+SITE)}
 
 /* ---------- Sheets ---------- */
 let NFR=0;
-const nwV=()=>ADS.find(a=>a.mine&&a.ve)||{};
+const nwV=()=>isV()&&P.vx.a?{ve:vName(),pz:P.vx.a}:ADS.find(a=>a.mine&&a.ve)||{};
 function newAdSheet(pre){pre=pre||{};NFR=S.mk==="f"?1:0;const ro=AC&&AC.role;NT=ro==="Verein"?"v":ro==="Trainer"?(pre.k||"v"):"s";NV_={tr:pre.tr||P.days.slice(),vb:pre.vb||P.vibe};
  sheet(`<h3>${ro==="Trainer"?"Neues Gesuch":NT==="v"?"Dein Verein sucht":"Du suchst einen Verein"}</h3><div class="typ" style="grid-template-columns:1fr 1fr"${ro==="Trainer"?"":" hidden"}><button data-a="nt" data-v="v" class="${NT==="v"?"on":""}">Verein sucht</button><button data-a="nt" data-v="s" class="${NT==="s"?"on":""}">Spieler sucht</button></div>
 <label>Bereich</label><div class="typ" style="grid-template-columns:1fr 1fr;margin-top:0"><button type="button" data-a="nfr" data-v="0" class="${NFR?"":"on"}">Herren</button><button type="button" data-a="nfr" data-v="1" class="${NFR?"on":""}">Frauen</button></div>
 <label>Position</label><select id="nc">${CAT.map(c=>`<option${pre.c===c?" selected":""}>${c}</option>`).join("")}</select>
-<div id="nvb"${NT==="v"?"":" hidden"}>${waFeld()}<label for="nve">Verein</label><input id="nve" maxlength="60" value="${esc(nwV().ve||P.club||"")}" placeholder="z. B. SV Musterstadt 04"><label for="npz">Adresse vom Sportplatz (empfohlen)</label><input id="npz" maxlength="90" value="${esc(nwV().pz||"")}" placeholder="Straße und Hausnummer"><p class="hint">Damit zeigt dein Gesuch den Weg zu euch. Ohne Adresse gibt es keine Route.</p></div>
+<div id="nvb"${NT==="v"?"":" hidden"}>${waFeld()}<label for="nve">Verein</label><input id="nve" maxlength="60" value="${esc((isV()&&P.club)||nwV().ve||P.club||"")}" placeholder="z. B. SV Musterstadt 04"><label for="npz">Adresse vom Sportplatz (empfohlen)</label><input id="npz" maxlength="90" value="${esc(nwV().pz||"")}" placeholder="Straße und Hausnummer"><p class="hint">Damit zeigt dein Gesuch den Weg zu euch. Ohne Adresse gibt es keine Route.</p></div>
 <label>Titel</label><input id="nt" maxlength="70" value="${esc(pre.t||"")}" placeholder="${NT==="v"?"z. B. Wir suchen einen Innenverteidiger":"z. B. Innenverteidiger sucht neuen Verein"}">
 <label>Beschreibung</label><textarea id="nx" rows="3" maxlength="185" placeholder="${NT==="v"?"Was bietet ihr? Was erwartet ihr?":"Was bringst du mit? Was ist dir wichtig?"}">${esc(pre.x||"")}</textarea>
-<div class="two"><div><label>Liga</label><select id="nl">${lgOpts(pre.l||P.wish,NFR)}</select></div><div><label>Ort</label><select id="no">${cityOpts(S.city)}</select></div></div>
+<div class="two"><div><label>Liga</label><select id="nl">${lgOpts(pre.l||P.wish,NFR)}</select></div><div><label>Ort</label><select id="no">${cityOpts(isV()&&P.vx.o||S.city)}</select></div></div>
 <details class="fold"><summary>Training und Einstellung<small>optional</small>${ic("down")}</summary><div><label>Trainingstage</label><div class="days" id="n-days">${DAYS.map((d,i)=>`<button type="button" data-a="nday" data-v="${i}" class="${NV_.tr[i]?"on":""}">${d}</button>`).join("")}</div>
 <label>Einstellung</label><input type="range" id="n-vb" min="1" max="5" value="${NV_.vb}"><p id="n-vbl" style="margin:0">${VIBE[NV_.vb]}</p></div></details>
 <div class="st-a"><button class="btn pr w" data-a="pub">Gesuch veröffentlichen</button></div>`)}
@@ -1060,53 +1055,12 @@ async function publishAd(){const tt=$("nt").value.trim();if(tt.length<5){toast("
  if(r.error&&ve&&/verein|platz|column|permission/i.test(r.error.message||""))r=await sb.from("ads").insert(row);
  if(r.error){toast(/rolle/.test(r.error.message||"")?"Spieler können nur einen Verein suchen, Vereine nur Spieler.":"Das Inserat konnte nicht gespeichert werden.");return}
  closeSheet();S.mk=NFR?"f":"h";save();await loadData();S.chip="Alle";S.fc=null;S.lg="";S.kr="";S.um=0;renderAds();go(0);publishedSheet()}
-function duelSheet(){const d=PARTNER;if(!d||!d.st){toast("Dein Gegenüber hat noch keine Stärken eingetragen.");return}
- const me=P.st,ot=d.st;let w1=0,w2=0;me.forEach((v,i)=>{if(v>ot[i])w1++;else if(v<ot[i])w2++});const o1=ovr(me),o2=ovr(ot);
- sheet(`<h3>Karten-Duell</h3><p>${w1>w2?"Du führst":w2>w1?esc(d.name)+" führt":"Unentschieden"} · ${w1} : ${w2} bei den Stärken</p>
-<div class="duel hd"><b>${esc(P.name||"Du")}</b><span></span><b>${esc(d.name)}</b></div>
-<div class="duel"><b class="${o1>=o2?"w":""}">${o1}</b><span>Gesamt</span><b class="${o2>=o1?"w":""}">${o2}</b></div>
-${me.map((v,i)=>`<div class="duel"><b class="${v>=ot[i]?"w":""}">${v}</b><span>${STN[i]}</span><b class="${ot[i]>=v?"w":""}">${ot[i]}</b><div class="dbar"><i style="width:${v/(v+ot[i])*100}%"></i></div></div>`).join("")}
-<p style="font-size:12.5px;color:var(--mute)">Alle Werte sind selbst bewertet.</p>`)}
 const ptOrt=()=>{const c=curCV(),a=c&&ADS.find(x=>x.rid===c.adId);return a&&a.mine?(a.pz||a.ve||"").replace(/\|/g," ").slice(0,40):""};
 function ptSheet(){const days=[];for(let i=0;i<14;i++){const x=new Date();x.setDate(x.getDate()+i);days.push(x)}
  PT={d:iso(days[1]),t:"19:00"};
  sheet(`<h3>Probetraining vorschlagen</h3><p>Dein Gegenüber kann direkt zu- oder absagen.</p><h4>Tag</h4><div class="pick">${days.map((x,i)=>`<button data-a="ptd" data-v="${iso(x)}" class="${i===1?"on":""}">${esc(x.toLocaleDateString("de-DE",{weekday:"short"}))}<small>${x.getDate()}.${x.getMonth()+1}.</small></button>`).join("")}</div>
 <h4>Uhrzeit</h4><div class="pick">${["17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30"].map(t=>`<button data-a="ptt" data-v="${t}" class="${t==="19:00"?"on":""}">${t}</button>`).join("")}</div>
 <label>Ort (optional)</label><input id="pto" maxlength="40" value="${esc(ptOrt())}" placeholder="z. B. Sportplatz Rauxel"><div class="acts"><button class="btn pr w" data-a="ptsend">Vorschlag senden</button></div>`)}
-function editSheet(){const rows=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
- sheet(`<h3 style="margin-bottom:18px">Profil bearbeiten</h3>${LOG&&USR?`<div class="phr"><span id="e-phv">${av(P.name||"?","big",avUrl(USR.id,P.av))}</span><div><label class="btn sm" for="e-ph">${ic("cam")}Foto wählen</label><input id="e-ph" type="file" accept="image/*" hidden><button type="button" class="btn sm" data-a="phdel" id="e-phd" ${P.av?"":"hidden"}>Entfernen</button></div></div><p class="hint">Lade nur ein Foto hoch, auf dem du selbst zu sehen bist. Andere Nutzer sehen es in deinem Steckbrief.</p>`:`<p class="hint">Melde dich an, um ein Foto hochzuladen.</p>`}${LOG&&!isS()?waFeld():""}<details class="fold" open><summary>Über dich${ic("down")}</summary><div><label>Name</label><input id="e-name" maxlength="40" value="${esc(P.name)}">
-<div class="two"><div><label>Position</label><select id="e-cat">${CAT.map(c=>`<option${c===P.cat?" selected":""}>${c}</option>`).join("")}</select></div><div><label>Wunschliga</label><select id="e-wish">${lgOpts(P.wish,S.mk==="f")}</select></div></div>
-<div class="two"><div><label>Alter</label><input id="e-age" type="number" inputmode="numeric" min="16" max="80" value="${P.age}"></div><div><label>Fuß</label><select id="e-foot">${["Beidfüßig","Rechts","Links"].map(f=>`<option${f===P.foot?" selected":""}>${f}</option>`).join("")}</select></div></div>
-<div class="two"><div><label>Größe (cm)</label><input id="e-h" type="number" inputmode="numeric" min="0" max="230" value="${P.height||""}"></div><div><label>Aktueller Verein</label><input id="e-club" maxlength="40" value="${esc(P.club)}"></div></div>
-<label>Jahre im Amateurfußball</label><input id="e-xp" type="number" inputmode="numeric" min="0" max="60" value="${P.xp||""}">
-<label>Umkreis: <output id="e-radv">${P.rad}</output> km</label><input id="e-rad" type="range" min="5" max="60" step="5" value="${P.rad}">
-<label>Einstellung</label><input id="e-vb" type="range" min="1" max="5" value="${P.vibe}"><p id="e-vbl" style="margin:0">${VIBE[P.vibe]}</p>
-<label>Kurztext</label><textarea id="e-bio" rows="3" maxlength="160" placeholder="Was macht dich als Spieler aus?">${esc(P.bio)}</textarea>
-</div></details><details class="fold"><summary>Stärken${ic("down")}</summary><div>${P.st.map((v,k)=>`<div class="sl"><span>${STN[k]}</span><input type="range" min="1" max="99" value="${v}" data-r="${k}"><output>${v}</output></div>`).join("")}
-</div></details><details class="fold"><summary>Saison${ic("down")}</summary><div><div class="two"><div><label>Spiele</label><input id="e-sp" type="number" inputmode="numeric" min="0" value="${P.sp}"></div><div><label>Tore</label><input id="e-to" type="number" inputmode="numeric" min="0" value="${P.to}"></div><div><label>Vorlagen</label><input id="e-as" type="number" inputmode="numeric" min="0" value="${P.as}"></div><div><label>Minuten</label><input id="e-mi" type="number" inputmode="numeric" min="0" max="9999" value="${P.mi}"></div></div>
-</div></details><details class="fold"><summary>Trainingstage${ic("down")}</summary><div><div class="days" id="e-days">${DAYS.map((d,i)=>`<button type="button" data-a="eday" class="${P.days[i]?"on":""}">${d}</button>`).join("")}</div>
-</div></details><details class="fold"><summary>Laufbahn${ic("down")}</summary><div>${rows(4,i=>`<div class="two" style="grid-template-columns:90px 1fr;margin-bottom:8px"><input id="e-cy${i}" maxlength="9" placeholder="2022–24" value="${esc((P.career[i]||{}).y||"")}"><input id="e-cc${i}" maxlength="40" placeholder="Verein" value="${esc((P.career[i]||{}).c||"")}"></div>`)}
-</div></details><details class="fold"><summary>Highlights${ic("down")}</summary><div>${rows(3,i=>`<div class="two" style="grid-template-columns:110px 1fr;margin-bottom:8px"><input id="e-ht${i}" maxlength="40" placeholder="Titel" value="${esc((P.hl[i]||{}).t||"")}"><input id="e-hu${i}" type="url" placeholder="https://…" value="${esc((P.hl[i]||{}).u||"")}"></div>`)}
-</div></details><div class="st-a"><button class="btn pr w" data-a="pesave">Speichern</button></div>`)}
-function saveEdit(){const v=i=>$(i).value;
- const hl=[0,1,2].map(i=>({t:v("e-ht"+i).trim()||"Highlight",u:v("e-hu"+i).trim()})).filter(h=>h.u);
- if(hl.some(h=>!safeUrl(h.u))){toast("Highlight-Links müssen mit https:// beginnen.");return}
- const st=[...document.querySelectorAll("#sh [data-r]")].map(r=>num(r.value,1,99,60)),days=[...document.querySelectorAll("#e-days button")].map(b=>b.classList.contains("on")?1:0);
- P.name=v("e-name").trim().slice(0,40);P.cat=v("e-cat");P.wish=v("e-wish");P.age=num(v("e-age"),16,80,P.age);P.foot=v("e-foot");P.height=num(v("e-h"),0,230,0);P.club=v("e-club").trim().slice(0,40);P.rad=num(v("e-rad"),5,60,15);P.vibe=num(v("e-vb"),1,5,3);
- if(st.some((x,i)=>x!==P.st[i])||st.some(x=>x!==60))P.edited=true;P.st=st;P.sp=num(v("e-sp"),0,999,0);P.to=num(v("e-to"),0,999,0);P.as=num(v("e-as"),0,999,0);P.mi=num(v("e-mi"),0,9999,0);P.xp=num(v("e-xp"),0,60,0);P.bio=v("e-bio").trim().slice(0,160);P.days=days;
- P.career=[0,1,2,3].map(i=>({y:v("e-cy"+i).trim().slice(0,9),c:v("e-cc"+i).trim().slice(0,40)})).filter(c=>c.c);P.hl=hl;
- save();closeSheet();renderAll();syncProfile();toast("Profil gespeichert.")}
-async function pprof(){const c=curCV();if(!c)return;sheet(`<h3>${esc(c.n)}</h3><p>Lade Profil …</p>`);
- let row=null;if(sb&&c.pid){try{const r=await sb.from("profiles").select("*").eq("id",c.pid).maybeSingle();row=r.data}catch(e){}}
- const bak=P;P=defP();if(row&&row.extra&&typeof row.extra==="object")applyExtra(row.extra);const X=P;P=bak;
- const d={ph:row&&row.extra?avUrl(c.pid,X.av):"",name:row&&row.name||c.n,cat:row&&CAT.includes(row.playing_position)?row.playing_position:"",st:row&&row.extra&&X.edited?X.st:null,club:X.club,league:row&&LG.includes(row.wish_league)?row.wish_league:"",age:row&&row.age||0,ready:!!row&&row.ready!==false,foot:row&&row.extra?X.foot:"",height:X.height,xp:X.xp,sp:row&&row.extra?X.sp:null,to:row&&row.extra?X.to:null,as:row&&row.extra?X.as:null,mi:row&&row.extra?X.mi:null,career:X.career};
- const ch=[row&&row.role?["Rolle",row.role]:null,row&&row.radius_km?["Umkreis","bis "+row.radius_km+" km"]:null].filter(Boolean);
- sheet(`<h3>Steckbrief</h3>${steck(d)}<div class="fx" style="margin-top:12px">${ch.map(x=>`<span><b>${x[0]}</b>${esc(x[1])}</span>`).join("")}</div>
-${X.bio?`<h4>Über</h4><p>${esc(X.bio)}</p>`:""}${row&&row.extra&&X.days.some(Boolean)?`<h4>Trainingstage</h4><div class="days">${DAYS.map((x,i)=>`<span class="${X.days[i]?"on":""}">${x}</span>`).join("")}</div>`:""}
-${X.hl.length?`<h4>Highlights</h4>${X.hl.map(x=>`<a class="lnk" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${ic("play")}${esc(x.t)}</a>`).join("")}`:""}
-${d.st?`<button class="btn w" style="margin-top:14px" data-a="duel">Karten-Duell starten</button>`:""}
-<div class="acts"><button class="btn pr w" data-a="qpt">Probetraining vorschlagen</button></div>`);PARTNER=d}
-
 /* ---------- Aktionen ---------- */
 const GATE=new Set(["alnew","rate","rpc","blkok","new","chatad","pad","qpt","qcard","send","q","newclub","ptsend"]);
 const A={
@@ -1124,8 +1078,8 @@ const A={
  delad:v=>sheet(`<h3>Inserat löschen?</h3><p>Das Inserat verschwindet für alle. Bestehende Chats dazu werden ebenfalls gelöscht.</p><div class="acts"><button class="btn w" data-a="x">Abbrechen</button><button class="btn dg w" data-a="deladok" data-v="${esc(v)}">Löschen</button></div>`),
  deladok:async v=>{const a=ADS.find(x=>String(x.id)===String(v));closeSheet();if(!a||!sb)return;const r=await sb.from("ads").delete().eq("id",a.rid);if(r.error)toast("Das Inserat konnte nicht gelöscht werden.");else{toast("Inserat gelöscht.");await loadData();await loadChats()}},
  new:()=>newAdSheet(),nfr:(v,t)=>{NFR=+v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t));const s=$("nl");s.innerHTML=lgOpts(s.value,NFR)},
- mk:v=>{S.mk=v==="f"?"f":"h";S.lg="";S.fc=null;S.chip="Alle";save();renderHero();renderAds();renderRadar();$("ligs").scrollLeft=0},nt:(v,t)=>{NT=v;$("nvb").hidden=v!=="v";[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t))},nday:(v,t)=>t.classList.toggle("on"),pub:()=>publishAd(),duel:()=>duelSheet(),
- pad:()=>{const s=strength();newAdSheet({k:"s",c:P.cat,t:(P.cat==="Trainer"?"Trainer":P.cat)+" sucht neuen Verein",tr:P.days.slice(),vb:P.vibe,x:`${P.age} Jahre, ${P.foot.toLowerCase()}, Wertung ${ovr(P.st)}.${P.sp?" "+P.sp+" Spiele, "+P.to+" Tore.":""} Wunschliga: ${P.wish}.`,l:P.wish})},
+ mk:v=>{S.mk=v==="f"?"f":"h";S.lg="";S.fc=null;S.chip="Alle";save();renderHero();renderAds();renderRadar();$("ligs").scrollLeft=0},nt:(v,t)=>{NT=v;$("nvb").hidden=v!=="v";[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t))},nday:(v,t)=>t.classList.toggle("on"),pub:()=>publishAd(),
+ pad:()=>{if(isV())return A.new();const x=P.tx,z=[x.l>0?LIZ[x.l]:"",x.j?jahreT(x.j)+" Erfahrung":"",x.f?"System "+x.f:"",...x.p.map(i=>IDEE[i])].filter(Boolean).join(", ");newAdSheet({k:"s",c:"Trainer",t:(x.r.length?AUFG[x.r[0]]:"Trainer")+" sucht neuen Verein",tr:P.days.slice(),vb:P.vibe,x:(z?z+". ":"")+(P.bio||"").slice(0,90),l:P.wish})},
  newclub:()=>sheet(`<h3>Verein eintragen</h3><label>Vereinsname</label><input id="cn" maxlength="60"><div class="two"><div><label>Liga</label><select id="cl">${lgOpts("Kreisliga A",0)}</select></div><div><label>Ort</label><select id="co">${cityOpts(S.city)}</select></div></div><p style="font-size:13px">Neue Vereine erscheinen ohne Haken. Die Verifizierung prüfen wir separat.</p><div class="acts"><button class="btn pr w" data-a="clubsave">Speichern</button></div>`),
  clubsave:async()=>{const n=$("cn").value.trim();if(n.length<2){$("cn").focus();return}const r=await sb.from("clubs").insert({name:n.slice(0,60),league:$("cl").value,city:$("co").value});if(r.error){toast("Der Verein konnte nicht gespeichert werden.");return}closeSheet();await loadData();toast("Verein eingetragen.")},
  open:v=>openThread(v),
@@ -1139,13 +1093,13 @@ const A={
  ptok:async v=>{const c=curCV();if(c&&await sendMsg(c.id,"::OK::"+v))toast("Zugesagt. Du kannst den Termin in deinen Kalender legen.")},
  ptno:async v=>{const c=curCV();if(c)await sendMsg(c.id,"::NO::"+v)},
  ics:v=>{const c=curCV();if(c)icsFor(c,v)},
- qcard:async()=>{const c=curCV();if(!c)return;await sendMsg(c.id,"::CARD::"+JSON.stringify({n:P.name||"Spieler",c:P.cat,s:P.st,cl:P.club,l:P.wish,a:P.age,r:P.ready?1:0,z:[P.sp,P.to,P.as]}))},
+ qcard:async()=>{const c=curCV();if(!c)return;await sendMsg(c.id,"::CARD::"+kartenJson())},
  pprof:()=>pprof(),
  ctxad:()=>{const c=curCV();const a=c&&ADS.find(x=>x.rid===c.adId);if(a)openAd(a.id)},
  nxt:()=>{const n=nextEvent();if(n){go(2);openThread(n.c.id)}},
  ptab:v=>{S.tab=v;renderProfile()},
  rdy:()=>{P.ready=!P.ready;save();renderProfile();syncProfile()},
- pedit:()=>editSheet(),pesave:()=>saveEdit(),eday:(v,t)=>t.classList.toggle("on"),share:()=>shareCard(),
+ pesave:()=>saveEdit(),eday:(v,t)=>t.classList.toggle("on"),share:()=>shareCard(),
  login:()=>{closeSheet();showAu("","in")},
  x:()=>closeSheet(),
  aut:v=>{AM=v;au()},
@@ -1231,7 +1185,7 @@ Object.assign(A,{phdel:()=>phDel(),wadel:()=>waDel()});
 
 /* ===== Vereinswappen ===== */
 const waFeld=()=>LOG&&USR?`<label>Vereinswappen</label><div class="phr waf"><span class="wav">${wap(P.wa?"":P.club||P.name||"?",P.wa?USR.id:"","gr")}</span><div><label class="btn sm" for="w-ph">${ic("cam")}${P.wa?"Wappen ändern":"Wappen wählen"}</label><input id="w-ph" type="file" accept="image/*" hidden><button type="button" class="btn sm" data-a="wadel" ${P.wa?"":"hidden"}>Entfernen</button></div></div><p class="hint">Es erscheint bei allen deinen Gesuchen. Nimm nur das Wappen deines eigenen Vereins, das du verwenden darfst.</p>`:"";
-function waNeu(){WNO.delete(USR.id);const f=document.querySelector(".waf");if(f){f.querySelector(".wav").innerHTML=wap(P.club||P.name||"?",P.wa?USR.id:"","gr");f.querySelector("[data-a=wadel]").hidden=!P.wa;f.querySelector("label.btn").innerHTML=ic("cam")+(P.wa?"Wappen ändern":"Wappen wählen")}save();renderAds();syncProfile()}
+function waNeu(){WNO.delete(USR.id);const f=document.querySelector(".waf");if(f){f.querySelector(".wav").innerHTML=wap(P.club||P.name||"?",P.wa?USR.id:"","gr");f.querySelector("[data-a=wadel]").hidden=!P.wa;f.querySelector("label.btn").innerHTML=ic("cam")+(P.wa?"Wappen ändern":"Wappen wählen")}save();renderAds();renderProfile();syncProfile()}
 /* Bild lesen: erst in den Speicher holen, dann zwei Wege versuchen. Manche Handys können nur einen davon. */
 async function bildLesen(f){let b=f;try{b=new Blob([await f.arrayBuffer()],{type:f.type||"image/png"})}catch(e){}
  try{const m=await createImageBitmap(b);if(m.width&&m.height)return{q:m,w:m.width,h:m.height}}catch(e){}
@@ -1422,7 +1376,7 @@ const LEGAL={
 <h4>Links</h4><p>Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.</p>
 <h4>Kein Verbandsangebot</h4><p>Die Bolzplatzbörse ist unabhängig und gehört zu keinem Fußballverband oder Verein.</p>`)],
  ds:["Datenschutz",LGL(`<h4>1. Wer ist verantwortlich?</h4><p>${A_N}<br>${A_S}<br>${A_O}<br>E-Mail: ${A_M}</p>
-<h4>2. Welche Daten verarbeiten wir?</h4><p><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Prüfwert gespeichert, nicht lesbar), Name und Rolle.</p><p><b>Profil:</b> Position, Alter, Verein, Wunschliga, Umkreis, Größe, starker Fuß, Stärken, Kurztext, Stationen, Spielerfahrung, Saisonzahlen, Trainingstage, Links und Suchalarme. Bis auf Name, Position, Alter, Wunschliga und Umkreis sind die Angaben freiwillig. Das gilt auch für das Profilfoto.</p><p><b>Nutzung:</b> Gesuche, Vereinsseiten, Chatnachrichten mit Uhrzeit und Lesestatus, Bewertungen, Meldungen und Sperren.</p><p><b>Technik:</b> Beim Aufruf fallen bei unseren Dienstleistern IP-Adresse, Zeitpunkt und Browserdaten an.</p>
+<h4>2. Welche Daten verarbeiten wir?</h4><p><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Prüfwert gespeichert, nicht lesbar), Name und Rolle.</p><p><b>Profil:</b> Position, Alter, Verein, Wunschliga, Umkreis, Größe, starker Fuß, Stärken, Kurztext, Stationen, Spielerfahrung, Saisonzahlen, Trainingstage, Links und Suchalarme. Bei Trainern auch Lizenz, Erfahrung, Spielsystem und gesuchte Aufgabe. Bei Vereinen auch Ort, Adresse vom Sportplatz, Trainingszeit, Angebote für Spieler, Ansprechpartner und Website. Bis auf Name, Position, Alter, Wunschliga und Umkreis sind die Angaben freiwillig. Das gilt auch für das Profilfoto.</p><p><b>Nutzung:</b> Gesuche, Vereinsseiten, Chatnachrichten mit Uhrzeit und Lesestatus, Bewertungen, Meldungen und Sperren.</p><p><b>Technik:</b> Beim Aufruf fallen bei unseren Dienstleistern IP-Adresse, Zeitpunkt und Browserdaten an.</p>
 <h4>3. Wofür und auf welcher Grundlage?</h4><p>Konto, Profil, Gesuche, Chat und Bestätigungsmail brauchen wir, um dir die App bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO). Meldungen, Sperren und technische Daten dienen der Sicherheit und dem Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO). Profilfoto und Benachrichtigungen gibt es nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen, indem du das Foto entfernst oder die Hinweise abschaltest.</p>
 <h4>4. Wer sieht deine Daten?</h4><p>Gesuche und Vereinsseiten können ${PRIV?"angemeldete Nutzer":"alle Besucher der App"} sehen. Dein Profil sehen Nutzer, mit denen du chattest. Zeigst du Interesse an einem Gesuch, bekommt der Verein deinen Steckbrief. Schaltest du „Wechselbereit“ ein, sehen angemeldete Vereine deinen Vornamen, dein Alter, Position, Wunschliga, Ort, Bereich (Herren oder Frauen) und deinen Kurztext. Das ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO), erst ab 18 Jahren möglich, jederzeit abschaltbar und endet nach 60 Tagen. Bewertungen sehen angemeldete Nutzer. Chats sehen nur die beiden Beteiligten. Profilfotos liegen in einem öffentlichen Ordner: Wer den genauen Link kennt, kann das Bild öffnen. Gemeldete Inhalte sieht der Betreiber.</p>
 <h4>5. Welche Dienstleister nutzen wir?</h4><p><b>Supabase</b> (Supabase Pte. Ltd., Singapur): Datenbank, Anmeldung, Chat und Bilder. Serverstandort: ${A_R}.</p><p><b>GitHub Pages</b> (GitHub Inc., USA): Auslieferung der App.</p><p><b>jsDelivr:</b> liefert eine Programmbibliothek. Dabei wird deine IP-Adresse übertragen.</p><p><b>Brevo</b> (Sendinblue SAS, Frankreich): Versand der Bestätigungsmail. Dafür wird deine E-Mail-Adresse übermittelt.</p><p><b>IONOS</b> (Deutschland): Verwaltung unserer Internetadresse.</p><p>Bei Anbietern mit Sitz außerhalb der EU können Daten auch dorthin gelangen. Grundlage sind dann ein Angemessenheitsbeschluss (für die USA das EU-US Data Privacy Framework) oder die Standardvertragsklauseln der EU-Kommission.</p><p><b>Google</b> (Google Ireland Ltd., Irland): nur wenn du „Mit Google anmelden“ wählst. Google erfährt dann, dass du dich hier anmeldest. Wir bekommen von Google deine E-Mail-Adresse, deinen Namen und die Adresse deines Profilbilds.</p><p>Tippst du auf „Route öffnen“, wechselst du zu Google Maps. Erst dann werden Start- und Zielort an Google übermittelt.</p>
@@ -1682,6 +1636,143 @@ if(inApp()&&capHas("App")&&window.Capacitor.nativeCallback){let zuletzt="";const
  try{window.Capacitor.nativeCallback("App","addListener",{eventName:"appUrlOpen"},d=>an(d&&d.url));
   window.Capacitor.nativeCallback("App","addListener",{eventName:"backButton"},()=>{if(!$("shw").hidden)closeSheet();else if(!$("au").hidden)capP("App","minimizeApp",{});else if(!$("th").hidden)A.back();else if(S.view!==0)go(0);else capP("App","minimizeApp",{})});
   window.addEventListener("load",()=>capP("App","getLaunchUrl",{}).then(d=>setTimeout(()=>an(d&&d.url),800)).catch(()=>{}))}catch(e){}}
+
+/* ===== Profile: Spieler, Verein und Trainer haben je ein eigenes Profil ===== */
+/* Aufstellung als Spielfeld */
+function sysPkt(f){const R=f.split("-").map(Number),P0=[[40,104]];R.forEach((n,r)=>{const y=84-r*(62/(R.length-1));for(let i=0;i<n;i++)P0.push([40+(i-(n-1)/2)*(n>4?15:n===4?18:n===3?22:26),y])});return P0}
+const sysFeld=f=>pitch("").replace("</svg>",sysPkt(f).map(p=>`<circle cx="${p[0]}" cy="${p[1].toFixed(1)}" r="5" fill="#a02fe0" stroke="#fff" stroke-width="1.200"/>`).join("")+"</svg>");
+
+/* Eigene Daten in derselben Form wie die von anderen: So siehst du genau, was andere sehen. */
+const vName=()=>P.club||P.name;
+function meinProfil(){return{role:LOG?myRole():"Spieler",uid:USR&&USR.id||"",ph:LOG&&USR?avUrl(USR.id,P.av):"",name:isV()?vName():P.name,cat:P.cat,league:P.wish,age:P.age,rad:P.rad,ready:isS()?!!MEL:P.ready,X:P,self:true,ads:ADS.filter(a=>a.mine)}}
+const kachel=L=>{L=L.filter(x=>x[0]);return L.length?`<div class="skz">${L.map(x=>`<div><b${String(x[0]).length>6?' class="lg"':""}>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>`:""};
+const zeilen=L=>L.filter(x=>x[1]).map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join("");
+const karte=(t,sub,h)=>h?`<div class="card"><h3>${t}${sub?`<small>${sub}</small>`:""}</h3>${h}</div>`:"";
+const chips=(a,L)=>a.length?`<div class="fx">${a.map(i=>`<span>${esc(L[i])}</span>`).join("")}</div>`:"";
+const tageZ=d=>d.some(Boolean)?`<div class="days">${DAYS.map((x,i)=>`<span class="${d[i]?"on":""}">${x}</span>`).join("")}</div>`:"";
+const stationen=X=>karte("Stationen","",X.career.length?`<div class="stn">${X.career.map(c=>`<div><b>${esc(c.c)}</b><small>${esc(c.y)}</small></div>`).join("")}</div>`:"");
+
+function profKopf(d){const X=d.X,v=d.role==="Verein",t=d.role==="Trainer",vx=X.vx,tx=X.tx;
+ const u=v?[lgKurz(d.league),vx.o]:t?["Trainer",d.age?jahreT(d.age):""]:[d.cat,d.age?jahreT(d.age):""];
+ const pill=v?(d.ads.length?`<span class="rdy">${d.ads.length===1?"1 Gesuch offen":d.ads.length+" Gesuche offen"}</span>`:""):d.ready?`<span class="rdy">${t?"Offen für Angebote":"Wechselbereit"}</span>`:"";
+ return `<div class="sk"><div class="skh">${v?wap(X.wa?"":d.name||"?",X.wa?d.uid:"","gr"):`<div class="skp"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg>${d.ph?`<img data-av src="${esc(d.ph)}" alt="">`:""}</div>`}<div class="skn"><div class="nm">${esc(d.name||(v?"Euer Verein":"Dein Name"))}</div><small>${esc(u.filter(Boolean).join(" · "))}</small>${!v&&X.club?`<small>${esc(X.club)}</small>`:""}${pill?`<div class="skt">${pill}</div>`:""}</div></div>
+${v?kachel([[vx.m,vx.m===1?"Team":"Teams"],[vx.g,"Gegründet"],[X.days.filter(Boolean).length?X.days.filter(Boolean).length+"×":"","Training"]]):t?kachel([[tx.l>=0?LIZ[tx.l].replace("-Lizenz","").replace("Keine Lizenz","Keine"):"","Lizenz"],[tx.j,tx.j===1?"Jahr Trainer":"Jahre Trainer"],[tx.f,"System"]]):kachel([[X.foot,"Fuß"],[X.height?X.height+" cm":"","Größe"],[X.xp,X.xp===1?"Jahr dabei":"Jahre dabei"]])}</div>`}
+const lgKurz=l=>LG.includes(l)?l:"";
+
+function profTeile(d){const X=d.X,vx=X.vx,tx=X.tx,F=(feld,L)=>`<div class="skm">${feld}<div class="ski">${zeilen(L)}</div></div>`;
+ const bio=t=>karte(t,"",X.bio?`<p>${esc(X.bio)}</p>`:""),rt=d.uid?ratingHTML(d.uid,false):"";
+ if(d.role==="Verein"){const r=vx.a?routeZu({pz:vx.a,o:vx.o||""}).replace(/, $/,""):"";
+  return bio("Über uns")
+  +karte("Wir suchen",d.ads.length>3?"3 von "+d.ads.length:"",d.ads.length?`<div class="gsl">${d.ads.slice(0,3).map(a=>`<button data-a="ad" data-v="${esc(a.id)}"><span class="g">${esc(a.t)}<small>${esc([a.c,lgN(a)].filter(Boolean).join(" · "))}</small></span>${ic("go","go")}</button>`).join("")}</div>`:"")
+  +karte("Das bieten wir","",chips(vx.b,BIET))
+  +karte("Training und Platz","",(X.days.some(Boolean)||vx.z||vx.a)?tageZ(X.days)+`<div class="kv">${vx.z?`<div><span>Uhrzeit</span><b>${esc(vx.z)}</b></div>`:""}${vx.a?`<div><span>Sportplatz</span><b>${esc(vx.a)}<br><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r)}" target="_blank" rel="noopener noreferrer">Route öffnen</a></b></div>`:""}<div><span>Einstellung</span><b>${esc(VIBE[X.vibe])}</b></div></div>`:"")
+  +karte("Kontakt","",vx.k||vx.w?`<div class="kv">${vx.k?`<div><span>Ansprechpartner</span><b>${esc(vx.k)}</b></div>`:""}${vx.w?`<div><span>Website</span><b><a href="${esc(vx.w)}" target="_blank" rel="noopener noreferrer">${esc(vx.w.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,"").slice(0,40))}</a></b></div>`:""}</div>`:"")
+  +rt}
+ const such=[["Wunschliga",lgKurz(d.league)],["Umkreis",d.rad?"bis "+d.rad+" km":""],["Einstellung",VIBE[X.vibe]]];
+ if(d.role==="Trainer")return karte("Das suche ich","",F(tx.f?sysFeld(tx.f):pitch("Trainer"),[["Aufgabe",tx.r.map(i=>AUFG[i]).join(", ")],...such])+tageZ(X.days))
+  +karte("Meine Spielidee",tx.f||"",chips(tx.p,IDEE))+bio("Über mich")+stationen(X)+rt;
+ const S0=X.sp||X.to||X.as||X.mi;
+ return karte("Saison "+seasonLbl(),"selbst eingetragen",S0?`<div class="skz">${[[X.sp,"Spiele"],[X.to,"Tore"],[X.as,"Vorlagen"],[X.mi,"Minuten"]].map(x=>`<div><b>${+x[0]||0}</b><span>${x[1]}</span></div>`).join("")}</div>`:"")
+  +karte("Das suche ich","",F(pitch(d.cat),[["Position",d.cat],...such])+tageZ(X.days))
+  +bio("Über mich")
+  +(X.edited?karte("Stärken","selbst bewertet",(()=>{const t=typeOf(X.st);return `<div class="typ2"><b>${esc(t.n)}</b><span>${esc(t.why)}</span></div>`})()+X.st.map((v,k)=>`<div class="bar"><span>${STN[k]}</span><div><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("")):"")
+  +stationen(X)
+  +karte("Highlights","",X.hl.map(x=>`<a class="lnk" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${ic("play")}${esc(x.t)}</a>`).join(""))+rt}
+
+/* Was fehlt noch? Jede Rolle hat eigene Punkte. [erledigt, Text, Abschnitt im Formular] */
+function profPunkte(){const g=[!!(isV()?vName():P.name),isV()?"Vereinsname":"Dein Name","basis"],b=[!!P.bio,isV()?"Euch kurz vorstellen":"Kurztext über dich","text"],vx=P.vx,tx=P.tx;
+ if(isV())return[g,[P.wa>0,"Vereinswappen","basis"],b,[P.days.some(Boolean),"Trainingstage","platz"],[!!vx.a,"Adresse vom Sportplatz","platz"],[vx.b.length>0,"Was ihr Spielern bietet","bieten"],[!!vx.o,"Ort","basis"],[!!vx.k,"Ansprechpartner","kontakt"]];
+ if(LOG&&myRole()==="Trainer")return[g,[P.av>0,"Dein Foto","basis"],[tx.l>=0,"Lizenz","basis"],[!!tx.f,"Dein Spielsystem","idee"],[tx.p.length>0,"Deine Spielidee","idee"],[tx.r.length>0,"Welche Aufgabe du suchst","suche"],b,[P.career.length>0,"Deine Stationen","station"]];
+ return[g,[P.av>0,"Dein Foto","basis"],[!!P.club,"Dein Verein","basis"],[P.height>0,"Größe","basis"],b,[P.edited,"Stärken bewerten","staerken"],[P.sp>0,"Zahlen der Saison","saison"],[P.days.some(Boolean),"Trainingstage","suche"],[P.career.length>0,"Deine Stationen","station"],[P.hl.length>0,"Video verlinken","video"]]}
+function strength(){const c=profPunkte();return{sc:Math.round(c.filter(x=>x[0]).length/c.length*100),fehlt:c.filter(x=>!x[0])}}
+
+function erfolge(s){const pts=CV.reduce((n,c)=>n+c.msgs.filter(m=>{const p=parseMsg(m.b);return p.t==="pt"&&ptStatus(c,p.iso)==="ok"}).length,0);
+ const B=[["🎯","Torjäger",P.to>=10],["🏟️","Vielspieler",P.sp>=30],["🎁","Vorbereiter",P.as>=10],["📣","Sichtbar",!!MEL],["💬","Gesprächig",CV.length>0],["🤝","Probe\u00adtraining",pts>0],["🎬","Highlight",P.hl.length>0],["⭐","Profil-Profi",s.sc>=80],["🧠","Stärken",P.edited],["📅","Immer bereit",P.days.filter(Boolean).length>=3]],on=B.filter(b=>b[2]).length;
+ return `<details class="card fold" style="border:0;padding:4px 16px"><summary>Erfolge<small>${on} von ${B.length}</small>${ic("down")}</summary><div><div class="bg3">${B.sort((x,y)=>(y[2]?1:0)-(x[2]?1:0)).map(b=>`<div class="bd ${b[2]?"on":""}"><span>${b[0]}</span>${b[1]}</div>`).join("")}</div></div></details>`}
+
+function renderProfile(){const T=[["k","Profil"],["a","Konto"]];if(S.tab!=="a")S.tab="k";
+ $("ptabs").innerHTML=T.map(t=>`<button data-a="ptab" data-v="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join("");
+ const li=(act,i,t,sub)=>`<button class="li" data-a="${act}">${ic(i)}<span class="g">${t}${sub?`<small>${sub}</small>`:""}</span>${ic("go","go")}</button>`;let h="";
+ if(!LOG)h+=`<div class="card" style="margin:0 0 16px"><h3>Du schaust als Gast</h3><p style="margin-bottom:14px">Mit einem Konto wird dein Profil gespeichert und andere finden dich.</p><button class="btn pr w" data-a="login">Anmelden oder registrieren</button></div>`;
+ if(S.tab==="k"){const s=strength(),d=meinProfil();
+  h+=`<div>${profKopf(d)}<div class="pa2"><button class="btn pr" data-a="pedit">${ic("edit")}Bearbeiten</button><button class="btn" data-a="share">${ic("share")}Teilen</button></div></div>`;
+  h+=isV()?`<div class="list">${li("new","horn","Neues Gesuch",P.vx.a?"Name, Adresse und Trainingstage sind schon eingetragen":"Einen Spieler oder Trainer suchen")}</div>`
+   :`<div class="list"><div class="li"><span class="g">${isS()?"Wechselbereit":"Offen für Angebote"}<small>${isS()?MEL?"Vereine sehen dich, noch "+plTage()+" Tage":"Vereine können dich gerade nicht finden":"Steht oben in deinem Profil"}</small></span><button class="sw2" role="switch" aria-checked="${isS()?!!MEL:P.ready}" data-a="rdy" aria-label="${isS()?"Wechselbereit":"Offen für Angebote"}"></button></div>${isS()?"":li("pad","horn","Verein suchen","Gesuch mit deinen Angaben aufgeben")}</div>`;
+  if(s.fehlt.length)h+=`<div class="card fe"><h3>Das fehlt noch<small>${s.sc} % fertig</small></h3><div class="prg"><i style="width:${s.sc}%"></i></div>${s.fehlt.slice(0,3).map(f=>`<button data-a="pedit" data-v="${f[2]}">${ic("plus")}<span class="g">${f[1]}</span></button>`).join("")}</div>`;
+  h+=profTeile(d)+`<div class="list" style="margin-top:12px">${li("wh","swap","Wechsel-Helfer","Fristen und Schritte beim Vereinswechsel")}${isS()?li("wrap","gift","Saison-Rückblick "+seasonLbl()):""}</div>`+(isS()?erfolge(s):"")}
+ else{if(LOG&&AC)h+=`<div class="list" style="margin-top:0"><div class="li">${ic("mail")}<span class="g">E-Mail</span><span class="val">${esc(AC.email)}</span></div><div class="li">${ic("user")}<span class="g">Rolle</span><span class="val">${esc(AC.role)}</span></div></div>`;
+  h+=kontoExtra()+(LOG?`<div class="list" style="margin-top:28px"><button class="li" data-a="out">${ic("out")}<span class="g">Abmelden</span></button><button class="li red" data-a="delacc">${ic("bin")}<span class="g">Konto löschen</span></button></div>`:"")+legalLinks()}
+ $("prof").innerHTML=h}
+
+/* ---------- Formular: pro Rolle nur die passenden Felder ---------- */
+function editSheet(sec){const v=isV(),t=LOG&&myRole()==="Trainer",vx=P.vx,tx=P.tx;sec=typeof sec==="string"&&sec||"basis";
+ const rows=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(""),opt=(L,w)=>L.map(o=>`<option${o===w?" selected":""}>${esc(o)}</option>`).join("");
+ const F=(id,n,h)=>`<details class="fold" data-f="${id}"${id===sec?" open":""}><summary>${n}${ic("down")}</summary><div>${h}</div></details>`;
+ const ch=(id,L,on,mx)=>`<div class="fps" id="${id}" data-mx="${mx}">${L.map((x,i)=>`<button type="button" class="chip" data-a="ech" data-v="${i}" aria-pressed="${on.includes(i)}">${esc(x)}</button>`).join("")}</div>`;
+ const zahl=(id,w,mi,ma,ph)=>`<input id="${id}" type="number" inputmode="numeric" min="${mi}" max="${ma}" value="${w||""}"${ph?` placeholder="${ph}"`:""}>`;
+ const foto=LOG&&USR?`<div class="phr"><span id="e-phv">${av(P.name||"?","big",avUrl(USR.id,P.av))}</span><div><label class="btn sm" for="e-ph">${ic("cam")}Foto wählen</label><input id="e-ph" type="file" accept="image/*" hidden><button type="button" class="btn sm" data-a="phdel" id="e-phd" ${P.av?"":"hidden"}>Entfernen</button></div></div><p class="hint">Nur ein Foto, auf dem du selbst zu sehen bist. Andere Nutzer sehen es in deinem Profil.</p>`:`<p class="hint">Melde dich an, um ein Foto hochzuladen.</p>`;
+ const tage=`<label>${v?"Trainingstage":"Tage, an denen du kannst"}</label><div class="days" id="e-days">${DAYS.map((d,i)=>`<button type="button" data-a="eday" class="${P.days[i]?"on":""}">${d}</button>`).join("")}</div>`;
+ const vibe=`<label>Einstellung</label><input id="e-vb" type="range" min="1" max="5" value="${P.vibe}"><p id="e-vbl" style="margin:0">${VIBE[P.vibe]}</p>`;
+ const rad=`<label>Umkreis: <output id="e-radv">${P.rad}</output> km</label><input id="e-rad" type="range" min="5" max="60" step="5" value="${P.rad}">`;
+ const liga=l=>`<label>${l}</label><select id="e-wish">${lgOpts(P.wish,S.mk==="f")}</select>`;
+ const text=ph=>`<textarea id="e-bio" rows="4" maxlength="300" placeholder="${ph}">${esc(P.bio)}</textarea>`;
+ const stat=F("station","Stationen",rows(4,i=>`<div class="two" style="grid-template-columns:96px 1fr;margin-bottom:8px"><input id="e-cy${i}" maxlength="9" placeholder="2022–24" aria-label="Zeitraum" value="${esc((P.career[i]||{}).y||"")}"><input id="e-cc${i}" maxlength="40" placeholder="Verein" aria-label="Verein" value="${esc((P.career[i]||{}).c||"")}"></div>`));
+ let h;
+ if(v)h=F("basis","Verein",`${waFeld()}<label for="e-name">Vereinsname</label><input id="e-name" maxlength="40" value="${esc(vName())}" placeholder="z. B. SV Musterstadt 04">
+<div class="two"><div>${liga("Liga")}</div><div><label>Ort</label><select id="e-o"><option value="">Bitte wählen</option>${cityOpts(vx.o)}</select></div></div>
+<div class="two"><div><label>Mannschaften</label>${zahl("e-m",vx.m,0,60,"z. B. 3")}</div><div><label>Gegründet</label>${zahl("e-g",vx.g,1850,2100,"z. B. 1920")}</div></div>
+<label>Welche Position braucht ihr am meisten?</label><select id="e-cat">${opt(CAT,P.cat)}</select><p class="hint">Danach richtet sich, welche Spieler gut zu euch passen.</p>${rad}`)
+  +F("text","Über uns",text("Wer seid ihr? Was macht euren Verein aus?")+vibe)
+  +F("platz","Training und Platz",tage+`<label>Uhrzeit</label><input id="e-z" maxlength="30" value="${esc(vx.z)}" placeholder="z. B. 19 bis 20:30 Uhr"><label>Adresse vom Sportplatz</label><input id="e-a" maxlength="90" value="${esc(vx.a)}" placeholder="Straße und Hausnummer"><p class="hint">Damit finden Spieler den Weg zu euch. Ohne Adresse gibt es keine Route.</p>`)
+  +F("bieten","Das bieten wir",ch("e-b",BIET,vx.b,12))
+  +F("kontakt","Kontakt",`<label>Ansprechpartner</label><input id="e-k" maxlength="40" value="${esc(vx.k)}" placeholder="Name"><p class="hint">Trage nur jemanden ein, der damit einverstanden ist.</p><label>Website</label><input id="e-w" type="url" maxlength="200" value="${esc(vx.w)}" placeholder="https://…">`);
+ else if(t)h=F("basis","Über dich",`${foto}<label for="e-name">Name</label><input id="e-name" maxlength="40" value="${esc(P.name)}">
+<div class="two"><div><label>Alter</label>${zahl("e-age",P.age,16,80)}</div><div><label>Jahre als Trainer</label>${zahl("e-j",tx.j,0,60)}</div></div>
+<label>Lizenz</label><select id="e-l"><option value="-1">Keine Angabe</option>${LIZ.map((x,i)=>`<option value="${i}"${i===tx.l?" selected":""}>${x}</option>`).join("")}</select>
+<label>Aktueller Verein</label><input id="e-club" maxlength="40" value="${esc(P.club)}">`)
+  +F("suche","Das suchst du",`<label>Aufgabe</label>${ch("e-r",AUFG,tx.r,5)}${liga("Wunschliga")}${rad}${vibe}${tage}`)
+  +F("idee","Spielidee",`<label>System</label><select id="e-f"><option value="">Keine Angabe</option>${opt(SYS,tx.f)}</select><label>Darauf legst du Wert (bis zu 4)</label>${ch("e-p",IDEE,tx.p,4)}`)
+  +F("text","Kurztext",text("Wie arbeitest du mit deiner Mannschaft?"))+stat;
+ else h=F("basis","Über dich",`${foto}<label for="e-name">Name</label><input id="e-name" maxlength="40" value="${esc(P.name)}">
+<div class="two"><div><label>Position</label><select id="e-cat">${opt(CAT,P.cat)}</select></div><div><label>Alter</label>${zahl("e-age",P.age,16,80)}</div></div>
+<div class="two"><div><label>Fuß</label><select id="e-foot">${opt(["Beidfüßig","Rechts","Links"],P.foot)}</select></div><div><label>Größe (cm)</label>${zahl("e-h",P.height,0,230)}</div></div>
+<div class="two"><div><label>Aktueller Verein</label><input id="e-club" maxlength="40" value="${esc(P.club)}"></div><div><label>Jahre dabei</label>${zahl("e-xp",P.xp,0,60)}</div></div>`)
+  +F("suche","Das suchst du",liga("Wunschliga")+rad+vibe+tage)
+  +F("text","Kurztext",text("Was macht dich als Spieler aus?"))
+  +F("saison","Saison "+seasonLbl(),`<div class="two"><div><label>Spiele</label>${zahl("e-sp",P.sp,0,999)}</div><div><label>Tore</label>${zahl("e-to",P.to,0,999)}</div><div><label>Vorlagen</label>${zahl("e-as",P.as,0,999)}</div><div><label>Minuten</label>${zahl("e-mi",P.mi,0,9999)}</div></div>`)
+  +F("staerken","Stärken",P.st.map((x,k)=>`<div class="sl"><span>${STN[k]}</span><input type="range" min="1" max="99" value="${x}" data-r="${k}" aria-label="${STN[k]}"><output>${x}</output></div>`).join(""))
+  +stat+F("video","Highlights",rows(3,i=>`<div class="two" style="grid-template-columns:110px 1fr;margin-bottom:8px"><input id="e-ht${i}" maxlength="40" placeholder="Titel" aria-label="Titel" value="${esc((P.hl[i]||{}).t||"")}"><input id="e-hu${i}" type="url" placeholder="https://…" aria-label="Link" value="${esc((P.hl[i]||{}).u||"")}"></div>`));
+ sheet(`<h3 style="margin-bottom:14px">${v?"Vereinsprofil":t?"Trainerprofil":"Spielerprofil"} bearbeiten</h3>${h}<div class="st-a"><button class="btn pr w" data-a="pesave">Speichern</button></div>`);
+ const o=document.querySelector(`#sh [data-f="${sec}"]`);if(o&&sec!=="basis"&&o.scrollIntoView)o.scrollIntoView({block:"start"})}
+function saveEdit(){const da=i=>!!$(i),v=i=>$(i)?$(i).value:"",an=i=>$(i)?[...$(i).querySelectorAll("button")].map((b,k)=>b.getAttribute("aria-pressed")==="true"?k:-1).filter(k=>k>=0):[],stop=(m,i)=>{const f=$(i).closest("details");if(f)f.open=true;toast(m);$(i).focus()};
+ const hl=[0,1,2].map(i=>({t:v("e-ht"+i).trim()||"Highlight",u:v("e-hu"+i).trim(),i})).filter(h=>h.u),bad=hl.find(h=>!safeUrl(h.u));
+ if(bad)return stop("Highlight-Links müssen mit https:// beginnen.","e-hu"+bad.i);
+ let w=v("e-w").trim();if(w&&!/^[a-z]+:/i.test(w))w="https://"+w;if(w&&!safeUrl(w))return stop("Der Link muss mit https:// beginnen.","e-w");
+ const name=v("e-name").trim().slice(0,40);if(isV()&&name.length<3)return stop("Trage den Namen des Vereins ein.","e-name");
+ P.name=name;P.wish=v("e-wish");P.bio=v("e-bio").trim().slice(0,300);P.rad=num(v("e-rad"),5,60,15);P.vibe=num(v("e-vb"),1,5,3);
+ P.days=[...document.querySelectorAll("#e-days button")].map(b=>b.classList.contains("on")?1:0);
+ if(da("e-cat"))P.cat=v("e-cat");if(da("e-age"))P.age=num(v("e-age"),16,80,P.age);if(da("e-club"))P.club=v("e-club").trim().slice(0,40);
+ if(da("e-cc0"))P.career=[0,1,2,3].map(i=>({y:v("e-cy"+i).trim().slice(0,9),c:v("e-cc"+i).trim().slice(0,40)})).filter(c=>c.c);
+ if(isV()){P.club=name;P.vx=vxRein({o:v("e-o"),g:v("e-g"),m:v("e-m"),z:v("e-z"),a:v("e-a"),b:an("e-b"),k:v("e-k"),w})}
+ else if(da("e-l")){P.cat="Trainer";P.tx=txRein({l:+v("e-l"),j:v("e-j"),f:v("e-f"),p:an("e-p"),r:an("e-r")})}
+ else{const st=[...document.querySelectorAll("#sh [data-r]")].map(r=>num(r.value,1,99,60));if(st.some((x,i)=>x!==P.st[i])||st.some(x=>x!==60))P.edited=true;P.st=st;
+  P.foot=v("e-foot");P.height=num(v("e-h"),0,230,0);P.sp=num(v("e-sp"),0,999,0);P.to=num(v("e-to"),0,999,0);P.as=num(v("e-as"),0,999,0);P.mi=num(v("e-mi"),0,9999,0);P.xp=num(v("e-xp"),0,60,0);P.hl=hl.map(h=>({t:h.t,u:h.u}))}
+ save();closeSheet();renderAll();syncProfile();toast("Profil gespeichert.")}
+
+/* ---------- Profil von anderen ---------- */
+async function pprof(){const c=curCV();if(!c)return;sheet(`<h3>${esc(c.n)}</h3><p>Lade Profil …</p>`);
+ let row=null;if(sb&&c.pid){try{const r=await sb.from("profiles").select("*").eq("id",c.pid).maybeSingle();row=r.data}catch(e){}}
+ const bak=P;let X;P=defP();try{if(row&&row.extra&&typeof row.extra==="object")applyExtra(row.extra);X=P}finally{P=bak}
+ if(!row||!row.extra)X.foot="";
+ const role=row&&row.role||c.role||"Spieler",d={role,uid:c.pid,ph:avUrl(c.pid,X.av),name:row&&row.name||c.n,cat:row&&CAT.includes(row.playing_position)?row.playing_position:"",league:row?row.wish_league:"",age:row&&+row.age||0,rad:row&&+row.radius_km||0,ready:!!row&&row.ready!==false,X,ads:ADS.filter(a=>a.uid===c.pid)};
+ sheet(`<h3>${esc(role)}</h3>${profKopf(d)}${profTeile(d)}${thLock(c)?"":`<div class="st-a"><button class="btn pr w" data-a="qpt">Probetraining vorschlagen</button></div>`}`)}
+
+/* ---------- Karte im Chat ---------- */
+const kartenJson=()=>{const z=isV()?{ro:"v",n:vName(),l:P.wish,o:P.vx.o,m:P.vx.m,b:P.vx.b.slice(0,3)}:LOG&&myRole()==="Trainer"?{ro:"t",n:P.name||"Trainer",c:"Trainer",l:P.wish,a:P.age,cl:P.club,x:{l:P.tx.l,j:P.tx.j,f:P.tx.f}}:null;return z?JSON.stringify(z):JSON.stringify({n:P.name||"Spieler",c:P.cat,s:P.st,cl:P.club,l:P.wish,a:P.age,r:P.ready?1:0,z:[P.sp,P.to,P.as]})};
+function kartenRolle(j){if(j.ro==="v")return{ro:"v",name:sauber(j.n||"Verein",40),league:lgKurz(j.l),o:CITY[j.o]?j.o:"",m:num(j.m,0,60,0),b:ixe(j.b,BIET,3)};
+ if(j.ro==="t")return{ro:"t",name:sauber(j.n||"Trainer",40),league:lgKurz(j.l),club:sauber(j.cl,40),age:num(j.a,0,80,0),tx:txRein(j.x)};return null}
+function miniRolle(d,uid){const v=d.ro==="v";return `<div class="sk mini"><div class="skh">${v?wap(d.name,uid,""):`<div class="skp"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg></div>`}<div class="skn"><div class="nm">${esc(d.name)}</div><small>${esc((v?["Verein",d.o]:["Trainer",d.club||(d.age?jahreT(d.age):"")]).filter(Boolean).join(" · "))}</small>${d.league?`<small>${esc(d.league)}</small>`:""}</div></div>${v?d.b.length?`<div class="fx" style="margin-top:10px">${d.b.map(i=>`<span>${esc(BIET[i])}</span>`).join("")}</div>`:"":kachel([[d.tx.l>0?LIZ[d.tx.l].replace("-Lizenz",""):"","Lizenz"],[d.tx.j,"Jahre"],[d.tx.f,"System"]])}</div>`}
+Object.assign(A,{pedit:v=>editSheet(v),ech:(v,t)=>{const p=t.parentNode,an=t.getAttribute("aria-pressed")==="true";if(!an&&p.querySelectorAll('[aria-pressed="true"]').length>=+p.dataset.mx){toast("Wähle höchstens "+p.dataset.mx+" aus.");return}t.setAttribute("aria-pressed",String(!an))}});
 
 try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 boot();
