@@ -589,6 +589,14 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 .suP{display:flex;align-items:center;justify-content:space-between;margin-top:0}.suS{min-height:40px;padding:0 2px;color:#ffb48a;font-weight:650;font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .stl button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;font-size:17px;text-align:left;border-top:1px solid var(--line)}.stl button:first-child{border:0}.stl .g{flex:1}.stl small{color:var(--mute);font-size:14.5px}.stl em{font-style:normal;color:#4ade9f;font-size:13.5px;margin-left:8px}
 .stl i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--mute)}.stl [aria-pressed=true] i{background:var(--g);border-color:transparent}.stl i .ic{width:17px;height:17px;color:#fff;visibility:hidden}.stl [aria-pressed=true] i .ic{visibility:visible}.kt text.z{font-size:23px!important}
+/* Testspiele */
+.suT[style*="--n:4"]{gap:7px}.suT[style*="--n:4"] button{padding:10px 2px 11px}.suT[style*="--n:4"] svg{width:52px;height:54px}.suT[style*="--n:4"] b{font-size:14.5px}
+.dat{flex:none;width:52px;border-radius:9px;background:var(--g);color:#fff;text-align:center;padding:6px 0 7px;line-height:1.1}.dat b{display:block;font-size:22px;font-weight:800}.dat small{font-size:12.5px;font-weight:600}
+.tsd{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:14px 16px;border-radius:10px;background:var(--g);color:#fff}.tsd .ic{width:26px;height:26px;flex:none}.tsd b{display:block;font-size:18.5px;line-height:1.25}.tsd span{font-size:15px}
+.wahl{display:grid;gap:10px;margin-top:14px}.wahl button{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;border:1px solid transparent;background:var(--pn) padding-box,var(--bd) border-box;text-align:left}.wahl svg:not(.ic){width:56px;height:58px;flex:none}.wahl span{flex:1}.wahl b{display:block;font-size:17px}.wahl small{color:var(--mute);font-size:14.5px}.wahl .go{width:17px;height:17px;opacity:.6}
+.sh input[type=date],.sh input[type=time]{color-scheme:dark;min-width:0}
+.pt .st{white-space:nowrap}
+.two.tsz{grid-template-columns:1.45fr 1fr}.tsz input{padding:0 11px!important}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -820,6 +828,7 @@ function closeSheet(){$("shw").hidden=true;$("sh").innerHTML=""}
 
 /* ---------- Nachrichten-Formate (laufen als normaler Text durch die Datenbank) ---------- */
 function parseMsg(b){b=String(b||"");
+ if(b.startsWith("::TS::")){const p=b.slice(6).split("|");return/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(p[0])?{t:"pt",ts:1,iso:p[0],ort:(p[1]||"").slice(0,40)}:{t:"txt",s:b}}
  if(b.startsWith("::PT::")){const p=b.slice(6).split("|");return/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(p[0])?{t:"pt",iso:p[0],ort:(p[1]||"").slice(0,40)}:{t:"txt",s:b}}
  if(b.startsWith("::RE::")){const p=/^::RE::(\d{1,15})\|(.{0,8})$/u.exec(b);return p&&(p[2]===""||RX.includes(p[2]))?{t:"re",id:p[1],e:p[2]}:{t:"txt",s:b}}
  if(b.startsWith("::OK::")&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(b.slice(6)))return{t:"ok",iso:b.slice(6)};
@@ -829,8 +838,8 @@ function parseMsg(b){b=String(b||"");
  return{t:"txt",s:b}}
 const fmtPT=i=>{const d=new Date(i);return d.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})+", "+fmtT(d)+" Uhr"};
 function ptStatus(c,i){let s="open";c.msgs.forEach(m=>{const p=parseMsg(m.b);if((p.t==="ok"||p.t==="no")&&p.iso===i)s=p.t});return s}
-function nextEvent(){let best=null;const lim=Date.now()-2*36e5;CV.forEach(c=>c.msgs.forEach(m=>{const p=parseMsg(m.b);if(p.t==="pt"&&ptStatus(c,p.iso)==="ok"){const t=new Date(p.iso).getTime();if(t>lim&&(!best||t<best.t))best={t,iso:p.iso,ort:p.ort,c}}}));return best}
-const prevText=m=>{const p=parseMsg(m.b);return p.t==="pt"?"Vorschlag: Probetraining":p.t==="ok"?"Probetraining zugesagt":p.t==="no"?"Probetraining abgesagt":p.t==="card"?"Steckbrief":p.t==="in"?(m.f==="m"?"Interesse gezeigt":"Hat Interesse an deinem Gesuch"):p.t==="ni"?"Passt leider nicht":p.t==="re"?(p.e?"hat mit "+p.e+" reagiert":"Reaktion entfernt"):p.s};
+function nextEvent(){let best=null;const lim=Date.now()-2*36e5;CV.forEach(c=>c.msgs.forEach(m=>{const p=parseMsg(m.b);if(p.t==="pt"&&ptStatus(c,p.iso)==="ok"){const t=new Date(p.iso).getTime();if(t>lim&&(!best||t<best.t))best={t,iso:p.iso,ort:p.ort,c,ts:p.ts}}}));return best}
+const prevText=m=>{const p=parseMsg(m.b);return p.ts?"Testspiel-Anfrage":p.t==="pt"?"Vorschlag: Probetraining":p.t==="ok"?"Termin zugesagt":p.t==="no"?"Termin abgesagt":p.t==="card"?"Steckbrief":p.t==="in"?(m.f==="m"?"Interesse gezeigt":"Hat Interesse an deinem Gesuch"):p.t==="ni"?"Passt leider nicht":p.t==="re"?(p.e?"hat mit "+p.e+" reagiert":"Reaktion entfernt"):p.s};
 const curCV=()=>CV.find(c=>String(c.id)===String(S.th));
 
 /* ---------- Spieler-Steckbrief ---------- */
@@ -848,7 +857,7 @@ const myCard=()=>({ph:LOG&&USR?avUrl(USR.id,P.av):"",name:P.name||"Dein Name",ca
 /* ---------- Entdecken ---------- */
 function renderHero(){const nx=nextEvent(),near=mAds().filter(a=>km(a.o)<=P.rad).length;
  $("hero").innerHTML=`<div class="hero"><div class="hc"><div class="hr"><h1>Moin${LOG&&P.name?" "+esc(isV()?P.name:first()):""}</h1>${whBanner()}</div><button class="loc" data-a="loc">${ic("pin")}<span>${near} ${vWord(near)} rund um <b>${esc(S.city)}</b></span></button></div>
-${nx?`<button class="nx" data-a="nxt">${ic("cal")}<div><b>Probetraining bei ${esc(nx.c.n)}</b><span>${esc(fmtPT(nx.iso))}</span></div>${ic("go","go")}</button>`:""}</div>`}
+${nx?`<button class="nx" data-a="nxt">${ic("cal")}<div><b>${nx.ts?"Testspiel gegen":"Probetraining bei"} ${esc(nx.c.n)}</b><span>${esc(fmtPT(nx.iso))}</span></div>${ic("go","go")}</button>`:""}</div>`}
 const kindT=a=>a.pl?"Wechselbereit":a.k==="v"?"Verein sucht":a.c==="Trainer"?"Trainer sucht":a.f?"Spielerin sucht":"Spieler sucht";
 const mtCls=n=>n>=80?"mt hi":"mt";
 function adCard(a,noL){const m=matchOf(a),ring=isS()||isT()&&a.k==="v",fv=S.fav.includes(a.id);
@@ -891,11 +900,11 @@ function msgsHTML(c){let h="",ld="",prev=null;const RM=reacts(c);
   if(dy!==ld){h+=`<div class="ds">${esc(dayLabel(d))}</div>`;ld=dy;prev=null}
   const p=parseMsg(m.b),mine=m.f==="m";
   if(p.t==="ni"){h+=`<div class="sys no">${mine?"Du hast abgesagt.":"Diesmal passt es leider nicht. Viel Erfolg bei der Suche!"}</div>`;prev=null;return}
-  if(p.t==="ok"||p.t==="no"){h+=`<div class="sys ${p.t}">${p.t==="ok"?"Probetraining zugesagt":"Probetraining abgesagt"} · ${esc(fmtPT(p.iso))}</div>`;prev=null;return}
+  if(p.t==="ok"||p.t==="no"){h+=`<div class="sys ${p.t}">${c.sp!=null?"Testspiel":"Probetraining"} ${p.t==="ok"?"zugesagt":"abgesagt"} · ${esc(fmtPT(p.iso))}</div>`;prev=null;return}
   const ng=!prev||prev.f!==m.f,tk=mine?`<span class="tk ${m.rd?"seen":""}">${m.rd?"✓✓":"✓"}</span>`:"",tm=`<span class="tm"><span>${fmtT(d)}</span>${tk}</span>`;
   let inner,cls="";
   if(p.t==="pt"){cls=" kpt";const st=ptStatus(c,p.iso);
-   inner=`<div class="pt"><div class="k">Probetraining</div><div class="d">${esc(fmtPT(p.iso))}</div>${p.ort?`<div class="o">${esc(p.ort)}</div>`:""}<div class="st ${st==="ok"?"ok":st==="no"?"no":"wa"}">${st==="ok"?"Zugesagt":st==="no"?"Abgesagt":mine?"Warte auf Antwort …":"Wartet auf deine Antwort"}</div>${st==="open"&&!mine?`<div class="a"><button class="btn pr sm" data-a="ptok" data-v="${p.iso}">Zusagen</button><button class="btn sm" data-a="ptno" data-v="${p.iso}">Absagen</button></div>`:""}${st==="ok"?`<div class="a"><button class="btn sm" data-a="ics" data-v="${p.iso}">${ic("cal")}In den Kalender</button></div>`:""}${tm}</div>`}
+   inner=`<div class="pt"><div class="k">${p.ts?"Testspiel":"Probetraining"}</div><div class="d">${esc(fmtPT(p.iso))}</div>${p.ort?`<div class="o">${esc(p.ort)}</div>`:""}<div class="st ${st==="ok"?"ok":st==="no"?"no":"wa"}">${st==="ok"?"Zugesagt":st==="no"?"Abgesagt":mine?"Warte auf Antwort …":"Wartet auf deine Antwort"}</div>${st==="open"&&!mine?`<div class="a"><button class="btn pr sm" data-a="ptok" data-v="${p.iso}">Zusagen</button><button class="btn sm" data-a="ptno" data-v="${p.iso}">Absagen</button></div>`:""}${st==="ok"?`<div class="a"><button class="btn sm" data-a="ics" data-v="${p.iso}">${ic("cal")}In den Kalender</button></div>`:""}${tm}</div>`}
   else if(p.t==="in"){cls=" kcd";inner=inHTML(c,p,mine,tm)}
   else if(p.t==="card"){cls=" kcd";inner=`<div class="wn" style="font-size:11.5px;font-weight:800;color:#f3d2bf;margin-bottom:6px;text-align:${mine?"right":"left"}">${mine?"Du":esc(c.n)} teilt ${p.d.ro==="v"?"das Vereinsprofil":"einen Steckbrief"}</div>${p.d.ro?miniRolle(p.d,mine?(P.wa&&USR?USR.id:""):c.pwa?c.pid:""):steck(p.d,true)}${tm}`}
   else{if(EMO.test(p.s.trim()))cls=" big";inner=(ng&&!cls?`<span class="wn">${mine?"Du":esc(c.n)}</span>`:"")+(cls?`<span class="em">${esc(p.s.trim())}</span>`:esc(p.s))+tm}
@@ -909,7 +918,7 @@ function buildThread(c){const ad=ADS.find(a=>a.rid===c.adId);
  $("th").innerHTML=`<header><button class="ib" data-a="back" aria-label="Zurück">${ic("back")}</button><button class="who" data-a="pprof">${c.role==="Verein"&&c.pwa?wap(c.n,c.pid,""):av(c.n,"",avUrl(c.pid,c.pav))}<div style="min-width:0"><b>${esc(c.n)}</b><small>${c.role?esc(c.role)+" · ":""}Profil ansehen</small></div></button><button class="ib" data-a="tmenu" aria-label="Mehr">${ic("dots")}</button></header>
 ${c.ad?`<button class="ctx" data-a="ctxad">${ic("horn")}<div><b>${esc(c.ad)}</b></div>${ad?ic("go","go"):""}</button>`:""}
 ${rtBanner(c)}<div class="ml" id="ml"></div>
-${thLock(c)?`<p class="lock">${lockTxt(c)}</p>`:`<div class="qr"><button data-a="qpt">${ic("cal")}Probetraining</button><button data-a="qcard">${ic("card")}${isV()?"Unser Profil":"Mein Steckbrief"}</button>${quick().map(q=>`<button data-a="q" data-v="${esc(q[1])}">${esc(q[0])}</button>`).join("")}</div>
+${thLock(c)?`<p class="lock">${lockTxt(c)}</p>`:`<div class="qr"><button data-a="qpt">${ic("cal")}${c.sp!=null?"Anderer Termin":"Probetraining"}</button><button data-a="qcard">${ic("card")}${isV()?"Unser Profil":"Mein Steckbrief"}</button>${quick().map(q=>`<button data-a="q" data-v="${esc(q[1])}">${esc(q[0])}</button>`).join("")}</div>
 <div id="emp" class="emp" hidden></div>
 <div class="cp"><button class="emb" data-a="emo" aria-label="Emojis" aria-expanded="false">${ic("smile")}</button><textarea id="mi" rows="1" maxlength="1000" placeholder="Nachricht schreiben …" aria-label="Nachricht"></textarea><button class="snd" data-a="send" aria-label="Senden"><svg viewBox="0 0 24 24"><path d="M3 20.5v-6l9-2.5-9-2.5v-6L22 12z"/></svg></button></div>`}`;
  renderMsgs(true)}
@@ -993,7 +1002,7 @@ function onMsgUpdate(r){const c=CV.find(x=>String(x.id)===String(r.conversation_
 async function sendMsg(cid,text){text=String(text).slice(0,1000);const r=await sb.from("messages").insert({conversation_id:cid,body:text}).select().single();
  if(r.error){toast(/rolle/.test(r.error.message||"")?"Nachrichten gibt es nur zwischen Spielern und Vereinen.":"Die Nachricht konnte nicht gesendet werden.");return false}addMsg(r.data);return true}
 async function loadChats(){if(!sb||!LOG||!USR)return;
- try{const c=await sb.from("conversations").select("id,ad_id,user_a,user_b,last_message_at").order("last_message_at",{ascending:false}).limit(50);
+ try{const cl=f=>sb.from("conversations").select(f).order("last_message_at",{ascending:false}).limit(50);let c=await cl("id,ad_id,spiel_id,user_a,user_b,last_message_at");if(c.error)c=await cl("id,ad_id,user_a,user_b,last_message_at");
   if(c.error)return;
   const ids=c.data.map(x=>x.id),oth={},names={},roles={},pavs={},pwas={};c.data.forEach(x=>{oth[x.id]=x.user_a===USR.id?x.user_b:x.user_a});
   const pids=[...new Set(Object.values(oth))];await loadBlocks();await loadRatings(pids);
@@ -1001,7 +1010,7 @@ async function loadChats(){if(!sb||!LOG||!USR)return;
   const by={};if(ids.length){const m=await sb.from("messages").select("*").in("conversation_id",ids).order("created_at",{ascending:true}).limit(2000);if(!m.error)m.data.forEach(r=>{(by[r.conversation_id]=by[r.conversation_id]||[]).push(r)})}
   const sig=()=>{const c=curCV();return c?c.msgs.length+":"+c.msgs.filter(m=>m.rd).length:""},before=sig();
   CV=c.data.map(x=>{let un=0;const arr=(by[x.id]||[]).map(r=>{SEEN[r.id]=1;const mine=r.sender_id===USR.id;if(!mine&&!r.read_at&&!String(r.body).startsWith("::RE::")&&String(S.th)!==String(x.id))un++;return{id:r.id,f:mine?"m":"t",b:r.body,at:r.created_at,rd:!!r.read_at}});
-   const ad=ADS.find(q=>q.rid===x.ad_id);return{id:x.id,adId:x.ad_id,n:names[oth[x.id]]||"Nutzer",role:roles[oth[x.id]]||"",pid:oth[x.id],pav:pavs[oth[x.id]]||0,pwa:pwas[oth[x.id]]||0,ad:ad?ad.t:"",unread:un,msgs:arr}});
+   const ad=ADS.find(q=>q.rid===x.ad_id);return{id:x.id,adId:x.ad_id,n:names[oth[x.id]]||"Nutzer",sp:x.spiel_id==null?null:x.spiel_id,role:roles[oth[x.id]]||"",pid:oth[x.id],pav:pavs[oth[x.id]]||0,pwa:pwas[oth[x.id]]||0,ad:ad?ad.t:x.spiel_id!=null&&TSP.find(g=>g.rid===x.spiel_id)?"Testspiel am "+tspKurz(TSP.find(g=>g.rid===x.spiel_id)):"",unread:un,msgs:arr}});
   CV=CV.filter(c=>!BL.has(c.pid));if(S.th&&!curCV()){S.th=null;$("th").hidden=true}
   renderInbox();renderHero();renderProfile();nav();if(S.th&&sig()!==before)renderMsgs(false)}catch(e){}}
 function openThread(id){const c=CV.find(x=>String(x.id)===String(id));if(!c)return;S.th=c.id;c.unread=0;markRead(c.id);buildThread(c);renderInbox();nav()}
@@ -1025,7 +1034,7 @@ function saveFile(name,blob){const u=URL.createObjectURL(blob),a=document.create
 function icsFor(c,i){let ort="";c.msgs.forEach(m=>{const p=parseMsg(m.b);if(p.t==="pt"&&p.iso===i)ort=p.ort});
  const s=new Date(i),e=new Date(s.getTime()+90*6e4),f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00",z=t=>String(t).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g," ");
  const st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
- const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bolzplatzboerse//DE","BEGIN:VEVENT","UID:"+i.replace(/\D/g,"")+"-"+c.id+"@bolzplatzboerse","DTSTAMP:"+st,"DTSTART:"+f(s),"DTEND:"+f(e),"SUMMARY:"+z("Probetraining · "+c.n),ort?"LOCATION:"+z(ort):"","DESCRIPTION:"+z("Über die Bolzplatzbörse vereinbart. Bring Schuhe und Schienbeinschoner mit."),"END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+ const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bolzplatzboerse//DE","BEGIN:VEVENT","UID:"+i.replace(/\D/g,"")+"-"+c.id+"@bolzplatzboerse","DTSTAMP:"+st,"DTSTART:"+f(s),"DTEND:"+f(e),"SUMMARY:"+z((c.sp!=null?"Testspiel gegen ":"Probetraining · ")+c.n),ort?"LOCATION:"+z(ort):"","DESCRIPTION:"+z("Über die Bolzplatzbörse vereinbart. Bring Schuhe und Schienbeinschoner mit."),"END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
  const bl=new Blob([t],{type:"text/calendar"});if(inApp())shareFile(bl,"probetraining.ics","Probetraining","");else saveFile("probetraining.ics",bl)}
 async function shareCard(){const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),FF="system-ui,Roboto,sans-serif";
  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
@@ -1082,7 +1091,7 @@ async function publishAd(){const tt=$("nt").value.trim();if(tt.length<5){toast("
 const ptOrt=()=>{const c=curCV(),a=c&&ADS.find(x=>x.rid===c.adId);return a&&a.mine?(a.pz||a.ve||"").replace(/\|/g," ").slice(0,40):""};
 function ptSheet(){const days=[];for(let i=0;i<14;i++){const x=new Date();x.setDate(x.getDate()+i);days.push(x)}
  PT={d:iso(days[1]),t:"19:00"};
- sheet(`<h3>Probetraining vorschlagen</h3><p>Dein Gegenüber kann direkt zu- oder absagen.</p><h4>Tag</h4><div class="pick">${days.map((x,i)=>`<button data-a="ptd" data-v="${iso(x)}" class="${i===1?"on":""}">${esc(x.toLocaleDateString("de-DE",{weekday:"short"}))}<small>${x.getDate()}.${x.getMonth()+1}.</small></button>`).join("")}</div>
+ sheet(`<h3>${curCV()&&curCV().sp!=null?"Anderen Termin vorschlagen":"Probetraining vorschlagen"}</h3><p>Dein Gegenüber kann direkt zu- oder absagen.</p><h4>Tag</h4><div class="pick">${days.map((x,i)=>`<button data-a="ptd" data-v="${iso(x)}" class="${i===1?"on":""}">${esc(x.toLocaleDateString("de-DE",{weekday:"short"}))}<small>${x.getDate()}.${x.getMonth()+1}.</small></button>`).join("")}</div>
 <h4>Uhrzeit</h4><div class="pick">${["17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30"].map(t=>`<button data-a="ptt" data-v="${t}" class="${t==="19:00"?"on":""}">${t}</button>`).join("")}</div>
 <label>Ort (optional)</label><input id="pto" maxlength="40" value="${esc(ptOrt())}" placeholder="z. B. Sportplatz Rauxel"><div class="acts"><button class="btn pr w" data-a="ptsend">Vorschlag senden</button></div>`)}
 /* ---------- Aktionen ---------- */
@@ -1113,7 +1122,7 @@ const A={
  qpt:()=>{if(!curCV()){toast("Öffne zuerst einen Chat.");return}ptSheet()},
  ptd:(v,t)=>{PT.d=v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t))},
  ptt:(v,t)=>{PT.t=v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t))},
- ptsend:async()=>{const c=curCV();if(!c)return;const ort=($("pto").value||"").replace(/[|:]+/g," ").trim().slice(0,40);closeSheet();await sendMsg(c.id,"::PT::"+PT.d+"T"+PT.t+(ort?"|"+ort:""))},
+ ptsend:async()=>{const c=curCV();if(!c)return;const ort=($("pto").value||"").replace(/[|:]+/g," ").trim().slice(0,40);closeSheet();await sendMsg(c.id,(c.sp!=null?"::TS::":"::PT::")+PT.d+"T"+PT.t+(ort?"|"+ort:""))},
  ptok:async v=>{const c=curCV();if(c&&await sendMsg(c.id,"::OK::"+v))toast("Zugesagt. Du kannst den Termin in deinen Kalender legen.")},
  ptno:async v=>{const c=curCV();if(c)await sendMsg(c.id,"::NO::"+v)},
  ics:v=>{const c=curCV();if(c)icsFor(c,v)},
@@ -1316,7 +1325,7 @@ function ratingHTML(uid,self){const r=uid?ratingOf(uid):null;
 function dueRatings(){if(!LOG)return[];const out=[];
  CV.forEach(c=>{if(RT.mine.has(String(c.id)))return;let best=0;
   c.msgs.forEach(m=>{const p=parseMsg(m.b);if(p.t==="pt"&&ptStatus(c,p.iso)==="ok"){const t=new Date(p.iso).getTime();if(t+2*36e5<Date.now()&&t>best)best=t}});if(best)out.push(c)});return out}
-function rtBanner(c){return dueRatings().includes(c)?`<button class="ctx rt" data-a="rate" data-v="${esc(c.id)}">${ic("star")}<div><b>Wie war das Probetraining?</b><small>Bewerte ${esc(c.n)} in 10 Sekunden</small></div></button>`:""}
+function rtBanner(c){return c.sp!=null?"":dueRatings().includes(c)?`<button class="ctx rt" data-a="rate" data-v="${esc(c.id)}">${ic("star")}<div><b>Wie war das Probetraining?</b><small>Bewerte ${esc(c.n)} in 10 Sekunden</small></div></button>`:""}
 function rateSheet(cid){const c=CV.find(x=>String(x.id)===String(cid));if(!c||!c.pid)return;RS={cid:c.id,pid:c.pid,stars:0,tags:[]};
  sheet(`<h3>${esc(c.n)} bewerten</h3><p>Wie war das Probetraining?</p><div class="stars" id="rs">${[1,2,3,4,5].map(n=>`<button data-a="rst" data-v="${n}" aria-label="${n} Sterne">★</button>`).join("")}</div>
 <h4>Was passt?</h4><div class="pick" style="flex-wrap:wrap;overflow:visible">${["Pünktlich","Freundlich","Fair","Wie beschrieben","Gute Stimmung"].map(t=>`<button data-a="rtg" data-v="${t}" style="min-width:0;padding:10px 14px">${t}</button>`).join("")}</div>
@@ -1400,7 +1409,7 @@ const LEGAL={
 <h4>Links</h4><p>Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.</p>
 <h4>Kein Verbandsangebot</h4><p>Die Bolzplatzbörse ist unabhängig und gehört zu keinem Fußballverband oder Verein.</p>`)],
  ds:["Datenschutz",LGL(`<h4>1. Wer ist verantwortlich?</h4><p>${A_N}<br>${A_S}<br>${A_O}<br>E-Mail: ${A_M}</p>
-<h4>2. Welche Daten verarbeiten wir?</h4><p><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Prüfwert gespeichert, nicht lesbar), Name und Rolle.</p><p><b>Profil:</b> Position, Alter, Verein, Wunschliga, Umkreis, Größe, starker Fuß, Stärken, Kurztext, Stationen, Spielerfahrung, Saisonzahlen, Trainingstage, Links und Suchalarme. Bei Trainern auch Lizenz, Erfahrung, Spielsystem und gesuchte Aufgabe. Bei Vereinen auch Ort, Adresse vom Sportplatz, Trainingszeit, Angebote für Spieler, Ansprechpartner und Website. Bis auf Name, Position, Alter, Wunschliga und Umkreis sind die Angaben freiwillig. Das gilt auch für das Profilfoto.</p><p><b>Nutzung:</b> Gesuche, Vereinsseiten, Chatnachrichten mit Uhrzeit und Lesestatus, Bewertungen, Meldungen und Sperren.</p><p><b>Technik:</b> Beim Aufruf fallen bei unseren Dienstleistern IP-Adresse, Zeitpunkt und Browserdaten an.</p>
+<h4>2. Welche Daten verarbeiten wir?</h4><p><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Prüfwert gespeichert, nicht lesbar), Name und Rolle.</p><p><b>Profil:</b> Position, Alter, Verein, Wunschliga, Umkreis, Größe, starker Fuß, Stärken, Kurztext, Stationen, Spielerfahrung, Saisonzahlen, Trainingstage, Links und Suchalarme. Bei Trainern auch Lizenz, Erfahrung, Spielsystem und gesuchte Aufgabe. Bei Vereinen auch Ort, Adresse vom Sportplatz, Trainingszeit, Angebote für Spieler, Ansprechpartner und Website.</p><p><b>Testspiele:</b> Verein, Mannschaft, Tag, Uhrzeit, Ort, Adresse vom Sportplatz und dein Text. Das sehen angemeldete Vereine und Trainer. Bis auf Name, Position, Alter, Wunschliga und Umkreis sind die Angaben freiwillig. Das gilt auch für das Profilfoto.</p><p><b>Nutzung:</b> Gesuche, Vereinsseiten, Chatnachrichten mit Uhrzeit und Lesestatus, Bewertungen, Meldungen und Sperren.</p><p><b>Technik:</b> Beim Aufruf fallen bei unseren Dienstleistern IP-Adresse, Zeitpunkt und Browserdaten an.</p>
 <h4>3. Wofür und auf welcher Grundlage?</h4><p>Konto, Profil, Gesuche, Chat und Bestätigungsmail brauchen wir, um dir die App bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO). Meldungen, Sperren und technische Daten dienen der Sicherheit und dem Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO). Profilfoto und Benachrichtigungen gibt es nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen, indem du das Foto entfernst oder die Hinweise abschaltest.</p>
 <h4>4. Wer sieht deine Daten?</h4><p>Gesuche und Vereinsseiten können ${PRIV?"angemeldete Nutzer":"alle Besucher der App"} sehen. Dein Profil sehen Nutzer, mit denen du chattest. Zeigst du Interesse an einem Gesuch, bekommt der Verein deinen Steckbrief. Schaltest du „Wechselbereit“ ein, sehen angemeldete Vereine und Trainer deinen Vornamen, dein Alter, Position, Wunschliga, Ort, Bereich (Herren oder Frauen) und deinen Kurztext. Das ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO), erst ab 18 Jahren möglich, jederzeit abschaltbar und endet nach 60 Tagen. Bewertungen sehen angemeldete Nutzer. Chats sehen nur die beiden Beteiligten. Profilfotos liegen in einem öffentlichen Ordner: Wer den genauen Link kennt, kann das Bild öffnen. Gemeldete Inhalte sieht der Betreiber.</p>
 <h4>5. Welche Dienstleister nutzen wir?</h4><p><b>Supabase</b> (Supabase Pte. Ltd., Singapur): Datenbank, Anmeldung, Chat und Bilder. Serverstandort: ${A_R}.</p><p><b>GitHub Pages</b> (GitHub Inc., USA): Auslieferung der App.</p><p><b>jsDelivr:</b> liefert eine Programmbibliothek. Dabei wird deine IP-Adresse übertragen.</p><p><b>Brevo</b> (Sendinblue SAS, Frankreich): Versand der Bestätigungsmail. Dafür wird deine E-Mail-Adresse übermittelt.</p><p><b>IONOS</b> (Deutschland): Verwaltung unserer Internetadresse.</p><p>Bei Anbietern mit Sitz außerhalb der EU können Daten auch dorthin gelangen. Grundlage sind dann ein Angemessenheitsbeschluss (für die USA das EU-US Data Privacy Framework) oder die Standardvertragsklauseln der EU-Kommission.</p><p><b>Google</b> (Google Ireland Ltd., Irland): nur wenn du „Mit Google anmelden“ wählst. Google erfährt dann, dass du dich hier anmeldest. Wir bekommen von Google deine E-Mail-Adresse, deinen Namen und die Adresse deines Profilbilds.</p><p>Tippst du auf „Route öffnen“, wechselst du zu Google Maps. Erst dann werden Start- und Zielort an Google übermittelt.</p>
@@ -1557,9 +1566,9 @@ const EMOS=[["Fußball","⚽ 🥅 🏟️ 🏆 🥇 🥈 🥉 🏅 👟 👕 �
 const myRole=()=>AC&&AC.role||"Spieler";
 /* Gleiche Rolle darf nicht miteinander schreiben. Verbindlich prüft das die Datenbank. */
 const canWrite=a=>myRole()==="Trainer"||(myRole()==="Verein"?a.k==="s":a.k==="v");
-const thLock=c=>!!(c&&c.role&&c.role===myRole());
+const thLock=c=>!!(c&&c.sp==null&&c.role&&c.role===myRole());
 const lockTxt=()=>"Nachrichten gibt es nur zwischen Spielern, Trainern und Vereinen, nicht unter "+({Spieler:"Spielern",Verein:"Vereinen",Trainer:"Trainern"}[myRole()]||"Spielern")+".";
-const quick=()=>myRole()==="Spieler"?[["Wann ist Training?","Wann findet das Training statt?"],["Noch frei?","Ist die Stelle noch frei?"]]:[["Interesse","Wir haben Interesse an dir 👍"],["Noch auf der Suche?","Bist du noch auf der Suche?"],["Letzter Verein?","Wo hast du zuletzt gespielt?"]];
+const quick=()=>curCV()&&curCV().sp!=null?[["Trikotfarbe?","Welche Trikotfarbe habt ihr?"],["Schiri?","Kümmert ihr euch um den Schiedsrichter?"],["Ist noch frei?","Ist der Termin noch frei?"]]:myRole()==="Spieler"?[["Wann ist Training?","Wann findet das Training statt?"],["Noch frei?","Ist die Stelle noch frei?"]]:[["Interesse","Wir haben Interesse an dir 👍"],["Noch auf der Suche?","Bist du noch auf der Suche?"],["Letzter Verein?","Wo hast du zuletzt gespielt?"]];
 function reacts(c){const R={};c.msgs.forEach(m=>{const p=parseMsg(m.b);if(p.t==="re")(R[p.id]=R[p.id]||{})[m.f]=p.e});return R}
 function emoPanel(i){const e=$("emp");if(!e)return;e.innerHTML=`<div class="emt">${EMOS.map((g,k)=>`<button data-a="emt" data-v="${k}" aria-pressed="${k===i}">${g[0]}</button>`).join("")}</div><div class="emg">${EMOS[i][1].split(" ").map(x=>`<button data-a="emi" data-v="${x}" aria-label="Emoji ${x}">${x}</button>`).join("")}</div>`}
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="krs"){S.kr=KR[e.target.value]?e.target.value:"";S.fc=null;fltUp()}});
@@ -1582,7 +1591,7 @@ Object.assign(A,{
  rx:async v=>{const c=curCV();if(!c)return;const i=v.indexOf("|"),id=v.slice(0,i),e=v.slice(i+1),R=reacts(c)[id]||{};S.rx=null;renderMsgs(false);await sendMsg(c.id,"::RE::"+id+"|"+(R.m===e?"":e))}});
 
 /* ===== Vereine suchen, Spieler zeigen Interesse. Spieler sind nur auf eigenen Wunsch und nur für Vereine und Trainer sichtbar ===== */
-async function loadPlayers(){PL=[];const old=MEL;MEL=null;if(!LOG||!USR)return;const r=await sb.from("suchende").select("*").order("seit",{ascending:false}).limit(200);if(r.error||!Array.isArray(r.data)){MEL=old;return}
+async function loadPlayers(){await loadSpiele();PL=[];const old=MEL;MEL=null;if(!LOG||!USR)return;const r=await sb.from("suchende").select("*").order("seit",{ascending:false}).limit(200);if(r.error||!Array.isArray(r.data)){MEL=old;return}
  r.data.forEach(x=>{if(x.user_id===USR.id){if(Date.now()-new Date(x.seit)<60*864e5)MEL=x;return}
   if(!CITY[x.ort]||!CAT.includes(x.position))return;PL.push({id:"p"+x.user_id,pl:1,uid:x.user_id,k:"s",c:x.position,t:String(x.vorname||"Spieler")+", "+num(x.jahre,16,80,0),x:x.text||"",l:LG.includes(x.liga)?x.liga:"",o:x.ort,f:x.frauen?1:0,at:x.seit,a:rel(x.seit),tr:null,vb:null})});
  if(myRole()==="Spieler")P.ready=!!MEL}
@@ -1688,6 +1697,7 @@ function profTeile(d){const X=d.X,vx=X.vx,tx=X.tx,F=(feld,L)=>`<div class="skm">
  if(d.role==="Verein"){const r=vx.a?routeZu({pz:vx.a,o:vx.o||""}).replace(/, $/,""):"";
   return bio("Über uns")
   +karte("Wir suchen",d.ads.length>3?"3 von "+d.ads.length:"",d.ads.length?`<div class="gsl">${d.ads.slice(0,3).map(a=>`<button data-a="ad" data-v="${esc(a.id)}"><span class="g">${esc(a.t)}<small>${esc([a.c,lgN(a)].filter(Boolean).join(" · "))}</small></span>${ic("go","go")}</button>`).join("")}</div>`:"")
+  +karte("Testspiele","Gegner gesucht",(()=>{const L=tspOffen().filter(g=>g.uid===d.uid);return L.length?`<div class="gsl">${L.slice(0,3).map(g=>`<button data-a="ts" data-v="${esc(g.id)}"><span class="g">${esc(tspLang(g))}<small>${esc([g.z?g.z+" Uhr":"",g.te].filter(Boolean).join(" · "))}</small></span>${ic("go","go")}</button>`).join("")}</div>`:""})())
   +karte("Das bieten wir","",chips(vx.b,BIET))
   +karte("Training und Platz","",(X.days.some(Boolean)||vx.z||vx.a)?tageZ(X.days)+`<div class="kv">${vx.z?`<div><span>Uhrzeit</span><b>${esc(vx.z)}</b></div>`:""}${vx.a?`<div><span>Sportplatz</span><b>${esc(vx.a)}<br><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r)}" target="_blank" rel="noopener noreferrer">Route öffnen</a></b></div>`:""}<div><span>Einstellung</span><b>${esc(VIBE[X.vibe])}</b></div></div>`:"")
   +karte("Kontakt","",vx.k||vx.w?`<div class="kv">${vx.k?`<div><span>Ansprechpartner</span><b>${esc(vx.k)}</b></div>`:""}${vx.w?`<div><span>Website</span><b><a href="${esc(vx.w)}" target="_blank" rel="noopener noreferrer">${esc(vx.w.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,"").slice(0,40))}</a></b></div>`:""}</div>`:"")
@@ -1720,7 +1730,7 @@ function renderProfile(){const T=[["k","Profil"],["a","Konto"]];if(S.tab!=="a")S
  if(!LOG)h+=`<div class="card" style="margin:0 0 16px"><h3>Du schaust als Gast</h3><p style="margin-bottom:14px">Mit einem Konto wird dein Profil gespeichert und andere finden dich.</p><button class="btn pr w" data-a="login">Anmelden oder registrieren</button></div>`;
  if(S.tab==="k"){const s=strength(),d=meinProfil();
   h+=`<div>${profKopf(d)}<div class="pa2"><button class="btn pr" data-a="pedit">${ic("edit")}Bearbeiten</button><button class="btn" data-a="share">${ic("share")}Teilen</button></div></div>`;
-  h+=isV()?`<div class="list">${li("new","horn","Neues Gesuch",P.vx.a?"Name, Adresse und Trainingstage sind schon eingetragen":"Einen Spieler oder Trainer suchen")}</div>`
+  h+=isV()?`<div class="list">${li("new","horn","Neues Gesuch",P.vx.a?"Name, Adresse und Trainingstage sind schon eingetragen":"Einen Spieler oder Trainer suchen").replace('data-a="new"','data-a="newad"')}${TSAN?li("tsneu","cal","Testspiel eintragen","Einen Gegner finden"):""}</div>`
    :`<div class="list"><div class="li"><span class="g">${isS()?"Wechselbereit":"Offen für Angebote"}<small>${isS()?MEL?"Vereine und Trainer sehen dich, noch "+plTage()+" Tage":"Vereine und Trainer finden dich gerade nicht":"Steht oben in deinem Profil"}</small></span><button class="sw2" role="switch" aria-checked="${isS()?!!MEL:P.ready}" data-a="rdy" aria-label="${isS()?"Wechselbereit":"Offen für Angebote"}"></button></div>${isS()?"":li("pad","horn","Verein suchen","Gesuch mit deinen Angaben aufgeben")}</div>`;
   if(s.fehlt.length)h+=`<div class="card fe"><h3>Das fehlt noch<small>${s.sc} % fertig</small></h3><div class="prg"><i style="width:${s.sc}%"></i></div>${s.fehlt.slice(0,3).map(f=>`<button data-a="pedit" data-v="${f[2]}">${ic("plus")}<span class="g">${f[1]}</span></button>`).join("")}</div>`;
   h+=profTeile(d)+`<div class="list" style="margin-top:12px">${li("wh","swap","Wechsel-Helfer","Fristen und Schritte beim Vereinswechsel")}${isS()?li("wrap","gift","Saison-Rückblick "+seasonLbl()):""}</div>`+(isS()?erfolge(s):"")}
@@ -1807,16 +1817,17 @@ const GRAD='<defs><linearGradient id="su1" x1="0" y1="0" x2="1" y2="1"><stop off
 const BALL=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><path d="M${x} ${y-r*.45}l${r*.43} ${r*.31}-${r*.16} ${r*.5}h-${r*.54}l-${r*.16}-${r*.5}z" fill="#732512"/><path d="M${x} ${y-r*.45}V${y-r}M${x+r*.43} ${y-r*.14}l${r*.5}-${r*.17}M${x+r*.27} ${y+r*.36}l${r*.31} ${r*.43}M${x-r*.27} ${y+r*.36}l-${r*.31} ${r*.43}M${x-r*.43} ${y-r*.14}l-${r*.5}-${r*.17}" stroke="#732512" stroke-width="1.300" fill="none"/>`;
 /* Eigene Bilder: Trikot mit Ball, Taktiktafel, Wappen, Aushang */
 const SUB={
+ g:`<g transform="rotate(-9 30 44)"><path d="M12 20l7-3c2 4 11 4 13 0l7 3 9 7-5 9-5-2v26H14V34l-5 2-5-9z" transform="translate(1 0) scale(.92)" fill="url(#su1)"/></g><g transform="translate(46 2) rotate(9 24 44)"><path d="M12 20l7-3c2 4 11 4 13 0l7 3 9 7-5 9-5-2v26H14V34l-5 2-5-9z" transform="scale(.92)" fill="url(#su2)"/></g><circle cx="47" cy="66" r="15" fill="#1c1613"/>${BALL(47,66,13)}`,
  p:`<path d="M27 12l9-4c3 6 17 6 20 0l9 4 15 11-8 14-8-4v37H28V33l-8 4-8-14z" fill="url(#su1)"/><path d="M36 8c3 6 17 6 20 0l-3-1.500c-2 4-12 4-14 0z" fill="#e53d13"/><text x="46" y="52" text-anchor="middle" font-size="25" font-weight="800" fill="#7e2c17">9</text>${BALL(70,64,13)}`,
  t:`<rect x="17" y="12" width="58" height="66" rx="8" fill="url(#su1)"/><rect x="23" y="20" width="46" height="52" rx="4" fill="#732512"/><rect x="35" y="7" width="22" height="10" rx="5" fill="#f74b20"/><path d="M23 46h46" stroke="#f6dccd" stroke-opacity=".5"/><circle cx="46" cy="46" r="7" fill="none" stroke="#f6dccd" stroke-opacity=".5"/><g stroke="#f87c30" stroke-width="2.600" stroke-linecap="round"><path d="M54 27l6 6M60 27l-6 6M29 34l6 6M35 34l-6 6"/></g><g fill="#fff"><circle cx="33" cy="62" r="3.500"/><circle cx="58" cy="60" r="3.500"/></g><path d="M37 60c9-3 14-11 17-20M49 42l5.500-3 2 6" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>`,
  v:`<path d="M46 6q14 9 30 8v28q0 26-30 38Q16 68 16 42V14q16 1 30-8z" fill="url(#su1)"/><path d="M46 13q12 7 24 7v22q0 21-24 31z" fill="url(#su2)"/><path d="M46 13q-12 7-24 7v22q0 21 24 31z" fill="#7e2c17"/>${BALL(46,42,14)}`,
  a:`<rect x="16" y="14" width="60" height="62" rx="8" transform="rotate(-4 46 45)" fill="url(#su2)"/><rect x="18" y="12" width="56" height="60" rx="7" fill="url(#su1)"/><circle cx="46" cy="16" r="5" fill="#ed6816"/><text x="46" y="39" text-anchor="middle" font-size="10" font-weight="800" fill="#7e2c17">GESUCHT</text><path d="M28 48h36M28 56h26" stroke="#e53d13" stroke-width="3.500" stroke-linecap="round" stroke-opacity=".55"/>${BALL(68,66,12)}`};
 /* Spieler sehen weiter nur Vereine und deren Gesuche */
-const suArten=()=>isV()?[["p","Spieler"],["t","Trainer"],["v","Vereine"]]:isT()?[["p","Spieler"],["a","Gesuche"],["v","Vereine"]]:[["a","Gesuche"],["v","Vereine"]];
-function suAlle(t){const fr=S.mk==="f";if(t==="v")return allClubs();const A=allAds().filter(a=>!!a.f===fr&&!a.mine);if(t==="a")return A.filter(a=>a.k==="v");
+const suArten=()=>isV()?[["p","Spieler"],["t","Trainer"],...(TSAN?[["g","Gegner"]]:[]),["v","Vereine"]]:isT()?[["p","Spieler"],["a","Gesuche"],...(TSAN?[["g","Gegner"]]:[]),["v","Vereine"]]:[["a","Gesuche"],["v","Vereine"]];
+function suAlle(t){const fr=S.mk==="f";if(t==="v")return allClubs();if(t==="g")return tspOffen().filter(g=>!!g.f===fr&&!g.mine);const A=allAds().filter(a=>!!a.f===fr&&!a.mine);if(t==="a")return A.filter(a=>a.k==="v");
  return[...PL.filter(p=>!BL.has(p.uid)&&!!p.f===fr),...A.filter(a=>a.k==="s")].filter(a=>(a.c==="Trainer")===(t==="t"))}
-const suOhneOrt=()=>{const q=SU.q.trim().toLowerCase();return suAlle(SU.t).filter(a=>(!SU.l||a.l===SU.l)&&(!SU.p||SU.t==="v"||SU.t==="t"||a.c===SU.p)&&(!q||[a.n,a.t,a.x,a.o,a.ve].join(" ").toLowerCase().includes(q)))};
-const suWort=n=>SU.t==="p"?"Spieler":SU.t==="t"?"Trainer":SU.t==="v"?n===1?"Verein":"Vereine":n===1?"Gesuch":"Gesuche";
+const suOhneOrt=()=>{const q=SU.q.trim().toLowerCase();return suAlle(SU.t).filter(a=>(!SU.l||a.l===SU.l)&&(!SU.p||SU.t==="v"||SU.t==="t"||(SU.t==="g"?a.p===SU.p||a.p==="e":a.c===SU.p))&&(!q||[a.n,a.t,a.x,a.o,a.ve].join(" ").toLowerCase().includes(q)))};
+const suWort=n=>SU.t==="g"?"Gegner":SU.t==="p"?"Spieler":SU.t==="t"?"Trainer":SU.t==="v"?n===1?"Verein":"Vereine":n===1?"Gesuch":"Gesuche";
 const vGes=c=>allAds().filter(a=>a.k==="v"&&a.ve&&a.ve.toLowerCase()===c.n.toLowerCase());
 
 /* Namen aller Städte auf der Karte: [Zeilen, Mitte x, Mitte y des Schriftzugs]. Die Karte ist in der Höhe leicht gestreckt, damit alles passt. */
@@ -1830,19 +1841,19 @@ function suKarte(){const cnt={};suOhneOrt().forEach(a=>cnt[a.o]=(cnt[a.o]||0)+1)
 function suFuss(){const n=suTreffer().length;return `<button class="btn pr w suB" data-a="suv" ${n?"":"disabled"}><span><b>${n?n+" "+suWort(n)+" ansehen":"Hier ist gerade nichts dabei"}</b><small>${n?suWo():"Tippe eine Nachbarstadt dazu an"}</small></span>${n?ic("go"):""}</button>`}
 const suOrte=()=>`<button data-a="suw" data-v="" aria-pressed="${!SU.c.size}">Überall</button><button data-a="suw" data-v="n" aria-pressed="${!!SU.nah}">In meiner Nähe</button>`;
 /* Eine Zeile pro Treffer: Wer, was, wo */
-function suZeile(a){const herz=`<button class="fv ${S.fav.includes(a.id)?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${S.fav.includes(a.id)}">${ic("heart")}</button>`,wo=`${ic("pin")}${esc(a.o)}, ${km(a.o)} km`;
+function suZeile(a){if(a.ts)return tspZeile(a);const herz=`<button class="fv ${S.fav.includes(a.id)?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${S.fav.includes(a.id)}">${ic("heart")}</button>`,wo=`${ic("pin")}${esc(a.o)}, ${km(a.o)} km`;
  if(SU.t==="v"){const g=vGes(a);return `<article class="sz" data-a="club" data-v="${esc(a.id)}" role="button" tabindex="0">${wap(a.n,g[0]?g[0].uid:"","")}<div class="g"><h4>${esc(a.n)}</h4><p>${esc(a.l||"Liga offen")}</p><p class="w">${wo}</p>${g.length?`<span class="rdy">${g.length===1?"1 Gesuch offen":g.length+" Gesuche offen"}</span>`:""}</div>${ic("go","go")}</article>`}
  const pc=isS()&&a.k==="v"?matchOf(a).t:0;
  return `<article class="sz" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0">${a.k==="v"?wap(waN(a),a.uid,""):`<div class="pos ${CODE[a.c]||""}">${CODE[a.c]||"?"}</div>`}<div class="g"><h4>${esc(a.t)}</h4><p>${esc([a.c,lgN(a)].filter(Boolean).join(" · "))}</p><p class="w">${wo}</p>${pc?`<span class="rdy">Passt zu ${pc} %</span>`:""}</div>${herz}</article>`}
-function suListe(){const A=suTreffer().map((a,i)=>[a,i]).sort((x,y)=>km(x[0].o)-km(y[0].o)||x[1]-y[1]).map(x=>x[0]),n=A.length;
- return `<div class="suh"><p><b>${n} ${suWort(n)}</b> ${esc(suWo())}</p></div>${n?`<div class="szl">${A.slice(0,SU.n).map(suZeile).join("")}</div>`:'<div class="empty">Nichts gefunden.<br>Ändere den Filter oder geh zurück und nimm eine Stadt dazu.</div>'}${n>SU.n?`<button class="btn w sm" style="margin-top:12px" data-a="sum">Weitere ${n-SU.n} anzeigen</button>`:""}${SU.t==="v"?'<button class="btn w" style="margin-top:14px" data-a="newclub">Verein eintragen</button>':""}`}
+function suListe(){const A=suTreffer().map((a,i)=>[a,i]).sort((x,y)=>(SU.t==="g"?x[0].d.localeCompare(y[0].d):0)||km(x[0].o)-km(y[0].o)||x[1]-y[1]).map(x=>x[0]),n=A.length;
+ return `<div class="suh"><p><b>${n} ${suWort(n)}</b> ${esc(suWo())}</p></div>${n?`<div class="szl">${A.slice(0,SU.n).map(suZeile).join("")}</div>`:'<div class="empty">Nichts gefunden.<br>Ändere den Filter oder geh zurück und nimm eine Stadt dazu.</div>'}${n>SU.n?`<button class="btn w sm" style="margin-top:12px" data-a="sum">Weitere ${n-SU.n} anzeigen</button>`:""}${SU.t==="v"?'<button class="btn w" style="margin-top:14px" data-a="newclub">Verein eintragen</button>':SU.t==="g"?`<button class="btn w" style="margin-top:14px" data-a="tsneu">Eigenes Testspiel eintragen</button>`:""}`}
 /* Dieselbe Auswahl als große Liste, nächste Stadt zuerst */
 function suStaedte(){const cnt={};suOhneOrt().forEach(a=>cnt[a.o]=(cnt[a.o]||0)+1);const n=suTreffer().length;
  sheet(`<h3 style="margin-bottom:10px">Städte</h3><div class="stl">${Object.keys(STADT).sort((a,b)=>(b===S.city)-(a===S.city)||km(a)-km(b)).map(c=>`<button data-a="suss" data-v="${esc(c)}" aria-pressed="${SU.c.has(c)}"><i>${ic("ok")}</i><span class="g">${esc(c)}${c===S.city?"<em>deine Stadt</em>":""}</span><small>${cnt[c]?cnt[c]+" "+suWort(cnt[c]):""}</small></button>`).join("")}</div><div class="st-a"><button class="btn pr w" data-a="${n?"sulv":"x"}">${n?n+" "+suWort(n)+" ansehen":"Fertig"}</button></div>`)}
 /* Filter in einem eigenen Fenster, damit die Liste ruhig bleibt */
 const suFn=()=>(SU.l?1:0)+(SU.p?1:0)+(SU.t!=="v"&&S.mk==="f"?1:0);
 function suFilter(){const pos=SU.t==="p"||SU.t==="a",lg=lgs(SU.t!=="v"&&S.mk==="f"),n=suTreffer().length,ch=(act,L,on)=>`<div class="fps">${L.map(x=>`<button class="chip" data-a="${act}" data-v="${esc(x[0])}" aria-pressed="${on===x[0]}">${esc(x[1])}</button>`).join("")}</div>`;
- sheet(`<h3>Filter</h3>${SU.t==="v"?"":`<label>Bereich</label>${ch("suk",[["h","Herren"],["f","Frauen"]],S.mk==="f"?"f":"h")}`}${pos?`<label>Position</label>${ch("sup",[["","Alle"],...CAT.filter(c=>c!=="Trainer"||SU.t==="a").map(c=>[c,c])],SU.p)}`:""}<label>Liga</label>${ch("sul",[["","Alle"],...lg.map(l=>[l,l])],SU.l)}<div class="st-a"><button class="btn pr w" data-a="x">${n?n+" "+suWort(n)+" ansehen":"Keine Treffer"}</button></div>`)}
+ sheet(`<h3>Filter</h3>${SU.t==="v"?"":`<label>Bereich</label>${ch("suk",[["h","Herren"],["f","Frauen"]],S.mk==="f"?"f":"h")}`}${pos?`<label>Position</label>${ch("sup",[["","Alle"],...CAT.filter(c=>c!=="Trainer"||SU.t==="a").map(c=>[c,c])],SU.p)}`:""}${SU.t==="g"?`<label>Wo wird gespielt?</label>${ch("sup",[["","Egal"],["g","Bei uns"],["h","Bei denen"]],SU.p)}`:""}<label>Liga</label>${ch("sul",[["","Alle"],...lg.map(l=>[l,l])],SU.l)}<div class="st-a"><button class="btn pr w" data-a="x">${n?n+" "+suWort(n)+" ansehen":"Keine Treffer"}</button></div>`)}
 const suF=()=>{const t=$("sh").scrollTop;SU.n=12;suNeu();suFilter();$("sh").scrollTop=t};
 /* Karte, Knopf und Liste neu zeichnen, Suchfeld bleibt stehen */
 function suNeu(){const Z={suk:suKarte,suf:suFuss,suo:suOrte,sul:suListe};for(const k in Z){const e=$(k);if(e)e.innerHTML=Z[k]()}const f=$("suFb");if(f){const n=suFn();f.classList.toggle("on",n>0);f.querySelector("em").hidden=!n;f.querySelector("em").textContent=n}}
@@ -1859,6 +1870,64 @@ Object.assign(A,{sut:v=>{if(v===SU.t)return;SU.t=v;SU.p=SU.l=SU.q="";SU.n=12;ren
  clubads:v=>{closeSheet();if(!suArten().some(t=>t[0]==="a")){S.vw="a";return A.rc(v)}SU.t="a";SU.p=SU.l=SU.q="";SU.nah=0;SU.c=new Set([v]);SU.v=1;renderRadar();go(1)}});
 document.addEventListener("input",e=>{if(e.target.id==="suq"){SU.q=e.target.value;SU.n=12;suNeu()}});
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".st");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();A.suc(g.dataset.v);const z=document.querySelector(`.st[data-v="${CSS.escape(g.dataset.v)}"]`);if(z)z.focus()}});
+
+/* ===== Testspiel-Börse: Vereine und Trainer finden Gegner ===== */
+/* TSAN: Die Tabelle ist da. Ohne sie bleibt die Börse unsichtbar. */
+let TSP=[],TSAN=false;
+const TEAMS=["1. Mannschaft","2. Mannschaft","3. Mannschaft","Alte Herren","A-Jugend","B-Jugend","C-Jugend","D-Jugend","E-Jugend","F-Jugend"];
+const PLZ={h:"Wir haben den Platz",g:"Wir kommen zu euch",e:"Platz ist egal"},PLZ2={h:"Ihr Platz",g:"Kommen zu euch",e:"Platz egal"};
+const heute=()=>iso(new Date());
+const tspDt=(g,o)=>new Date(g.d+"T12:00").toLocaleDateString("de-DE",o),tspLang=g=>tspDt(g,{weekday:"long",day:"numeric",month:"long"}),tspKurz=g=>tspDt(g,{weekday:"short",day:"numeric",month:"numeric"});
+async function loadSpiele(){if(!sb||!hS()){TSP=[];return}const r=await sb.from("testspiele").select("*").order("datum",{ascending:true}).limit(200);if(r.error||!Array.isArray(r.data))return;TSAN=true;
+ TSP=r.data.filter(x=>CITY[x.ort]&&/^\d{4}-\d\d-\d\d$/.test(x.datum)).map(x=>({ts:1,id:"s"+x.id,rid:x.id,uid:x.author_id,mine:!!USR&&x.author_id===USR.id,n:sauber(x.verein,60)||"Verein",d:x.datum,z:/^\d\d:\d\d/.test(x.zeit)?x.zeit.slice(0,5):"",p:PLZ[x.platz]?x.platz:"e",te:TEAMS.includes(x.team)?x.team:TEAMS[0],l:LG.includes(x.liga)?x.liga:"",o:x.ort,pz:sauber(x.adresse,90),f:x.frauen?1:0,x:sauber(x.text,160),weg:!!x.vergeben,at:x.created_at}))}
+const tspOffen=()=>TSP.filter(g=>!g.weg&&g.d>=heute()&&!BL.has(g.uid));
+const tspZu=c=>c&&c.sp!=null?TSP.find(g=>g.rid===c.sp):null;
+function tspSheet(id){const g=TSP.find(x=>x.id===String(id));if(!g)return;const cv=CV.find(c=>c.sp===g.rid),r=g.pz?routeZu({pz:g.pz,o:g.o}):"";
+ sheet(`<div class="tags"><span class="tg">${g.weg?"Vergeben":g.mine?"Dein Testspiel":"Testspiel"}</span><span class="tg c">${esc(g.te)}</span></div><div class="wh">${wap(g.n,g.mine&&!P.wa?"":g.uid,"gr")}<h3>${esc(g.n)} sucht einen Gegner</h3></div>
+<div class="tsd">${ic("cal")}<div><b>${esc(tspLang(g))}</b><span>${g.z?"Anstoß "+esc(g.z)+" Uhr":"Uhrzeit nach Absprache"}</span></div></div>${g.x?`<p>${esc(g.x)}</p>`:""}
+<div class="kv"><div><span>Platz</span><b>${PLZ[g.p]}</b></div><div><span>Ort</span><b>${g.pz?esc(g.pz)+"<br>":""}${esc(g.o)}, ${km(g.o)} km${r&&g.p!=="g"?`<br><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r)}" target="_blank" rel="noopener noreferrer">Route öffnen</a>`:""}</b></div><div><span>Liga</span><b>${esc(lgN(g)||"Keine Angabe")}</b></div></div>
+${g.mine?`<div class="acts" style="flex-direction:column"><button class="btn pr w" data-a="tstl" data-v="${esc(g.id)}">${ic("share")}Teilen</button>${g.weg?`<button class="btn w" data-a="tsauf" data-v="${esc(g.id)}">Wieder öffnen</button>`:`<button class="btn w" data-a="tsweg" data-v="${esc(g.id)}">${ic("ok")}Gegner gefunden</button>`}<button class="btn w dg" data-a="tsdel" data-v="${esc(g.id)}">${ic("bin")}Löschen</button></div>`
+ :`<a class="lk" role="button" data-a="tsrep" data-v="${esc(g.id)}">${ic("flag")}Testspiel melden</a><div class="st-a"><button class="btn pr w" data-a="tsan" data-v="${esc(g.id)}">${cv?"Zum Chat":"Spiel anfragen"}</button></div>`}`)}
+const naechsterSa=()=>{const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7)+7);return iso(d)};
+let TF={p:"h",f:0};
+function tspNeu(){TF={p:"h",f:S.mk==="f"?1:0};const seg=(act,L,on)=>`<div class="typ" style="grid-template-columns:repeat(${L.length},1fr);margin-top:0">${L.map(x=>`<button type="button" data-a="${act}" data-v="${x[0]}" class="${String(on)===String(x[0])?"on":""}">${x[1]}</button>`).join("")}</div>`;
+ sheet(`<h3>Testspiel-Gegner suchen</h3><div class="two tsz"><div><label for="ts-d">Tag</label><input id="ts-d" type="date" min="${heute()}" value="${naechsterSa()}"></div><div><label for="ts-z">Anstoß</label><input id="ts-z" type="time" step="900" value="14:00"></div></div>
+<label>Wo wird gespielt?</label>${seg("tsp",[["h","Bei uns"],["g","Beim Gegner"],["e","Egal"]],"h")}
+<label for="ts-v">Verein</label><input id="ts-v" maxlength="60" value="${esc((isV()?vName():P.club)||nwV().ve||"")}" placeholder="z. B. SV Musterstadt 04">
+<div class="two"><div><label for="ts-t">Mannschaft</label><select id="ts-t">${TEAMS.map(t=>`<option>${t}</option>`).join("")}</select></div><div><label for="ts-l">Liga</label><select id="ts-l">${lgOpts(P.wish,TF.f)}</select></div></div>
+<label for="ts-o">Ort</label><select id="ts-o">${cityOpts(isV()&&P.vx.o||S.city)}</select>
+<div id="ts-ab"><label for="ts-a">Adresse vom Sportplatz (empfohlen)</label><input id="ts-a" maxlength="90" value="${esc(isV()?P.vx.a:"")}" placeholder="Straße und Hausnummer"></div>
+<label>Bereich</label>${seg("tsf",[[0,"Herren"],[1,"Frauen"]],TF.f)}
+<label for="ts-x">Noch etwas wichtig? (optional)</label><textarea id="ts-x" rows="2" maxlength="160" placeholder="z. B. Kunstrasen, Schiri ist da"></textarea>
+<div class="st-a"><button class="btn pr w" data-a="tspub">Gegner suchen</button></div>`)}
+async function tspPub(t){const d=$("ts-d").value,ve=$("ts-v").value.trim();if(!d||d<heute()){toast("Wähle einen Tag, der noch kommt.");$("ts-d").focus();return}if(ve.length<3){toast("Trage den Namen des Vereins ein.");$("ts-v").focus();return}
+ t.disabled=true;const r=await sb.from("testspiele").insert({verein:ve.slice(0,60),datum:d,zeit:$("ts-z").value||"",platz:TF.p,team:$("ts-t").value,liga:$("ts-l").value,ort:$("ts-o").value,adresse:TF.p==="g"?"":$("ts-a").value.trim().slice(0,90),frauen:!!TF.f,text:$("ts-x").value.trim().slice(0,160)}).select().single();
+ if(r.error){t.disabled=false;toast("Das Testspiel konnte nicht gespeichert werden.");return}
+ await loadSpiele();renderAll();const g=TSP.find(x=>x.rid===r.data.id);sheet(`<h3>Dein Testspiel ist online</h3><p>Andere Vereine und Trainer sehen es jetzt in der Suche unter „Gegner“. Schick es auch in deine Gruppen, dann geht es schneller.</p><div class="acts" style="flex-direction:column">${g?`<button class="btn pr w" data-a="tstl" data-v="${esc(g.id)}">${ic("share")}In WhatsApp teilen</button>`:""}<button class="btn w" data-a="x">Fertig</button></div>`)}
+async function tspAn(id){const g=TSP.find(x=>x.id===id);if(!g||g.mine)return;const da=CV.find(c=>c.sp===g.rid);closeSheet();if(da){go(2);openThread(da.id);return}
+ const r=await sb.rpc("testspiel_anfragen",{s:g.rid});if(r.error||!r.data){toast(/vergeben/.test(r.error&&r.error.message||"")?"Das Spiel ist schon vergeben.":"Die Anfrage hat nicht geklappt.");return}
+ await loadChats();const c=CV.find(x=>String(x.id)===String(r.data));if(!c)return;go(2);openThread(c.id);
+ if(!c.msgs.some(m=>m.b.startsWith("::TS::"))){await sendMsg(c.id,"::TS::"+g.d+"T"+(g.z||"14:00")+"|"+(g.p==="h"?(g.pz||g.o):g.p==="g"?"Bei uns":"").replace(/\|/g," ").slice(0,40));toast("Deine Anfrage ist raus.");}}
+const suTage=g=>`<div class="dat"><small>${tspDt(g,{weekday:"short"}).replace(".","")}</small><b>${+g.d.slice(8)}</b><small>${tspDt(g,{month:"short"}).replace(".","")}</small></div>`;
+const tspZeile=g=>`<article class="sz" data-a="ts" data-v="${esc(g.id)}" role="button" tabindex="0">${suTage(g)}<div class="g"><h4>${esc(g.n)}</h4><p>${esc([g.te,lgN(g)].filter(Boolean).join(" · "))}</p><p class="w">${ic("pin")}${esc(g.o)}, ${km(g.o)} km</p><span class="rdy">${g.z?esc(g.z)+" Uhr · ":""}${g.mine?PLZ[g.p].replace("Wir haben den Platz","Bei uns").replace("Wir kommen zu euch","Beim Gegner"):PLZ2[g.p]}</span></div>${ic("go","go")}</article>`;
+/* Plus-Knopf: erst fragen, wen man sucht */
+{const n0=A.new;A.new=(...z)=>isS()||!TSAN?n0(...z):sheet(`<h3>Wen suchst du?</h3><div class="wahl"><button data-a="newad"><svg viewBox="8 2 78 82" aria-hidden="true">${GRAD}${SUB.p}</svg><span><b>Spieler oder Trainer</b><small>Gesuch aufgeben</small></span>${ic("go","go")}</button><button data-a="tsneu"><svg viewBox="8 2 78 82" aria-hidden="true">${SUB.g}</svg><span><b>Gegner für ein Testspiel</b><small>Tag und Uhrzeit eintragen</small></span>${ic("go","go")}</button></div>`);
+ A.newad=(...z)=>n0(...z);
+ const ok0=A.ptok;A.ptok=async v=>{const c=curCV(),g=tspZu(c);await ok0(v);if(g&&g.mine&&!g.weg){await sb.from("testspiele").update({vergeben:true}).eq("id",g.rid);await loadSpiele();renderAll();toast("Zugesagt. Dein Testspiel steht jetzt auf „vergeben“.",5000)}}}
+const tsSet=async(id,v)=>{const g=TSP.find(x=>x.id===id);if(!g)return;const r=await sb.from("testspiele").update({vergeben:v}).eq("id",g.rid);if(r.error){toast("Das hat nicht geklappt.");return}await loadSpiele();renderAll();tspSheet(id)};
+/* Teilen als Text mit Link */
+const tspText=g=>`Testspiel: ${g.n} sucht einen Gegner ⚽\n${tspLang(g)}${g.z?", "+g.z+" Uhr":""}\n${[g.te,lgN(g)].filter(Boolean).join(", ")}\n${{h:"Gespielt wird bei uns",g:"Wir kommen zu euch",e:"Platz ist egal"}[g.p]}, ${g.o}${g.x?"\n"+g.x:""}\n\n${SITE}?s=${g.rid}${PRIV?"\n(Privater Test: Für ein Konto brauchst du einen Einladungscode.)":""}`;
+async function tspTeilen(id){const g=TSP.find(x=>x.id===id);if(!g)return;const text=tspText(g);if(inApp()&&capHas("Share")){try{await capP("Share","share",{title:"Testspiel",text})}catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast("Das Teilen hat nicht geklappt.")}return}
+ try{if(navigator.share){await navigator.share({title:"Testspiel",text});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const u="https://wa.me/?text="+encodeURIComponent(text);sheet(`<h3>Testspiel teilen</h3><p style="white-space:pre-line">${esc(text)}</p><div class="acts"><a class="btn pr w" style="text-decoration:none;color:#fff" href="${esc(u)}" target="_blank" rel="noopener noreferrer">In WhatsApp öffnen</a></div>`)}
+/* Link zu einem Testspiel: ?s=12 */
+let DEEPS=null;try{const m=/[?&]s=(\d{1,12})(&|$)/.exec(location.search);if(m){sessionStorage.setItem("bbs",m[1]);history.replaceState(null,"",location.pathname+location.hash)}DEEPS=sessionStorage.getItem("bbs")}catch(e){}
+{const d0=openDeep;openDeep=()=>{d0();if(!DEEPS||!LOG||agbOpen())return;const id="s"+DEEPS;DEEPS=null;try{sessionStorage.removeItem("bbs")}catch(e){}
+ if(isS()){toast("Testspiele sehen nur Vereine und Trainer.");return}const g=TSP.find(x=>x.id===id);if(g){SU.t="g";SU.v=1;renderRadar();go(1);tspSheet(id)}else toast("Dieses Testspiel ist nicht mehr online.")}}
+Object.assign(A,{tstl:v=>tspTeilen(v),tsrep:v=>{const g=TSP.find(x=>x.id===v);if(g)reportSheet({uid:g.uid,name:g.n,ctx:"testspiel "+g.rid})},ts:v=>tspSheet(v),tsneu:()=>tspNeu(),tspub:(v,t)=>tspPub(t),tsan:v=>tspAn(v),tsweg:v=>tsSet(v,true),tsauf:v=>tsSet(v,false),
+ tsdel:async v=>{const g=TSP.find(x=>x.id===v);if(!g)return;const r=await sb.from("testspiele").delete().eq("id",g.rid);if(r.error){toast("Das hat nicht geklappt.");return}closeSheet();await loadSpiele();renderAll();toast("Testspiel gelöscht.")},
+ tsp:(v,t)=>{TF.p=v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t));$("ts-ab").hidden=v==="g"},tsf:(v,t)=>{TF.f=+v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t));$("ts-l").innerHTML=lgOpts($("ts-l").value,TF.f)}});
+["tsneu","tsan","newad"].forEach(x=>GATE.add(x));
 
 try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 boot();
