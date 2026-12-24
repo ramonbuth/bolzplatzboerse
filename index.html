@@ -643,6 +643,26 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 .soh [aria-pressed=true]{background:var(--g);color:#fff}.soh [aria-pressed=true] em{color:#fff}
 @media (max-width:350px){.sch{gap:8px}.soh button{padding:0 10px;gap:7px}.soh b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.faehrt .srd{animation:none!important}}
+/* ===== Start: nur Passendes. Suche: alle Filter ===== */
+.stk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 4px}.stk h2.t{margin:0;font-size:25px}
+.seg.hf{flex:none;margin:0;padding:3px;gap:2px}.seg.hf button{height:40px;padding:0 13px;font-size:15px}.seg.hf[hidden]{display:none}.suK h2.t{flex:1;min-width:0}
+.ad{align-items:center;padding:14px 2px 14px 14px}.ad h4{font-size:17px;line-height:1.25}.ad .tags{flex-wrap:wrap;overflow:visible;margin:7px 0 0;gap:6px}.ad .tg{font-size:13px;padding:2px 9px}.ad .tg.lig{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:var(--soft)}.ad .tg.ei{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.35);color:#9ff0cd}
+.ad .meta{white-space:normal;overflow:visible;margin-top:6px;font-size:14px;color:var(--mute)}.ad .meta span{white-space:nowrap}
+.btn.alle{height:52px;margin-top:12px;font-size:16px}.btn.alle .ic{width:17px;height:17px}
+.fnd{display:flex;align-items:center;gap:13px;width:100%;margin-top:14px;padding:15px 14px;border-radius:10px;background:var(--g);color:#fff;text-align:left}.fnd span{flex:1;min-width:0}.fnd b{display:block;font-size:17px;line-height:1.25}.fnd small{display:block;font-size:14.5px;line-height:1.35;margin-top:2px}.fnd>.ic:last-child{width:17px;height:17px}
+#v0 .tkt{margin-top:28px}#v0 .bn{margin-top:30px}#led .led{margin:18px 0 0}
+.srw .ib.mk{width:50px;height:50px;border-radius:10px;border:1px solid var(--line);background:#1d1a18}
+.lgz{margin-top:8px}.lgz #suli{flex:1;min-width:0}.lgz .schz{min-height:56px;margin:0;padding:4px 12px 4px 6px}.lgz .flt{height:56px}.lgz .kz{height:42px;width:40px}
+.suh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 4px}.suh p{font-size:15.5px;min-width:0}.suh .suS{flex:none;min-height:44px}
+.adl .ad:first-child{margin-top:2px}#sh .ad{margin-top:10px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+@media (max-width:350px){.seg.hf button{padding:0 10px;font-size:14px}.stk h2.t,.suK h2.t{font-size:21px}.ad .tg{font-size:12.5px;padding:2px 7px}}
+#gh{font-size:inherit!important}.stk h2.t{font-size:23px;white-space:nowrap}.suK h2.t{font-size:22px;white-space:nowrap}
+.ad .meta{display:flex;flex-wrap:wrap;gap:1px 10px}.ad .meta span+span{opacity:.85}.ad .tags{margin-top:6px}
+.suh p{font-size:15px;line-height:1.35}.btn.w:not(.pr){white-space:normal;line-height:1.25}
+.bc,.bc.c6{height:auto;min-height:78px;padding-block:11px}.bc small,.bc.c6 small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}.bc b,.bc.c6 b{-webkit-line-clamp:2}.bnc{align-items:stretch}
+@media (max-width:350px){.stk h2.t,.suK h2.t{font-size:19px}}
+.suK h2.t{font-size:20px}.suK .ib:not([hidden])+h2.t{font-size:23px}
+@media (max-width:350px){.suK h2.t{font-size:17px}.suK .ib:not([hidden])+h2.t{font-size:19px}}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -700,18 +720,13 @@ e.classList.toggle("hd",an);g.media=an?"not all":"all";e.style.zoom=an?z:"";e.st
 <main>
  <section id="v0" class="view" aria-label="Start">
   <div id="hero"></div>
-  <div id="led"></div>
-  <div class="seg" id="vws" hidden></div>
-  <div class="sec"><h3 id="gh"></h3><span id="cnt" hidden></span><div class="r"><button class="ib" id="favb" data-a="favs" aria-label="Merkliste" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z"/></svg></button><button class="ib" data-a="alnew" aria-label="Treffer-Alarm anlegen"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 8-5.6M18 11c.2 4.400 2 5.200 2 6H4c0-1 2-2 2-8M10 20.500a2.200 2.200 0 0 0 4 0M19 3v6M16 6h6"/></svg></button></div></div>
-  <div class="seg mks" id="mks" aria-label="Herren oder Frauen"></div>
-  <div class="srw"><label class="sr"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="qa" type="search" placeholder="Suchen" aria-label="Suchen"></label><button id="flt" class="flt" data-a="flt"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg><span>Filter</span><em hidden></em></button></div>
-  <div class="ligs" id="ligs" aria-label="Liga wählen"></div>
-  <div class="chips" id="chips"></div>
+  <div class="stk"><h2 class="t">Passt zu <span id="gh">dir</span></h2><div class="seg hf" id="mks" role="group" aria-label="Herren oder Frauen"></div></div>
   <div id="ads"></div>
   <div id="bn" class="bn"></div>
+  <div id="led"></div>
  </section>
  <section id="v1" class="view" hidden aria-label="Suche">
-  <div class="suK"><button class="ib" id="suz" data-a="sub" aria-label="Zurück zur Auswahl" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="t" id="suT"></h2></div>
+  <div class="suK"><button class="ib" id="suz" data-a="sub" aria-label="Zurück zur Auswahl" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="t" id="suT"></h2><div class="seg hf" id="suhf" role="group" aria-label="Herren oder Frauen"></div></div>
   <div id="su"></div>
  </section>
  <section id="v2" class="view" hidden aria-label="Chat">
@@ -846,8 +861,7 @@ let PL=[],MEL=null;
 const isV=()=>LOG&&myRole()==="Verein",isS=()=>!LOG||myRole()==="Spieler";
 const plTage=()=>MEL?Math.max(0,60-Math.floor((Date.now()-new Date(MEL.seit))/864e5)):0;
 /* Wer sieht was? Vereine und Trainer: Spieler getrennt von den Gesuchen. Spieler: nur Gesuche von Vereinen und eigene. Verbindlich prüft das die Datenbank. */
-const isT=()=>LOG&&myRole()==="Trainer",hS=()=>LOG&&!isS(),vwJ=()=>!hS()?"a":S.vw==="a"?"a":S.vw==="t"&&isV()?"t":"p";
-const VWS=()=>isV()?[["p","Spieler"],["t","Trainer"],["a","Gesuche"]]:[["p","Spieler"],["a","Gesuche"]];
+const isT=()=>LOG&&myRole()==="Trainer",hS=()=>LOG&&!isS(),vwJ=()=>isV()?"p":"a";
 function vAds(){const A=allAds();const w=vwJ();if(w==="a")return A.filter(a=>a.k==="v"||a.mine);
  return[...PL.filter(p=>!BL.has(p.uid)),...A.filter(a=>a.k==="s"&&!a.mine)].filter(a=>(a.c==="Trainer")===(w==="t"))}
 const mAds=()=>vAds().filter(a=>!!a.f===(S.mk==="f"));
@@ -911,24 +925,18 @@ ${nx?`<button class="nx" data-a="nxt">${ic("cal")}<div><b>${nx.ts?"Testspiel geg
 const kindT=a=>a.pl?"Wechselbereit":a.k==="v"?"Verein sucht":a.c==="Trainer"?"Trainer sucht":a.f?"Spielerin sucht":"Spieler sucht";
 const mtCls=n=>n>=80?"mt hi":"mt";
 function adCard(a,noL){const m=matchOf(a),ring=isS()||isT()&&a.k==="v",fv=S.fav.includes(a.id);
- return `<article class="ad ${a.k==="s"?"s":""}" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0">${a.k==="v"?`<div class="wk">${wap(waN(a),a.uid)}${ring&&!a.mine?`<span class="wm" title="Match">${m.t} %</span>`:""}</div>`:ring&&!a.mine?`<div class="ring" style="--p:${m.t}" title="Match"><b>${m.t}<small>%</small></b></div>`:`<div class="pos ${CODE[a.c]||""}">${CODE[a.c]||"?"}</div>`}<div class="ab"><div class="tags">${isBoost(a)?'<span class="tg bst">⚡ Boost</span>':""}${a.sample?'<span class="tg bsp">Beispiel</span>':a.mine?'<span class="tg">Dein Gesuch</span>':isS()&&adConv(a)?'<span class="tg">Angefragt</span>':a.pl?'<span class="tg">Wechselbereit</span>':""}<span class="tg c">${esc(a.c)}</span>${a.sample?"":`<span class="tg t">${esc(a.a)}</span>`}</div><h4>${esc(a.t)}</h4><div class="meta">${a.ve&&!a.t.toLowerCase().includes(a.ve.toLowerCase())?esc(a.ve)+" · ":""}${esc(a.o)}, ${km(a.o)} km${a.l&&!noL?" · "+esc(lgN(a)):""}</div></div><button class="fv ${fv?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${fv}">${ic("heart")}</button></article>`}
-/* Gesuche nach Liga: Wunschliga zuerst, dann von oben nach unten */
-const LMAX=5,LC=new Set(),LM=new Set();
-function adGroups(r){const G=new Map(),me=krOf(S.city),w=LOG?P.wish:"";
- r.forEach(a=>{const l=LG.includes(a.l)?a.l:"",k=l.startsWith("Kreisliga")?krOf(a.o):"",id=l+"|"+k+(a.f?"|f":"");if(!G.has(id))G.set(id,{id,l,k,f:a.f,A:[]});G.get(id).A.push(a)});
- const rk=g=>g.l&&w&&g.l===lgTo(w,g.f)&&(!g.k||g.k===me)?-1:g.l?9-lgLv(g.l):99;
- return[...G.values()].sort((x,y)=>rk(x)-rk(y)||((y.k===me)-(x.k===me))||x.k.localeCompare(y.k,"de")).map(g=>{const zu=LC.has(g.id),all=LM.has(g.id)||g.A.length<=LMAX+1,nm=lgN(g)||(g.f?"Frauen, ohne Liga":"Ohne Ligaangabe");
-  return `<section class="lga"><h4 class="lgh"><button data-a="lgt" data-v="${esc(g.id)}" aria-expanded="${!zu}"><b>${esc(nm)}${g.k?`<small>Kreis ${esc(g.k)}</small>`:""}</b>${rk(g)===-1?'<em>Wunschliga</em>':""}<i></i><span>${g.A.length}</span>${ic("down")}</button></h4>${zu?"":(all?g.A:g.A.slice(0,LMAX)).map(a=>adCard(a,true)).join("")+(all?"":`<button class="btn w sm lgm" data-a="lgm" data-v="${esc(g.id)}">Alle ${g.A.length} Gesuche anzeigen</button>`)}</section>`}).join("")}
-function renderAds(){const q=S.q.toLowerCase(),fl=S.chip==="Merkliste";
- const FR=S.mk==="f",ub=fl||S.chip==="Alarm";let r=(ub?[...allAds(),...(hS()?PL.filter(p=>!BL.has(p.uid)):[])]:vAds()).filter(a=>{if(!ub&&!!a.f!==FR)return false;const h=(a.t+a.x+(a.f?"frauen ":"")+a.l+a.o+a.c).toLowerCase().includes(q);if(S.fc&&a.o!==S.fc)return false;if(S.lg&&a.l!==S.lg)return false;if(S.kr&&krOf(a.o)!==S.kr)return false;
-  if(S.chip==="Alarm")return(S.alv||[]).includes(a.id)&&h;if(fl)return S.fav.includes(a.id)&&h;if(S.um&&km(a.o)>P.rad)return false;return(S.chip==="Alle"||a.c===S.chip)&&h});
- r=r.map((a,i)=>[a,i]).sort((x,y)=>(isBoost(y[0])-isBoost(x[0]))||(matchOf(y[0]).t-matchOf(x[0]).t)||(x[1]-y[1])).map(x=>x[0]);
- const K_=lgs(FR),L_=[...K_.filter(l=>l.startsWith("Kreisliga")).reverse(),...K_.filter(l=>!l.startsWith("Kreisliga"))],has=l=>!l||mAds().some(a=>a.l===l&&(!S.kr||krOf(a.o)===S.kr));$("mks").innerHTML=[["h","Herren"],["f","Frauen"]].map(m=>`<button data-a="mk" data-v="${m[0]}" aria-pressed="${S.mk===m[0]}">${m[1]}</button>`).join("");$("ligs").innerHTML=["",...L_].map(l=>`<button data-a="lgf" data-v="${esc(l)}" class="${has(l)?"":"lz"}" aria-pressed="${(S.lg||"")===l}">${l||"Alle"}</button>`).join("");
- renderSchacht();const fN=(S.kr?1:0)+(CAT.includes(S.chip)?1:0)+(S.um?1:0),fb0=$("flt");fb0.classList.toggle("on",fN>0);const fe=fb0.querySelector("em");fe.hidden=!fN;fe.textContent=fN;fb0.setAttribute("aria-label",fN?"Filter, "+fN+" aktiv":"Filter");
- const xc=(act,t)=>`<button class="chip" aria-pressed="true" data-a="fx" data-v="${act}" aria-label="${esc(t)} entfernen">${esc(t)} <span aria-hidden="true">✕</span></button>`;
- const ch=(S.fc?xc("fc",S.fc):"")+(S.chip==="Alarm"?xc("chip","Alarm-Treffer"):fl?xc("chip","Merkliste"):CAT.includes(S.chip)?xc("chip",S.chip):"")+(S.um?xc("um","Bis "+P.rad+" km"):"")+(S.kr?xc("kr","Kreis "+S.kr):"");$("chips").innerHTML=ch;$("chips").hidden=!ch;
- $("cnt").textContent=r.length;$("gh").innerHTML=`${vwJ()==="a"?"Gesuche":vWord(0)}<span>${r.length}</span>`;$("vws").hidden=!hS();$("vws").innerHTML=hS()?VWS().map(v=>`<button data-a="vw" data-v="${v[0]}" aria-pressed="${vwJ()===v[0]}">${v[1]}</button>`).join(""):"";const fb=$("favb");fb.classList.toggle("on",fl);fb.setAttribute("aria-pressed",fl);
- $("ads").innerHTML=r.length?(r.every(a=>a.sample)?`<p class="bsh">${ic("horn")}<span>Hier ist es noch ruhig. Das sind Beispiele.</span></p>`:"")+adGroups(r):`<div class="empty">${fl?"Deine Merkliste ist leer.<br>Tippe bei einem Gesuch auf das Herz.":S.lg?`In der ${esc(lgN({f:FR,l:S.lg}))} gibt es ${S.kr?"im Kreis "+esc(S.kr)+" ":""}gerade ${vwJ()!=="a"?"keine "+vWord(0):"kein Gesuch"}.`:vwJ()!=="a"&&!mAds().length?"Noch keine "+vWord(0)+" sichtbar.<br>Gib ein Gesuch auf, dann können sie sich bei dir melden.":FR&&!mAds().length?"Noch keine Gesuche im Frauenfußball.":"Keine Gesuche gefunden.<br>Ändere den Filter."}${fl||S.chip==="Alarm"?"":`<button class="btn pr sm" style="margin:14px auto 0" data-a="new">${isS()?"Gefunden werden":"Gesuch aufgeben"}</button>`}</div>`}
+ return `<article class="ad ${a.k==="s"?"s":""}" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0">${a.k==="v"?`<div class="wk">${wap(waN(a),a.uid)}${ring&&!a.mine?`<span class="wm" title="Match">${m.t} %</span>`:""}</div>`:ring&&!a.mine?`<div class="ring" style="--p:${m.t}" title="Match"><b>${m.t}<small>%</small></b></div>`:`<div class="pos ${CODE[a.c]||""}">${CODE[a.c]||"?"}</div>`}<div class="ab"><h4>${esc(a.t)}</h4><div class="tags"><span class="tg c">${esc(a.c)}</span>${a.l?`<span class="tg lig">${esc(a.l)}</span>`:""}${isBoost(a)?'<span class="tg bst">⚡ Boost</span>':""}${a.sample?'<span class="tg bsp">Beispiel</span>':a.mine?'<span class="tg ei">Dein Gesuch</span>':isS()&&adConv(a)?'<span class="tg ei">Angefragt</span>':""}</div><div class="meta">${a.ve&&!a.t.toLowerCase().includes(a.ve.toLowerCase())?esc(a.ve)+" · ":""}<span>${esc(a.o)}, ${km(a.o)} km</span>${a.sample?"":`<span>${esc(a.a)}</span>`}</div></div><button class="fv ${fv?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${fv}">${ic("heart")}</button></article>`}
+/* Start zeigt nur, was am besten passt. Alles andere steht in der Suche. */
+const SMAX=5;
+const hfTasten=()=>[["h","Herren"],["f","Frauen"]].map(m=>`<button data-a="mk" data-v="${m[0]}" aria-pressed="${S.mk===m[0]}">${m[1]}</button>`).join("");
+const passt=A=>A.map((a,i)=>[a,i]).sort((x,y)=>(isBoost(y[0])-isBoost(x[0]))||(matchOf(y[0]).t-matchOf(x[0]).t)||(km(x[0].o)-km(y[0].o))||(x[1]-y[1])).map(x=>x[0]);
+function renderAds(){const A=mAds().filter(a=>!a.mine),E=allAds().filter(a=>a.mine),r=passt(A).slice(0,SMAX),n=A.length,G=hS()&&TSAN?tspOffen().filter(g=>!g.mine&&!!g.f===(S.mk==="f")).slice(0,2):[];
+ $("gh").textContent=isV()?"euch":"dir";$("mks").innerHTML=hfTasten();
+ $("ads").innerHTML=(r.length?(r.every(a=>a.sample)?`<p class="bsh">${ic("horn")}<span>Hier ist es noch ruhig. Das sind Beispiele.</span></p>`:"")+r.map(a=>adCard(a)).join("")+`<button class="btn w alle" data-a="alle">${n>1?`Alle ${n} ${vWord(n)} ansehen`:"In der Suche ansehen"}${ic("go")}</button>`
+  :`<div class="empty"><b>${isV()?"Noch keine "+vWord(0)+" da":"Noch keine Gesuche da"}</b><br>${isV()?"Gib ein Gesuch auf, dann können sie sich bei euch melden.":S.mk==="f"?"Im Frauenfußball sucht gerade niemand.":"Schau bald wieder rein."}<button class="btn pr" data-a="new">${isS()?"Gefunden werden":"Gesuch aufgeben"}</button></div>`)
+ +(LOG&&isS()&&!MEL&&r.length?`<button class="fnd" data-a="new">${ic("horn")}<span><b>Sollen Vereine dich finden?</b><small>Mach dich sichtbar, dann schreiben sie dich an.</small></span>${ic("go")}</button>`:"")
+ +(E.length?`<h3 class="tkt">${isV()?"Eure":"Deine"} Gesuche</h3>${E.map(a=>adCard(a)).join("")}`:"")
+ +(G.length?`<h3 class="tkt">Nächste Testspiele</h3><div class="tkl">${G.map(tspZeile).join("")}</div><button class="btn w alle" data-a="alleg">Alle Gegner ansehen${ic("go")}</button>`:"")}
 function openAd(id){const a=[...allAds(),...PL].find(x=>String(x.id)===String(id));if(!a)return;if(a.pl)return openPlayer(a);const cv0=adConv(a);const m=matchOf(a),ring=(isS()||isT()&&a.k==="v")&&!a.mine,f=fahrt(m.d),dt=dayTxt(a.tr);
  sheet(`<div class="tags"><span class="tg">${kindT(a)}</span><span class="tg c">${esc(a.c)}</span>${a.sample?'<span class="tg">Beispiel</span>':""}</div>
 ${a.k==="v"?`<div class="wh">${wap(waN(a),a.uid,"gr")}<h3>${esc(a.t)}</h3></div>`:`<h3>${esc(a.t)}</h3>`}<p>${esc(a.x||"Keine Beschreibung.")}</p>
@@ -1143,7 +1151,7 @@ async function publishAd(){if(!$("nc").value){toast(NT==="v"?"Wähle aus, wen ih
  let r=await sb.from("ads").insert(ve?{...row,verein:ve,platz:pz||null}:row);
  if(r.error&&ve&&/verein|platz|column|permission/i.test(r.error.message||""))r=await sb.from("ads").insert(row);
  if(r.error){toast(/rolle/.test(r.error.message||"")?"Spieler können nur einen Verein suchen, Vereine nur Spieler.":"Das Inserat konnte nicht gespeichert werden.");return}
- closeSheet();S.vw="a";S.mk=NFR?"f":"h";save();await loadData();S.chip="Alle";S.fc=null;S.lg="";S.kr="";S.um=0;renderAds();go(0);publishedSheet()}
+ closeSheet();S.mk=NFR?"f":"h";save();await loadData();go(0);publishedSheet()}
 const ptOrt=()=>{const c=curCV(),a=c&&ADS.find(x=>x.rid===c.adId);return a&&a.mine?(a.pz||a.ve||"").replace(/\|/g," ").slice(0,40):""};
 function ptSheet(){const c0=curCV(),sp=!!c0&&c0.sp!=null,g=tspZu(c0),x0=new Date();x0.setHours(12,0,0,0);let vor=1;if(sp&&g&&g.d>=iso(x0)){const z=new Date(g.d+"T12:00"),n=Math.round((z-x0)/864e5);vor=Math.min(n,3);x0.setDate(x0.getDate()+n-vor)}
  const days=[];for(let i=0;i<14;i++){const x=new Date(x0);x.setDate(x.getDate()+i);days.push(x)}
@@ -1158,9 +1166,9 @@ const A={
  loc:()=>sheet('<h3>Standort wählen</h3>'+Object.keys(KR).map(k=>`<h4 class="krh">Kreis ${k}</h4><div class="krc">${KR[k].map(c=>`<button data-a="city" data-v="${esc(c)}" class="${c===S.city?"on":""}">${esc(c)}</button>`).join("")}</div>`).join("")+wlLink()),
  city:v=>{if(!CITY[v])return;S.city=v;save();closeSheet();renderAll()},
  bell:()=>{const nx=nextEvent(),u=CV.filter(c=>c.unread);sheet(`<h3>Mitteilungen</h3>${nx?`<p><b>Nächstes Probetraining:</b> ${esc(nx.c.n)}, ${esc(fmtPT(nx.iso))}</p>`:""}${u.map(c=>`<p><b>${esc(c.n)}</b>: ${c.unread} neue Nachricht(en)</p>`).join("")}${NF.map(n=>`<p>${esc(n.t)} <span style="color:var(--mute)">${esc(n.b)} · ${esc(n.h)}</span></p>`).join("")}${!nx&&!u.length&&!NF.length?"<p>Keine neuen Mitteilungen.</p>":""}`)},
- chip:(v,t)=>{S.chip=v;S.fc=null;renderAds();if(t&&t.classList.contains("bc")){S.lg="";S.kr="";S.um=0;renderAds()}if(t&&t.classList.contains("bc"))$("ligs").scrollIntoView({block:"center",behavior:"smooth"})},favs:()=>{S.chip=S.chip==="Merkliste"?"Alle":"Merkliste";S.fc=null;renderAds()},fcx:()=>{S.fc=null;renderAds()},
- rc:v=>{S.fc=v===S.city?null:v;S.chip="Alle";S.lg="";S.kr="";S.um=0;renderAds();go(0);if(S.fc)toast("Filter: "+S.fc)},
- fav:v=>{const k=S.fav.indexOf(v);if(k>-1)S.fav.splice(k,1);else S.fav.push(v);save();renderAds()},
+ chip:v=>v==="Merkliste"?merkSheet():zurSuche(isV()?"p":"a",{p:CAT.includes(v)?v:""}),favs:()=>merkSheet(),
+ rc:v=>zurSuche(isV()?"p":"a",{c:v}),
+ fav:v=>{const k=S.fav.indexOf(v);if(k>-1)S.fav.splice(k,1);else S.fav.push(v);save();renderAds();if($("sul"))$("sul").innerHTML=suListe();if(document.querySelector("#sh .mrk"))merkSheet()},
  ad:v=>openAd(v),
  chatad:v=>{const a=allAds().find(x=>String(x.id)===String(v));closeSheet();if(!a)return;
   if(a.sample){sheet('<h3>Beispiel-Inserat</h3><p>Das ist ein Beispiel. Chats gibt es nur zu echten Inseraten von echten Nutzern.</p><div class="acts"><button class="btn pr w" data-a="x">Verstanden</button></div>');return}
@@ -1168,7 +1176,7 @@ const A={
  delad:v=>sheet(`<h3>Inserat löschen?</h3><p>Das Inserat verschwindet für alle. Bestehende Chats dazu werden ebenfalls gelöscht.</p><div class="acts"><button class="btn w" data-a="x">Abbrechen</button><button class="btn dg w" data-a="deladok" data-v="${esc(v)}">Löschen</button></div>`),
  deladok:async v=>{const a=ADS.find(x=>String(x.id)===String(v));closeSheet();if(!a||!sb)return;const r=await sb.from("ads").delete().eq("id",a.rid);if(r.error)toast("Das Inserat konnte nicht gelöscht werden.");else{toast("Inserat gelöscht.");await loadData();await loadChats()}},
  new:()=>newAdSheet(),nfr:(v,t)=>{NFR=+v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t));const s=$("nl");s.innerHTML=lgOpts(s.value,NFR)},
- mk:v=>{S.mk=v==="f"?"f":"h";S.lg="";S.fc=null;S.chip="Alle";save();renderHero();renderAds();renderRadar();$("ligs").scrollLeft=0},nt:(v,t)=>{NT=v;if(isT()){if(v==="s")$("nc").value="Trainer";$("sh").querySelector('label[for="nc"]').textContent=v==="v"?"Wen sucht ihr?":"Position"}$("nvb").hidden=v!=="v";[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t))},nday:(v,t)=>t.classList.toggle("on"),pub:()=>publishAd(),
+ mk:v=>{S.mk=v==="f"?"f":"h";SU.l="";SU.n=12;save();renderHero();renderAds();renderRadar()},nt:(v,t)=>{NT=v;if(isT()){if(v==="s")$("nc").value="Trainer";$("sh").querySelector('label[for="nc"]').textContent=v==="v"?"Wen sucht ihr?":"Position"}$("nvb").hidden=v!=="v";[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t))},nday:(v,t)=>t.classList.toggle("on"),pub:()=>publishAd(),
  pad:()=>{if(isV())return A.new();const x=P.tx,z=[x.l>0?LIZ[x.l]:"",x.j?jahreT(x.j)+" Erfahrung":"",x.f?"System "+x.f:"",...x.p.map(i=>IDEE[i])].filter(Boolean).join(", ");newAdSheet({k:"s",c:"Trainer",t:(x.r.length?AUFG[x.r[0]]:"Trainer")+" sucht neuen Verein",tr:P.days.slice(),vb:P.vibe,x:(z?z+". ":"")+(P.bio||"").slice(0,90),l:P.wish})},
  newclub:()=>sheet(`<h3>Verein eintragen</h3><label>Vereinsname</label><input id="cn" maxlength="60"><div class="two"><div><label>Liga</label><select id="cl">${lgOpts("Kreisliga A",0)}</select></div><div><label>Ort</label><select id="co">${cityOpts(S.city)}</select></div></div><p style="font-size:13px">Neue Vereine erscheinen ohne Haken. Die Verifizierung prüfen wir separat.</p><div class="acts"><button class="btn pr w" data-a="clubsave">Speichern</button></div>`),
  clubsave:async()=>{const n=$("cn").value.trim();if(n.length<2){$("cn").focus();return}const r=await sb.from("clubs").insert({name:n.slice(0,60),league:$("cl").value,city:$("co").value});if(r.error){toast("Der Verein konnte nicht gespeichert werden.");return}closeSheet();await loadData();toast("Verein eingetragen.")},
@@ -1230,7 +1238,6 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t
 $("shw").addEventListener("click",e=>{if(e.target===$("shw"))closeSheet()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][data-a]')){e.preventDefault();e.target.click()}if(e.key==="Escape"&&!$("shw").hidden)closeSheet();if(e.key==="Enter"&&e.target.id==="aq"){e.preventDefault();$("cok").click()}if(e.key==="Enter"&&!e.shiftKey&&e.target.id==="mi"){e.preventDefault();sendInput()}});
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="mi"){t.style.height="auto";t.style.height=Math.min(120,t.scrollHeight)+"px"}
- if(t.id==="qa"){S.q=t.value;renderAds()}
  if(t.dataset&&t.dataset.r!==undefined&&t.nextElementSibling)t.nextElementSibling.textContent=t.value;
  if(t.id==="e-rad")$("e-radv").textContent=t.value;
  if(t.id==="n-vb")$("n-vbl").textContent=VIBE[+t.value];
@@ -1325,7 +1332,7 @@ function bnItems(){const R=ADS.filter(a=>!a.sample),it=[],now=Date.now();
  if(LOG)it.push({ic:"🎁",tag:"Rückblick",h:"Dein Saison-Rückblick "+seasonLbl(),s:"Deine Zahlen als teilbares Bild.",a:"wrap",c:1});
  else it.push({ic:"🔑",tag:"Los geht's",h:"Melde dich an und schreib Vereinen",s:"Dauert eine Minute.",a:"login",c:1});
  return it.slice(0,10)}
-function renderBn(){const el=$("bn");if(!el)return;const it=bnItems(),sm=seasonMsg(new Date());
+function renderBn(){const el=$("bn");if(!el)return;const it=bnItems().filter(x=>!["Dein Top-Match","Chat","Probetraining","Im Umkreis","Wechselbereit"].includes(x.tag)&&!(isV()&&["Gefragt","Heißester Ort","Frisch"].includes(x.tag))),sm=seasonMsg(new Date());
  const cards=it.map((x,k)=>`<button class="bc c${x.c}" data-a="${x.a}" data-v="${esc(x.v==null?"":x.v)}"><span class="be" aria-hidden="true">${x.ic}</span><span class="tx"><span class="bt">${esc(x.tag)}</span><b>${esc(x.h)}</b><small>${esc(x.s)}</small></span></button>`).join("");
  const lh=sm?`<div class="led" role="img" aria-label="${esc(sm.h)}"><div class="ledt" aria-hidden="true">${("<span>"+(esc(sm.led)+"   ").repeat(4)+"</span>").repeat(2)}</div></div>`:"";if($("led")&&BN.led!==lh){BN.led=lh;$("led").innerHTML=lh}
  el.hidden=!it.length;const html=`<div class="bnh"><h3>Bolzplatz-News</h3><div class="bnd" id="bnd" aria-hidden="true">${it.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div></div><div class="bnc" id="bnc">${cards}</div>`;
@@ -1504,7 +1511,7 @@ Object.assign(A,{
  rate:v=>rateSheet(v),rst:(v,t)=>{if(!RS)return;RS.stars=+v;[...t.parentNode.children].forEach((b,i)=>b.classList.toggle("on",i<+v))},
  rtg:(v,t)=>{if(!RS)return;const k=RS.tags.indexOf(v);if(k>-1)RS.tags.splice(k,1);else RS.tags.push(v);t.classList.toggle("on")},rsend:()=>rateSend(),
  alnew:()=>alertSheet(),alsave:()=>alertSave(),aldel:v=>{P.al.splice(+v,1);AL_N=0;save();syncProfile();renderAll()},
- alv:()=>{const h=alertHits();S.alv=h.map(a=>a.id);S.chip="Alarm";S.fc=null;S.lg="";S.kr="";S.um=0;S.q="";P.als=Date.now();AL_N=0;save();syncProfile();renderAll();go(0)},
+ alv:()=>{const h=alertHits();P.als=Date.now();AL_N=0;save();syncProfile();renderAll();listSheet("Neue Treffer",h,"Gerade gibt es keine neuen Treffer.")},
  wrap:()=>wrapSheet(),wrapshare:()=>wrapShare(),
  club:v=>clubSheet(v),clubads:v=>{closeSheet();A.rc(v)},clubedit:v=>clubEdit(v),clubsv:v=>clubSave(v),
  ntg:()=>notifToggle(),lg:(v,t,e)=>{if(e)e.preventDefault();legalSheet(v)}});
@@ -1616,7 +1623,7 @@ function agbCheck(){const ok=!LOG||!USR||(USR.user_metadata&&USR.user_metadata.a
 async function agbOk(t){const e=$("agb-e");e.textContent="";if(!$("agb-c").checked){e.textContent="Bitte setze den Haken.";return}t.disabled=true;
  try{const r=await sb.auth.updateUser({data:{agb:AGBV}});if(r.error)throw r.error;USR=r.data&&r.data.user||{...USR,user_metadata:{...USR.user_metadata,agb:AGBV}};if(!USR.user_metadata||USR.user_metadata.agb!==AGBV)USR.user_metadata={...USR.user_metadata,agb:AGBV};agbCheck();openDeep();wkCheck()}
  catch(x){e.textContent="Das hat nicht geklappt. Bitte versuche es erneut."}finally{t.disabled=false}}
-Object.assign(A,{lgt:v=>{LC.has(v)?LC.delete(v):LC.add(v);renderAds()},lgm:v=>{LM.add(v);renderAds()},shad:v=>shareAd(v),agbok:(v,t)=>agbOk(t)});
+Object.assign(A,{shad:v=>shareAd(v),agbok:(v,t)=>agbOk(t)});
 
 /* ===== Chat: Rollen, Emojis, Reaktionen ===== */
 const RX=["👍","❤️","😂","⚽","🔥","👏"];
@@ -1630,19 +1637,7 @@ const lockTxt=()=>"Nachrichten gibt es nur zwischen Spielern, Trainern und Verei
 const quick=()=>curCV()&&curCV().sp!=null?[["Trikotfarbe?","Welche Trikotfarbe habt ihr?"],["Schiri?","Kümmert ihr euch um den Schiedsrichter?"],["Ist noch frei?","Ist der Termin noch frei?"]]:myRole()==="Spieler"?[["Wann ist Training?","Wann findet das Training statt?"],["Noch frei?","Ist die Stelle noch frei?"]]:[["Interesse","Wir haben Interesse an dir 👍"],["Noch auf der Suche?","Bist du noch auf der Suche?"],["Letzter Verein?","Wo hast du zuletzt gespielt?"]];
 function reacts(c){const R={};c.msgs.forEach(m=>{const p=parseMsg(m.b);if(p.t==="re")(R[p.id]=R[p.id]||{})[m.f]=p.e});return R}
 function emoPanel(i){const e=$("emp");if(!e)return;e.innerHTML=`<div class="emt">${EMOS.map((g,k)=>`<button data-a="emt" data-v="${k}" aria-pressed="${k===i}">${g[0]}</button>`).join("")}</div><div class="emg">${EMOS[i][1].split(" ").map(x=>`<button data-a="emi" data-v="${x}" aria-label="Emoji ${x}">${x}</button>`).join("")}</div>`}
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="krs"){S.kr=KR[e.target.value]?e.target.value:"";S.fc=null;fltUp()}});
-/* Filter-Fenster: Kreis, Position und Umkreis lassen sich kombinieren */
-const fltGo=()=>{const n=+$("cnt").textContent;return n?n+" "+vWord(n)+" anzeigen":"Keine Treffer"};
-function fltUp(){renderAds();const b=$("fl-go");if(!b)return;b.textContent=fltGo();document.querySelectorAll("#sh [data-a=fp]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===(CAT.includes(S.chip)?S.chip:"Alle")));const u=document.querySelector("#sh [data-a=fu]");if(u)u.setAttribute("aria-checked",!!S.um);$("krs").value=S.kr||""}
-function filterSheet(){const p=CAT.includes(S.chip)?S.chip:"Alle";
- sheet(`<h3>Filter</h3><label for="krs">Fußballkreis</label><select id="krs"><option value="">Alle Kreise</option>${Object.keys(KR).map(k=>`<option value="${k}"${S.kr===k?" selected":""}>Kreis ${k}</option>`).join("")}</select>
-<label>Position</label><div class="fps">${["Alle",...CAT].map(c=>`<button class="chip" data-a="fp" data-v="${c}" aria-pressed="${c===p}">${c}</button>`).join("")}</div>
-<div class="list" style="margin-top:18px"><div class="li"><span class="g">Nur in meiner Nähe<small>Bis ${P.rad} km rund um ${esc(S.city)}</small></span><button class="sw2" role="switch" aria-checked="${!!S.um}" data-a="fu" aria-label="Nur in meiner Nähe"></button></div></div>
-<div class="acts"><button class="btn pr w" id="fl-go" data-a="flk">${fltGo()}</button><button class="btn w" data-a="fz">Zurücksetzen</button></div>`)}
 Object.assign(A,{
- flt:()=>filterSheet(),flk:()=>closeSheet(),fp:v=>{S.chip=v;fltUp()},fu:()=>{S.um=S.um?0:1;fltUp()},fz:()=>{S.kr="";S.um=0;S.chip="Alle";S.fc=null;fltUp()},
- fx:v=>{if(v==="fc")S.fc=null;else if(v==="um")S.um=0;else if(v==="kr")S.kr="";else S.chip="Alle";renderAds()},
- lgf:v=>{S.lg=v;[...LC].forEach(k=>{if(k.startsWith(v+"|"))LC.delete(k)});renderAds();const b=[...document.querySelectorAll("#ligs button")].find(x=>x.dataset.v===v);if(b&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})},
  emo:(v,t)=>{const e=$("emp"),z=e.hidden;if(z){emoPanel(0);const mi=$("mi");if(mi)mi.blur()}e.hidden=!z;t.setAttribute("aria-expanded",z);const ml=$("ml");if(z&&ml)ml.scrollTop=ml.scrollHeight},
  emt:v=>emoPanel(+v),
  emi:v=>{const m=$("mi");if(!m)return;const s=m.selectionStart==null?m.value.length:m.selectionStart,e=m.selectionEnd==null?s:m.selectionEnd;if(m.value.length-(e-s)+v.length>1000)return;m.value=m.value.slice(0,s)+v+m.value.slice(e);const p=s+v.length;try{m.setSelectionRange(p,p)}catch(x){}},
@@ -1686,7 +1681,7 @@ async function findOff(){const r=await sb.from("suchende").delete().eq("user_id"
 {const n0=A.new,p0=A.pad,r0=A.rdy;
 A.new=(...z)=>isS()?findSheet():n0(...z);A.pad=(...z)=>isS()?findSheet():p0(...z);
 A.rdy=(...z)=>isS()&&LOG?(MEL?findOff():findSheet()):r0(...z)}
-Object.assign(A,{vw:v=>{S.vw=["a","t"].includes(v)?v:"p";S.lg="";S.chip="Alle";S.fc=null;renderHero();renderAds();renderRadar();$("ligs").scrollLeft=0},
+Object.assign(A,{vw:v=>zurSuche(["a","t"].includes(v)?v:"p",{}),
  int:async(v,t)=>{const a=allAds().find(x=>String(x.id)===String(v));if(!a)return;if(a.sample)return A.chatad(v);if(t&&t.disabled)return;if(t)t.disabled=true;closeSheet();
   if(adConv(a))return startChat(a);await startChat(a);const c=adConv(a);if(c&&!c.msgs.length){const mi=$("mi");if(mi)mi.value="";if(await sendMsg(c.id,"::IN::"+cardJson())){renderAds();toast("Der Verein hat deinen Steckbrief bekommen.")}}},
  inno:async(v,t)=>{const c=curCV();if(!c||(t&&t.disabled))return;if(t)t.disabled=true;await sendMsg(c.id,"::NI::")},
@@ -1792,7 +1787,7 @@ function renderProfile(){const T=[["k","Profil"],["a","Konto"]];if(S.tab!=="a")S
   h+=isV()?`<div class="list">${li("new","horn","Neues Gesuch",P.vx.a?"Name, Adresse und Trainingstage sind schon eingetragen":"Einen Spieler oder Trainer suchen").replace('data-a="new"','data-a="newad"')}${TSAN?li("tsneu","cal","Testspiel eintragen","Einen Gegner finden"):""}</div>`
    :`<div class="list"><div class="li"><span class="g">${isS()?"Wechselbereit":"Offen für Angebote"}<small>${isS()?MEL?"Vereine und Trainer sehen dich, noch "+plTage()+" Tage":"Vereine und Trainer finden dich gerade nicht":"Steht oben in deinem Profil"}</small></span><button class="sw2" role="switch" aria-checked="${isS()?!!MEL:P.ready}" data-a="rdy" aria-label="${isS()?"Wechselbereit":"Offen für Angebote"}"></button></div>${isS()?"":li("pad","horn","Verein suchen","Gesuch mit deinen Angaben aufgeben")}</div>`;
   if(s.fehlt.length)h+=`<div class="card fe"><h3>Das fehlt noch<small>${s.sc} % fertig</small></h3><div class="prg"><i style="width:${s.sc}%"></i></div>${s.fehlt.slice(0,3).map(f=>`<button data-a="pedit" data-v="${f[2]}">${ic("plus")}<span class="g">${f[1]}</span></button>`).join("")}</div>`;
-  h+=profTeile(d)+`<div class="list" style="margin-top:12px">${li("wh","swap","Wechsel-Helfer","Fristen und Schritte beim Vereinswechsel")}${isS()?li("wrap","gift","Saison-Rückblick "+seasonLbl()):""}</div>`+(isS()?erfolge(s):"")}
+  h+=profTeile(d)+`<div class="list" style="margin-top:12px">${li("favs","heart","Merkliste",S.fav.length?"":"Noch leer")}${li("wh","swap","Wechsel-Helfer","Fristen und Schritte beim Vereinswechsel")}${isS()?li("wrap","gift","Saison-Rückblick "+seasonLbl()):""}</div>`+(isS()?erfolge(s):"")}
  else{h+=adKarte();if(LOG&&AC)h+=`<div class="list" style="margin-top:${ADM?12:0}px"><div class="li">${ic("mail")}<span class="g">E-Mail</span><span class="val">${esc(AC.email)}</span></div><div class="li">${ic("user")}<span class="g">Rolle</span><span class="val">${esc(AC.role)}</span></div></div>`;
   h+=kontoExtra()+(LOG?`<div class="list" style="margin-top:28px"><button class="li" data-a="out">${ic("out")}<span class="g">Abmelden</span></button><button class="li red" data-a="delacc">${ic("bin")}<span class="g">Konto löschen</span></button></div>`:"")+legalLinks()}
  $("prof").innerHTML=h}
@@ -1892,6 +1887,7 @@ const vGes=c=>allAds().filter(a=>a.k==="v"&&a.ve&&a.ve.toLowerCase()===c.n.toLow
 /* Namen aller Städte auf der Karte: [Zeilen, Mitte x, Mitte y des Schriftzugs]. Die Karte ist in der Höhe leicht gestreckt, damit alles passt. */
 const KY=1.24,NAM={Duisburg:[["Duisburg"],84,560],"Mülheim":[["Mülheim"],186,598],Essen:[["Essen"],288,566],Oberhausen:[["Ober-","hausen"],150,430],Bottrop:[["Bottrop"],212,312],Gladbeck:[["Glad-","beck"],263,366],Gelsenkirchen:[["Gelsen-","kirchen"],328,402],Herten:[["Herten"],362,322],Marl:[["Marl"],353,230],Recklinghausen:[["Reckling-","hausen"],430,304],Herne:[["Herne"],424,412],"Castrop-Rauxel":[["Castrop-","Rauxel"],508,362],Datteln:[["Datteln"],510,214],Waltrop:[["Waltrop"],572,290],"Lünen":[["Lünen"],650,310],Dortmund:[["Dortmund"],626,446],Bochum:[["Bochum"],436,510],Witten:[["Witten"],520,574],Hagen:[["Hagen"],640,690],Unna:[["Unna"],806,412],Hamm:[["Hamm"],876,228]};
 const suNahe=()=>Object.keys(STADT).filter(c=>km(c)<=P.rad||c===S.city);
+const suKreis=()=>Object.keys(KR).find(k=>KR[k].length===SU.c.size&&KR[k].every(c=>SU.c.has(c)))||"";
 const suTreffer=()=>suOhneOrt().filter(a=>!SU.c.size||SU.c.has(a.o));
 const suWo=()=>{const L=[...SU.c];return !L.length?"im ganzen Ruhrgebiet":SU.nah?"bis "+P.rad+" km um "+S.city:L.length>3?"in "+L.slice(0,2).join(", ")+" und "+(L.length-2)+" weiteren Städten":"in "+(L.length>1?L.slice(0,-1).join(", ")+" und "+L[L.length-1]:L[0])};
 function suKarte(){const cnt={};suOhneOrt().forEach(a=>cnt[a.o]=(cnt[a.o]||0)+1);const mx=Math.max(1,...Object.values(cnt)),K=Object.keys(STADT).sort((a,b)=>SU.c.has(a)-SU.c.has(b)||(a===S.city)-(b===S.city)||!!cnt[a]-!!cnt[b]),leise=SU.c.size>0;
@@ -1900,33 +1896,38 @@ function suKarte(){const cnt={};suOhneOrt().forEach(a=>cnt[a.o]=(cnt[a.o]||0)+1)
 function suFuss(){const n=suTreffer().length;return `<button class="btn pr w suB" data-a="suv" ${n?"":"disabled"}><span><b>${n?n+" "+suWort(n)+" ansehen":"Hier ist gerade nichts dabei"}</b><small>${n?suWo():"Tippe eine Nachbarstadt dazu an"}</small></span>${n?ic("go"):""}</button>`}
 const suOrte=()=>`<button data-a="suw" data-v="" aria-pressed="${!SU.c.size}">Überall</button><button data-a="suw" data-v="n" aria-pressed="${!!SU.nah}">In meiner Nähe</button>`;
 /* Eine Zeile pro Treffer: Wer, was, wo */
-function suZeile(a){if(a.ts)return tspZeile(a);const herz=`<button class="fv ${S.fav.includes(a.id)?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${S.fav.includes(a.id)}">${ic("heart")}</button>`,wo=`${ic("pin")}${esc(a.o)}, ${km(a.o)} km`;
+function suZeile(a){if(a.ts)return tspZeile(a);const wo=`${ic("pin")}${esc(a.o)}, ${km(a.o)} km`;
  if(SU.t==="v"){const g=vGes(a);return `<article class="sz" data-a="club" data-v="${esc(a.id)}" role="button" tabindex="0">${wap(a.n,g[0]?g[0].uid:"","")}<div class="g"><h4>${esc(a.n)}</h4><p>${esc(a.l||"Liga offen")}</p><p class="w">${wo}</p>${g.length?`<span class="rdy">${g.length===1?"1 Gesuch offen":g.length+" Gesuche offen"}</span>`:""}</div>${ic("go","go")}</article>`}
- const pc=isS()&&a.k==="v"?matchOf(a).t:0;
- return `<article class="sz" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0">${a.k==="v"?wap(waN(a),a.uid,""):`<div class="pos ${CODE[a.c]||""}">${CODE[a.c]||"?"}</div>`}<div class="g"><h4>${esc(a.t)}</h4><p>${esc([a.c,lgN(a)].filter(Boolean).join(" · "))}</p><p class="w">${wo}</p>${pc?`<span class="rdy">Passt zu ${pc} %</span>`:""}</div>${herz}</article>`}
-function suListe(){const A=suTreffer().map((a,i)=>[a,i]).sort((x,y)=>(SU.t==="g"?x[0].d.localeCompare(y[0].d):0)||km(x[0].o)-km(y[0].o)||x[1]-y[1]).map(x=>x[0]),n=A.length;
- const EIG=SU.t==="g"?TSP.filter(g=>g.mine&&g.d>=heute()):[];return `${EIG.length?`<h3 class="tkt">Eure Spiele</h3><div class="tkl">${EIG.map(tspZeile).join("")}</div><h3 class="tkt">Offene Spiele</h3>`:""}<div class="suh"><p><b>${n} ${suWort(n)}</b> ${esc(suWo())}</p></div>${n?`<div class="${SU.t==="g"?"tkl":"szl"}">${A.slice(0,SU.n).map(suZeile).join("")}</div>`:'<div class="empty">Nichts gefunden.<br>Ändere den Filter oder geh zurück und nimm eine Stadt dazu.</div>'}${n>SU.n?`<button class="btn w sm" style="margin-top:12px" data-a="sum">Weitere ${n-SU.n} anzeigen</button>`:""}${SU.t==="v"?'<button class="btn w" style="margin-top:14px" data-a="newclub">Verein eintragen</button>':SU.t==="g"?`<button class="btn w" style="margin-top:14px" data-a="tsneu">Eigenes Testspiel eintragen</button>`:""}`}
+ return adCard(a)}
+function suListe(){const T0=suTreffer(),A=SU.t==="g"||SU.t==="v"?T0.map((a,i)=>[a,i]).sort((x,y)=>(SU.t==="g"?x[0].d.localeCompare(y[0].d):0)||km(x[0].o)-km(y[0].o)||x[1]-y[1]).map(x=>x[0]):passt(T0),n=A.length;
+ const EIG=SU.t==="g"?TSP.filter(g=>g.mine&&g.d>=heute()):[];return `${EIG.length?`<h3 class="tkt">Eure Spiele</h3><div class="tkl">${EIG.map(tspZeile).join("")}</div><h3 class="tkt">Offene Spiele</h3>`:""}<div class="suh"><p><b>${n} ${suWort(n)}</b> ${esc(suWo())}</p><button class="suS" data-a="sust">Ort ändern</button></div>${n?`<div class="${SU.t==="g"?"tkl":SU.t==="v"?"szl":"adl"}">${A.slice(0,SU.n).map(suZeile).join("")}</div>`:'<div class="empty">Nichts gefunden.<br>Ändere den Filter oder geh zurück und nimm eine Stadt dazu.</div>'}${n>SU.n?`<button class="btn w sm" style="margin-top:12px" data-a="sum">Weitere ${n-SU.n} anzeigen</button>`:""}${SU.t==="v"?'<button class="btn w" style="margin-top:14px" data-a="newclub">Verein eintragen</button>':SU.t==="g"?`<button class="btn w" style="margin-top:14px" data-a="tsneu">Eigenes Testspiel eintragen</button>`:LOG?`<button class="btn w" style="margin-top:14px" data-a="alnew">${ic("bell")}Bei neuen Treffern Bescheid geben</button>`:""}`}
 /* Dieselbe Auswahl als große Liste, nächste Stadt zuerst */
 function suStaedte(){const cnt={};suOhneOrt().forEach(a=>cnt[a.o]=(cnt[a.o]||0)+1);const n=suTreffer().length;
  sheet(`<h3 style="margin-bottom:10px">Städte</h3><div class="stl">${Object.keys(STADT).sort((a,b)=>(b===S.city)-(a===S.city)||km(a)-km(b)).map(c=>`<button data-a="suss" data-v="${esc(c)}" aria-pressed="${SU.c.has(c)}"><i>${ic("ok")}</i><span class="g">${esc(c)}${c===S.city?"<em>deine Stadt</em>":""}</span><small>${cnt[c]?cnt[c]+" "+suWort(cnt[c]):""}</small></button>`).join("")}</div><div class="st-a"><button class="btn pr w" data-a="${n?"sulv":"x"}">${n?n+" "+suWort(n)+" ansehen":"Fertig"}</button></div>`)}
 /* Filter in einem eigenen Fenster, damit die Liste ruhig bleibt */
-const suFn=()=>(SU.l?1:0)+(SU.p?1:0)+(SU.t!=="v"&&S.mk==="f"?1:0);
-function suFilter(){const pos=SU.t==="p"||SU.t==="a",lg=lgs(SU.t!=="v"&&S.mk==="f"),n=suTreffer().length,ch=(act,L,on)=>`<div class="fps">${L.map(x=>`<button class="chip" data-a="${act}" data-v="${esc(x[0])}" aria-pressed="${on===x[0]}">${esc(x[1])}</button>`).join("")}</div>`;
- sheet(`<h3>Filter</h3>${SU.t==="v"?"":`<label>Bereich</label>${ch("suk",[["h","Herren"],["f","Frauen"]],S.mk==="f"?"f":"h")}`}${pos?`<label>Position</label>${ch("sup",[["","Alle"],...CAT.filter(c=>c!=="Trainer"||SU.t==="a").map(c=>[c,c])],SU.p)}`:""}${SU.t==="g"?`<label>Wo wird gespielt?</label>${ch("sup",[["","Egal"],["g","Bei uns"],["h","Bei denen"]],SU.p)}`:""}<label>Liga</label>${ch("sul",[["","Alle"],...lg.map(l=>[l,l])],SU.l)}<div class="st-a"><button class="btn pr w" data-a="x">${n?n+" "+suWort(n)+" ansehen":"Keine Treffer"}</button></div>`)}
+const suFn=()=>(SU.p?1:0)+(suKreis()?1:0);
+function suFilter(){const pos=SU.t==="p"||SU.t==="a",n=suTreffer().length,k=suKreis(),ch=(act,L,on)=>`<div class="fps">${L.map(x=>`<button class="chip" data-a="${act}" data-v="${esc(x[0])}" aria-pressed="${on===x[0]}">${esc(x[1])}</button>`).join("")}</div>`;
+ sheet(`<h3>Filter</h3>${pos?`<label>Position</label>${ch("sup",[["","Alle"],...CAT.filter(c=>c!=="Trainer"||SU.t==="a").map(c=>[c,c])],SU.p)}`:""}${SU.t==="g"?`<label>Wo wird gespielt?</label>${ch("sup",[["","Egal"],["g","Bei uns"],["h","Bei denen"]],SU.p)}`:""}<label for="sukr">Fußballkreis</label><select id="sukr"><option value="">${SU.c.size&&!k?"Eigene Auswahl":"Alle Kreise"}</option>${Object.keys(KR).map(x=>`<option value="${x}"${x===k?" selected":""}>Kreis ${x}</option>`).join("")}</select><div class="acts"><button class="btn pr w" data-a="x">${n?n+" "+suWort(n)+" ansehen":"Keine Treffer"}</button>${suFn()?'<button class="btn" data-a="sufz">Zurücksetzen</button>':""}</div>`)}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="sukr"){SU.nah=0;SU.c=new Set(KR[e.target.value]||[]);suF()}});
 const suF=()=>{const t=$("sh").scrollTop;SU.n=12;suNeu();suFilter();$("sh").scrollTop=t};
 /* Karte, Knopf und Liste neu zeichnen, Suchfeld bleibt stehen */
-function suNeu(){const Z={suk:suKarte,suf:suFuss,suo:suOrte,sul:suListe};for(const k in Z){const e=$(k);if(e)e.innerHTML=Z[k]()}const f=$("suFb");if(f){const n=suFn();f.classList.toggle("on",n>0);f.querySelector("em").hidden=!n;f.querySelector("em").textContent=n}}
+function suNeu(){const Z={suk:suKarte,suf:suFuss,suo:suOrte,sul:suListe,suli:suLiga};for(const k in Z){const e=$(k);if(e)e.innerHTML=Z[k]()}const f=$("suFb");if(f){const n=suFn();f.classList.toggle("on",n>0);f.querySelector("em").hidden=!n;f.querySelector("em").textContent=n}}
 function renderRadar(){const T=suArten();if(!T.some(t=>t[0]===SU.t)){SU.t=T[0][0];SU.p=SU.l=SU.q="";SU.v=0;SU.nah=0;SU.c.clear()}
  if(SU.l&&!lgs(SU.t!=="v"&&S.mk==="f").includes(SU.l))SU.l="";
- $("suT").textContent=SU.v?T.find(t=>t[0]===SU.t)[1]:isS()?"Was suchst du?":"Wen suchst du?";$("suz").hidden=!SU.v;
+ $("suT").textContent=SU.v?T.find(t=>t[0]===SU.t)[1]:isS()?"Was suchst du?":"Wen suchst du?";$("suz").hidden=!SU.v;$("suhf").hidden=SU.t==="v";$("suhf").innerHTML=hfTasten();
  if(!SU.v){$("su").innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${GRAD}</svg><div class="suT" style="--n:${T.length}">${T.map(t=>`<button data-a="sut" data-v="${t[0]}" aria-pressed="${SU.t===t[0]}"><svg viewBox="8 2 78 82" aria-hidden="true">${SUB[t[0]]}</svg><b>${t[1]}</b></button>`).join("")}</div>
 <div class="suW"><h2 class="t">Wo?</h2><div id="suo">${suOrte()}</div></div><p class="suP">Oder tippe Städte an. <button class="suS" data-a="sust">Als Liste zeigen</button></p><div id="suk">${suKarte()}</div><div id="suf">${suFuss()}</div><p class="suq"><b><i></i>Deine Stadt ist grün umrandet</b><span>Karte: <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener noreferrer">© GeoBasis-DE / BKG 2021</a>, vereinfacht</span></p>`;return}
- const n=suFn();$("su").innerHTML=`<div class="srw"><label class="sr"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="suq" type="search" placeholder="${SU.t==="v"?"Vereinsname":"Suchen"}" aria-label="Suchen" value="${esc(SU.q)}"></label><button id="suFb" class="flt${n?" on":""}" data-a="suflt"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filter<em ${n?"":"hidden"}>${n}</em></button></div><div id="sul">${suListe()}</div>`}
+ const n=suFn();$("su").innerHTML=`<div class="srw"><label class="sr"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="suq" type="search" placeholder="${SU.t==="v"?"Vereinsname":"Suchen"}" aria-label="Suchen" value="${esc(SU.q)}"></label>${SU.t==="v"||SU.t==="g"?"":`<button class="ib mk" data-a="favs" aria-label="Merkliste">${ic("heart")}</button>`}</div><div class="srw lgz"><div id="suli">${suLiga()}</div><button id="suFb" class="flt${n?" on":""}" data-a="suflt"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filter<em ${n?"":"hidden"}>${n}</em></button></div><div id="sul">${suListe()}</div>`}
 Object.assign(A,{sut:v=>{if(v===SU.t)return;SU.t=v;SU.p=SU.l=SU.q="";SU.n=12;renderRadar()},
  suc:v=>{if(SU.nah){SU.nah=0;SU.c.clear()}SU.c.has(v)?SU.c.delete(v):SU.c.add(v);SU.n=12;suNeu()},suw:v=>{SU.nah=v==="n"?1:0;SU.c=new Set(SU.nah?suNahe():[]);SU.n=12;suNeu()},
  suv:()=>{SU.v=1;SU.n=12;renderRadar();window.scrollTo(0,0)},sub:()=>{SU.v=0;SU.p=SU.l=SU.q="";renderRadar();window.scrollTo(0,0)},sum:()=>{SU.n+=20;$("sul").innerHTML=suListe()},
- sust:()=>suStaedte(),suss:v=>{const t=$("sh").scrollTop;A.suc(v);suStaedte();$("sh").scrollTop=t},sulv:()=>{closeSheet();A.suv()},suflt:()=>suFilter(),sup:v=>{SU.p=v;suF()},sul:v=>{SU.l=v;suF()},suk:v=>{A.mk(v);suF()},
- clubads:v=>{closeSheet();if(!suArten().some(t=>t[0]==="a")){S.vw="a";return A.rc(v)}SU.t="a";SU.p=SU.l=SU.q="";SU.nah=0;SU.c=new Set([v]);SU.v=1;renderRadar();go(1)}});
+ sust:()=>suStaedte(),suss:v=>{const t=$("sh").scrollTop;A.suc(v);suStaedte();$("sh").scrollTop=t},sulv:()=>{closeSheet();A.suv()},suflt:()=>suFilter(),sup:v=>{SU.p=v;suF()},sul:v=>{SU.l=v;suF()},sufz:()=>{SU.p="";if(suKreis())SU.c.clear();suF()},
+ clubads:v=>{const L=allAds().filter(a=>a.k==="v"&&a.o===v);if(isV())return listSheet("Gesuche in "+v,L,"Gerade gibt es hier keine Gesuche.");zurSuche("a",{c:v})},
+ alle:()=>zurSuche(isV()?"p":"a",{}),alleg:()=>zurSuche("g",{})});
+/* Von überall direkt zur passenden Trefferliste */
+function zurSuche(t,o){closeSheet();if(!suArten().some(x=>x[0]===t))t=suArten()[0][0];SU.t=t;SU.p=o.p||"";SU.l="";SU.q="";SU.nah=0;SU.n=12;SU.c=new Set(o.c&&CITY[o.c]?[o.c]:[]);SU.v=1;renderRadar();go(1)}
+const listSheet=(t,L,leer)=>sheet(`<h3>${esc(t)}</h3>${L.length?L.map(a=>adCard(a)).join(""):`<p>${esc(leer)}</p>`}`);
+function merkSheet(){listSheet("Merkliste",[...allAds(),...(hS()?PL.filter(p=>!BL.has(p.uid)):[])].filter(a=>S.fav.includes(a.id)),"Tippe bei einem Treffer auf das Herz, dann findest du ihn hier wieder.");$("sh").querySelector("h3").classList.add("mrk")}
 document.addEventListener("input",e=>{if(e.target.id==="suq"){SU.q=e.target.value;SU.n=12;suNeu()}});
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".st");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();A.suc(g.dataset.v);const z=document.querySelector(`.st[data-v="${CSS.escape(g.dataset.v)}"]`);if(z)z.focus()}});
 
@@ -2159,17 +2160,16 @@ $("au").insertAdjacentHTML("afterbegin",pottBild("za","zau"));
 /* ===== Der Schacht: ein Feld antippen, Liga wählen, der Förderkorb fährt hin, das Fenster geht zu ===== */
 const KORB='<svg viewBox="0 0 44 48" aria-hidden="true"><path d="M6 13L22 3l16 10" stroke="#ffe3cf" stroke-width="2.500" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="4" y="13" width="36" height="32" rx="7" fill="#ff7a22"/><circle cx="22" cy="29" r="11.500" fill="#fff"/><path d="M22 23.300l5.600 4.100-2.100 6.500h-7l-2.100-6.500z" fill="#2c120a"/><path d="M22 23.300v-5.500M27.600 27.400l5.300-1.700M25.500 33.900l3.200 4.500M18.500 33.900l-3.200 4.500M16.400 27.400l-5.300-1.700" stroke="#2c120a" stroke-width="1.300"/><rect x="4" y="13" width="36" height="32" rx="7" stroke="#ffe3cf" stroke-width="2.500" fill="none"/></svg>';
 let SZT=0;
-function renderSchacht(){let e=$("sch");if(!e){e=document.createElement("div");e.id="sch";$("mks").after(e)}
- const h=`<button class="schz" data-a="scha" aria-haspopup="dialog"><span class="kz">${KORB}</span><span class="g"><small>Liga</small><b>${esc(S.lg||"Alle Ligen")}</b></span>${ic("down")}</button>`;if(e.innerHTML!==h)e.innerHTML=h}
-function schachtSheet(){clearTimeout(SZT);const f=S.mk==="f",L=["",...lgs(f).slice().reverse()],M=mAds().filter(a=>!S.kr||krOf(a.o)===S.kr),n=l=>l?M.filter(a=>a.l===l).length:M.length,i=Math.max(0,L.indexOf(S.lg||"")),w=LOG?lgTo(P.wish,f):"";
+const suLiga=()=>`<button class="schz" data-a="scha" aria-haspopup="dialog"><span class="kz">${KORB}</span><span class="g"><small>Liga</small><b>${esc(SU.l||"Alle Ligen")}</b></span>${ic("down")}</button>`;
+function schachtSheet(){clearTimeout(SZT);const f=SU.t!=="v"&&S.mk==="f",L=["",...lgs(f).slice().reverse()],jetzt=SU.l,Z={};L.forEach(l=>{SU.l=l;Z[l]=suTreffer().length});SU.l=jetzt;const n=l=>Z[l],i=Math.max(0,L.indexOf(SU.l)),w=LOG?lgTo(P.wish,f):"";
  sheet(`<h3>Welche Liga?</h3><div class="sch" style="--k:${i}"><div class="roh"><svg class="tur" viewBox="0 0 64 50" aria-hidden="true"><path d="M9 50L25 15h14l16 35M18 32h28" stroke="#c9b3a6" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="13" r="10.500" fill="#1b1614" stroke="#ffe3cf" stroke-width="3"/><path class="srd" d="M21.500 13h21M32 2.500v21" stroke="#ffe3cf" stroke-width="1.800"/></svg><div class="sro"><u></u><div class="korb">${KORB}</div></div></div><div class="soh">${L.map((l,k)=>`<button data-a="schl" data-v="${esc(l)}" aria-pressed="${k===i}" class="${n(l)?"":"lz"}"><b>${l||"Alle Ligen"}</b>${l&&l===w?`<em>${isV()?"Eure Liga":"Wunschliga"}</em>`:""}<span>${n(l)||"leer"}</span></button>`).join("")}</div></div>`)}
 Object.assign(A,{scha:()=>schachtSheet(),
  schl:v=>{const e=document.querySelector("#sh .sch");if(!e)return;const B=[...e.querySelectorAll(".soh button")],von=+e.style.getPropertyValue("--k")||0,zu=Math.max(0,B.findIndex(b=>b.dataset.v===v)),d=Math.abs(zu-von),ruhe=matchMedia("(prefers-reduced-motion:reduce)").matches,ms=ruhe||!d?0:260+d*55;
-  e.style.setProperty("--d",ms+"ms");e.style.setProperty("--k",zu);e.classList.remove("faehrt");void e.offsetWidth;if(ms)e.classList.add("faehrt");B.forEach((b,k)=>b.setAttribute("aria-pressed",k===zu));A.lgf(v);clearTimeout(SZT);SZT=setTimeout(()=>{if(document.querySelector("#sh .sch")===e)closeSheet()},ms+(ruhe||!d?0:260))}});
+  e.style.setProperty("--d",ms+"ms");e.style.setProperty("--k",zu);e.classList.remove("faehrt");void e.offsetWidth;if(ms)e.classList.add("faehrt");B.forEach((b,k)=>b.setAttribute("aria-pressed",k===zu));SU.l=v;SU.n=12;suNeu();clearTimeout(SZT);SZT=setTimeout(()=>{if(document.querySelector("#sh .sch")===e)closeSheet()},ms+(ruhe||!d?0:260))}});
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="58a5c7f7290d";let VZ=0;
+const VERS="d6b73de5ec0c";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
