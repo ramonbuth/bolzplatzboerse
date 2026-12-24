@@ -2167,6 +2167,15 @@ Object.assign(A,{scha:()=>schachtSheet(),
  schl:v=>{const e=document.querySelector("#sh .sch");if(!e)return;const B=[...e.querySelectorAll(".soh button")],von=+e.style.getPropertyValue("--k")||0,zu=Math.max(0,B.findIndex(b=>b.dataset.v===v)),d=Math.abs(zu-von),ruhe=matchMedia("(prefers-reduced-motion:reduce)").matches,ms=ruhe||!d?0:260+d*55;
   e.style.setProperty("--d",ms+"ms");e.style.setProperty("--k",zu);e.classList.remove("faehrt");void e.offsetWidth;if(ms)e.classList.add("faehrt");B.forEach((b,k)=>b.setAttribute("aria-pressed",k===zu));A.lgf(v);clearTimeout(SZT);SZT=setTimeout(()=>{if(document.querySelector("#sh .sch")===e)closeSheet()},ms+(ruhe||!d?0:260))}});
 
+
+/* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
+const VERS="58a5c7f7290d";let VZ=0;
+const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
+async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
+ try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
+  if(sessionStorage.getItem("bbv")===v||!vFrei())return;const s=await fetch(location.pathname,{cache:"reload"});if(!s.ok||!(await s.text()).includes(v))return;if(!vFrei())return;sessionStorage.setItem("bbv",v);location.reload()}catch(e){}}
+document.addEventListener("visibilitychange",()=>setTimeout(vCheck,300));setTimeout(vCheck,1500);setInterval(vCheck,3e5);
+
 try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 boot();
 </script>
