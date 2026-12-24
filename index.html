@@ -785,7 +785,7 @@ function applyExtra(x,withBasic){if(!x||typeof x!=="object")return;
  P.vibe=num(x.vibe,1,5,P.vibe);
  if(typeof x.edited==="boolean")P.edited=x.edited;
  if(x.vx)P.vx=vxRein(x.vx);if(x.tx)P.tx=txRein(x.tx);
- if(withBasic){if(typeof x.name==="string")P.name=x.name.slice(0,60);if(CAT.includes(x.cat))P.cat=x.cat;if(LG.includes(x.wish))P.wish=x.wish;P.age=num(x.age,14,80,P.age);P.rad=num(x.rad,1,100,P.rad);if(typeof x.ready==="boolean")P.ready=x.ready}}
+ if(withBasic){if(typeof x.name==="string")P.name=x.name.slice(0,60);if(CAT.includes(x.cat))P.cat=x.cat;if(LG.includes(x.wish))P.wish=x.wish;P.age=num(x.age,18,80,P.age);P.rad=num(x.rad,1,100,P.rad);if(typeof x.ready==="boolean")P.ready=x.ready}}
 
 /* ---------- Hilfen: Trainingstage, Vibe, Typ, Wert ---------- */
 function daysArr(s){const r=[0,0,0,0,0,0,0];String(s||"").split("").forEach(c=>{if(c>="0"&&c<="6")r[+c]=1});return r}
@@ -980,7 +980,7 @@ function au(){const up=AM==="up";
 ${up?`<label>Wer bist du?</label><div class="rol" role="group">${[["Spieler","Ich suche einen Verein"],["Verein","Wir suchen Spieler oder Trainer"],["Trainer","Ich suche ein Team oder Spieler"]].map(x=>`<button type="button" data-a="rol" data-v="${x[0]}" aria-pressed="${AR===x[0]}"><b>${x[0]}</b><small>${x[1]}</small></button>`).join("")}</div><input type="hidden" id="ar" value="${AR}"><label for="an" id="anl">${AR==="Verein"?"Vereinsname":"Dein Name"}</label><input id="an" autocomplete="${AR==="Verein"?"organization":"name"}" maxlength="40">`:""}
 <label for="ae">E-Mail</label><input id="ae" type="email" autocomplete="email" inputmode="email">
 <label for="ap">Passwort</label><div class="pwz"><input id="ap" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="mind. 8 Zeichen"><button type="button" data-a="pwz" aria-label="Passwort anzeigen">Zeigen</button></div>
-${up?''+(PRIV?'<label for="ac">Einladungscode</label><input id="ac" autocomplete="off" autocapitalize="characters" maxlength="30" placeholder="Hast du von uns bekommen">':"")+'<label class="ck" style="margin-top:18px"><input type="checkbox" id="at"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a class="lk" role="button" data-a="lg" data-v="agb">AGB</a>.</span></label><p class="hint">Wie wir mit deinen Daten umgehen, steht im <a class="lk" role="button" data-a="lg" data-v="ds">Datenschutz</a>.</p>':'<a class="lk" role="button" data-a="afg">Passwort vergessen?</a>'}
+${up?''+(PRIV?'<label for="ac">Einladungscode</label><input id="ac" autocomplete="off" autocapitalize="characters" maxlength="30" placeholder="Hast du von uns bekommen">':"")+'<label class="ck" style="margin-top:18px"><input type="checkbox" id="at"><span>Ich bin mindestens 18 Jahre alt und akzeptiere die <a class="lk" role="button" data-a="lg" data-v="agb">AGB</a>.</span></label><p class="hint">Wie wir mit deinen Daten umgehen, steht im <a class="lk" role="button" data-a="lg" data-v="ds">Datenschutz</a>.</p>':'<a class="lk" role="button" data-a="afg">Passwort vergessen?</a>'}
 <p class="er" id="aer" role="alert"></p><button class="btn pr w" data-a="ago">${up?"Konto erstellen":"Anmelden"}</button>${up?"":`<div class="od"><span>oder</span></div>${gCan()?gBtn():""}<button class="btn w cdb" data-a="cgo">${ic("mail")}Code per E-Mail schicken</button>`}${PRIV?"":'<button class="btn w" data-a="agu">Als Gast umschauen</button>'}${legalLinks()}`}
 function auMail(em){$("aub").innerHTML=`<h2 class="cdh">Fast geschafft!</h2><p class="cdp">Wir haben eine E-Mail an <b>${esc(em)}</b> geschickt.</p><ol class="ams"><li>Öffne die E-Mail und tippe auf den Link. Schau auch im Spam-Ordner nach.</li><li>Komm hierher zurück und melde dich an.</li></ol><button class="btn pr w" data-a="aut" data-v="in">Zur Anmeldung</button>${legalLinks()}`;$("au").scrollTop=0}
 function showAu(m,mode){AM=mode||AM;$("aum").textContent=m||"Hier finden sich Spieler, Vereine und Trainer im Ruhrgebiet.";au();$("au").hidden=false;gCheck()}
@@ -993,7 +993,7 @@ async function loadData(){if(!sb){renderAll();return}
   if(!c.error)CL=c.data.map(r=>({id:"c"+r.id,rid:r.id,n:r.name,l:r.league||"",o:r.city||"",v:!!r.verified,ab:r.about||"",tr:r.training||"",w:r.web||"",own:!!USR&&!!r.owner&&r.owner===USR.id}));await loadPlayers()}catch(e){}
  alertNotify();renderAll()}
 async function syncProfile(){if(!sb||!LOG||!USR)return;
- const base={name:String(P.name||"").slice(0,60),playing_position:P.cat,age:clamp(+P.age||26,16,80),wish_league:P.wish,radius_km:clamp(+P.rad||15,1,100),ready:!!P.ready};
+ const base={name:String(P.name||"").slice(0,60),playing_position:P.cat,age:clamp(+P.age||26,18,80),wish_league:P.wish,radius_km:clamp(+P.rad||15,1,100),ready:!!P.ready};
  if(HAS_EXTRA)base.extra=extraOf(P);
  let r=await sb.from("profiles").update(base).eq("id",USR.id);
  if(r.error&&HAS_EXTRA){delete base.extra;r=await sb.from("profiles").update(base).eq("id",USR.id);if(!r.error)toast("Zusatzdaten bleiben nur auf diesem Gerät, bis das SQL für Profil-Extras läuft.")}
@@ -1172,7 +1172,7 @@ const A={
   if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent="Bitte gib eine gültige E-Mail-Adresse ein.";return}
   if(pw.length<8){er.textContent="Das Passwort braucht mindestens 8 Zeichen.";return}
   t.disabled=true;
-  try{if(AM==="up"){const nm=$("an").value.trim();if(!["Spieler","Verein","Trainer"].includes($("ar").value)){er.textContent="Wähle oben aus, wer du bist.";return}if(!nm){er.textContent=$("ar").value==="Verein"?"Bitte gib den Namen des Vereins ein.":"Bitte gib deinen Namen ein.";return}if(!$("at").checked){er.textContent="Bitte bestätige dein Alter (mind. 16) und akzeptiere die Bedingungen.";return}
+  try{if(AM==="up"){const nm=$("an").value.trim();if(!["Spieler","Verein","Trainer"].includes($("ar").value)){er.textContent="Wähle oben aus, wer du bist.";return}if(!nm){er.textContent=$("ar").value==="Verein"?"Bitte gib den Namen des Vereins ein.":"Bitte gib deinen Namen ein.";return}if(!$("at").checked){er.textContent="Bitte bestätige dein Alter (mind. 18) und akzeptiere die Bedingungen.";return}
     if(PRIV&&!$("ac").value.trim()){er.textContent="Bitte gib deinen Einladungscode ein.";return}
     const r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm.slice(0,60),role:$("ar").value,agb:AGBV,...(PRIV?{code:$("ac").value.trim().toUpperCase()}:{})},emailRedirectTo:BASE}});
     if(r.error){er.textContent=amsg(r.error);return}
@@ -1443,16 +1443,16 @@ const LEGAL={
 <h4>6. Speicher auf deinem Gerät</h4><p>Wir setzen keine Werbe- oder Analyse-Cookies ein. Die App speichert auf deinem Gerät nur, was sie zum Funktionieren braucht: Anmeldung, Standort-Auswahl, Merkliste, Profil und deine Schritte im Wechsel-Helfer (§ 25 Abs. 2 TDDDG).</p>
 <h4>7. Wie lange speichern wir?</h4><p>Bis du die Inhalte oder dein Konto löschst. Das geht unter Profil → Konto. Meldungen bewahren wir auf, solange es zum Schutz der Nutzer nötig ist. Dienstleister löschen Protokolle und Sicherungen nach ihren eigenen Fristen.</p>
 <h4>8. Deine Rechte</h4><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Schreib dafür an ${A_M}. Du kannst dich außerdem bei einer Datenschutzbehörde beschweren, in Nordrhein-Westfalen bei der Landesbeauftragten für Datenschutz und Informationsfreiheit in Düsseldorf.</p>
-<h4>9. Mindestalter und Automatik</h4><p>Die App ist ab 16 Jahren. Der Match-Wert ist nur eine Sortierhilfe. Es gibt keine automatische Entscheidung mit rechtlicher Wirkung für dich.</p>`)],
+<h4>9. Mindestalter und Automatik</h4><p>Die App ist ab 18 Jahren. Der Match-Wert ist nur eine Sortierhilfe. Es gibt keine automatische Entscheidung mit rechtlicher Wirkung für dich.</p>`)],
  agb:["AGB",LGL(`<p>Diese Bedingungen gelten für die Nutzung der Bolzplatzbörse.</p>
 <h4>1. Anbieter</h4><p>Die App wird privat betrieben von ${A_N}, ${A_S}, ${A_O}, E-Mail: ${A_M}.</p>
 <h4>2. Was die App bietet</h4><p>Spieler, Trainer und Vereine im Amateurfußball können sich finden und schreiben. Gesuche geben Vereine und Trainer auf, Spieler können darauf reagieren oder sich für Vereine und Trainer sichtbar machen. Wir stellen nur die Plattform. Absprachen, Probetrainings und Vereinswechsel vereinbaren die Nutzer untereinander. Die App ist kostenlos.</p>
 ${PRIV?"<p>Die App ist im privaten Test. Ein Konto gibt es nur mit Einladungscode. Funktionen können sich noch ändern.</p>":""}
-<h4>3. Dein Konto</h4><p>Du musst mindestens 16 Jahre alt sein. Bist du unter 18, brauchst du das Einverständnis deiner Eltern. Mach wahre Angaben, nutze nur ein Konto für dich und halte dein Passwort geheim. Wer für einen Verein schreibt, muss das für ihn dürfen.</p>
+<h4>3. Dein Konto</h4><p>Du musst mindestens 18 Jahre alt sein. Konten von Jüngeren sperren oder löschen wir. Mach wahre Angaben, nutze nur ein Konto für dich und halte dein Passwort geheim. Wer für einen Verein schreibt, muss das für ihn dürfen.</p>
 <h4>4. Verhalten</h4><p>Nicht erlaubt sind:</p><ul><li>Beleidigung, Hetze, Diskriminierung, Drohung und Belästigung</li><li>sexuelle, gewaltverherrlichende oder andere rechtswidrige Inhalte</li><li>falsche Identitäten, erfundene Gesuche und unehrliche Bewertungen</li><li>Spam, Werbung und Kettennachrichten</li><li>Daten oder Fotos anderer ohne deren Einverständnis</li><li>massenhaftes Auslesen von Daten und Angriffe auf die Technik</li></ul>
 <h4>5. Deine Inhalte</h4><p>Deine Texte und Fotos bleiben deine. Du erlaubst uns nur, sie in der App zu speichern und anzuzeigen, solange sie dort stehen. Lade nur hoch, woran du die Rechte hast, und nur Fotos, auf denen du selbst zu sehen bist.</p>
 <h4>6. Melden, Entfernen, Sperren</h4><p>Du kannst Nutzer und Gesuche in der App melden und Nutzer blockieren. Meldungen prüft ein Mensch. Verstößt ein Inhalt gegen Gesetze oder diese Bedingungen, können wir ihn entfernen. Bei schweren oder wiederholten Verstößen können wir das Konto sperren. Wir berücksichtigen dabei den Einzelfall und nennen dem Betroffenen den Grund, soweit das möglich und erlaubt ist. Wer nicht einverstanden ist, kann uns schreiben. Wir prüfen die Entscheidung dann noch einmal.</p>
-<h4>7. Probetrainings und Treffen</h4><p>Trefft euch am besten auf dem Vereinsgelände. Wer unter 18 ist, sollte die Eltern informieren und nicht allein hingehen. Klärt vorher mit dem Verein, ob ihr beim Probetraining versichert seid.</p>
+<h4>7. Probetrainings und Treffen</h4><p>Trefft euch am besten auf dem Vereinsgelände. Klärt vorher mit dem Verein, ob ihr beim Probetraining versichert seid.</p>
 <h4>8. Angaben in der App</h4><p>Match-Wert, Entfernung, Fahrzeit und die Hinweise im Wechsel-Helfer sind Orientierung ohne Gewähr. Für einen Wechsel gelten die Regeln des zuständigen Verbands. Angaben der Nutzer prüfen wir nicht vorab.</p>
 <h4>9. Verfügbarkeit</h4><p>Wir bemühen uns, dass die App läuft, können das aber nicht jederzeit zusagen. Wir dürfen Funktionen ändern oder die App einstellen. Eine Einstellung kündigen wir nach Möglichkeit rechtzeitig in der App an.</p>
 <h4>10. Haftung</h4><p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Schäden an Leben, Körper oder Gesundheit und soweit das Gesetz es zwingend vorschreibt. Bei einfacher Fahrlässigkeit haften wir nur, wenn wir eine wesentliche Pflicht verletzen, auf deren Einhaltung du vertrauen darfst. Die Haftung ist dann auf den vorhersehbaren, typischen Schaden begrenzt.</p>
@@ -1575,14 +1575,14 @@ function openDeep(){if(!DEEP||(!LOG&&!GUEST)||agbOpen())return;const id=DEEP;DEE
  if(allAds().some(a=>a.id==="r"+id)){go(0);openAd("r"+id)}else toast("Dieses Gesuch ist nicht mehr online.")}
 
 /* ===== AGB: bestehende Konten bestätigen einmal ===== */
-const AGBV="2026-12";
+const AGBV="2026-12-ab18";
 const agbOpen=()=>!!document.getElementById("agbw");
 function agbCheck(){const ok=!LOG||!USR||(USR.user_metadata&&USR.user_metadata.agb===AGBV),w=$("agbw");if(ok){if(w)w.remove();return}
  if(w)return;const d=document.createElement("div");d.id="agbw";d.className="auth";d.style.zIndex=82;
- d.innerHTML=`<div class="in"><div class="lg"><img src="${LOGO}" alt=""><h1>Kurz bestätigen</h1><p>Die Bolzplatzbörse hat jetzt AGB. Bitte stimme ihnen einmal zu, dann geht es weiter.</p></div><div class="box"><label class="ck"><input type="checkbox" id="agb-c"><span>Ich bin mindestens 16 Jahre alt und akzeptiere die <a class="lk" role="button" data-a="lg" data-v="agb">AGB</a>.</span></label><p class="hint">Wie wir mit deinen Daten umgehen, steht im <a class="lk" role="button" data-a="lg" data-v="ds">Datenschutz</a>.</p><p class="er" id="agb-e" role="alert"></p><button class="btn pr w" data-a="agbok">Weiter</button><button class="btn w" data-a="out">Abmelden</button></div></div>`;
+ d.innerHTML=`<div class="in"><div class="lg"><img src="${LOGO}" alt=""><h1>Kurz bestätigen</h1><p>Die Bolzplatzbörse ist jetzt ab 18, und wir haben die AGB angepasst. Bitte bestätige das einmal, dann geht es weiter.</p></div><div class="box"><label class="ck"><input type="checkbox" id="agb-c"><span>Ich bin mindestens 18 Jahre alt und akzeptiere die <a class="lk" role="button" data-a="lg" data-v="agb">AGB</a>.</span></label><p class="hint">Wie wir mit deinen Daten umgehen, steht im <a class="lk" role="button" data-a="lg" data-v="ds">Datenschutz</a>.</p><p class="er" id="agb-e" role="alert"></p><button class="btn pr w" data-a="agbok">Weiter</button><button class="btn w" data-a="out">Abmelden</button><p class="hint" style="margin-top:16px">Du bist noch nicht 18? Dann kannst du die App leider nicht mehr nutzen. <a class="lk" role="button" data-a="delacc">Konto löschen</a></p></div></div>`;
  document.body.appendChild(d)}
 async function agbOk(t){const e=$("agb-e");e.textContent="";if(!$("agb-c").checked){e.textContent="Bitte setze den Haken.";return}t.disabled=true;
- try{const r=await sb.auth.updateUser({data:{agb:AGBV}});if(r.error)throw r.error;USR=r.data&&r.data.user||{...USR,user_metadata:{...USR.user_metadata,agb:AGBV}};if(!USR.user_metadata||USR.user_metadata.agb!==AGBV)USR.user_metadata={...USR.user_metadata,agb:AGBV};agbCheck();openDeep()}
+ try{const r=await sb.auth.updateUser({data:{agb:AGBV}});if(r.error)throw r.error;USR=r.data&&r.data.user||{...USR,user_metadata:{...USR.user_metadata,agb:AGBV}};if(!USR.user_metadata||USR.user_metadata.agb!==AGBV)USR.user_metadata={...USR.user_metadata,agb:AGBV};agbCheck();openDeep();wkCheck()}
  catch(x){e.textContent="Das hat nicht geklappt. Bitte versuche es erneut."}finally{t.disabled=false}}
 Object.assign(A,{lgt:v=>{LC.has(v)?LC.delete(v):LC.add(v);renderAds()},lgm:v=>{LM.add(v);renderAds()},shad:v=>shareAd(v),agbok:(v,t)=>agbOk(t)});
 
@@ -1788,14 +1788,14 @@ function editSheet(sec){const v=isV(),t=LOG&&myRole()==="Trainer",vx=P.vx,tx=P.t
   +F("bieten","Das bieten wir",ch("e-b",BIET,vx.b,12))
   +F("kontakt","Kontakt",`<label>Ansprechpartner</label><input id="e-k" maxlength="40" value="${esc(vx.k)}" placeholder="Name"><p class="hint">Trage nur jemanden ein, der damit einverstanden ist.</p><label>Website</label><input id="e-w" type="url" maxlength="200" value="${esc(vx.w)}" placeholder="https://…">`);
  else if(t)h=F("basis","Über dich",`${foto}<label for="e-name">Name</label><input id="e-name" maxlength="40" value="${esc(P.name)}">
-<div class="two"><div><label>Alter</label>${zahl("e-age",P.age,16,80)}</div><div><label>Jahre als Trainer</label>${zahl("e-j",tx.j,0,60)}</div></div>
+<div class="two"><div><label>Alter</label>${zahl("e-age",P.age,18,80)}</div><div><label>Jahre als Trainer</label>${zahl("e-j",tx.j,0,60)}</div></div>
 <label>Lizenz</label><select id="e-l"><option value="-1">Keine Angabe</option>${LIZ.map((x,i)=>`<option value="${i}"${i===tx.l?" selected":""}>${x}</option>`).join("")}</select>
 <label>Aktueller Verein</label><input id="e-club" maxlength="40" value="${esc(P.club)}">`)
   +F("suche","Das suchst du",`<label>Aufgabe</label>${ch("e-r",AUFG,tx.r,5)}${liga("Wunschliga")}${rad}${vibe}${tage}`)
   +F("idee","Spielidee",`<label>System</label><select id="e-f"><option value="">Keine Angabe</option>${opt(SYS,tx.f)}</select><label>Darauf legst du Wert (bis zu 4)</label>${ch("e-p",IDEE,tx.p,4)}`)
   +F("text","Kurztext",text("Wie arbeitest du mit deiner Mannschaft?"))+stat;
  else h=F("basis","Über dich",`${foto}<label for="e-name">Name</label><input id="e-name" maxlength="40" value="${esc(P.name)}">
-<div class="two"><div><label>Position</label><select id="e-cat">${opt(CAT,P.cat)}</select></div><div><label>Alter</label>${zahl("e-age",P.age,16,80)}</div></div>
+<div class="two"><div><label>Position</label><select id="e-cat">${opt(CAT,P.cat)}</select></div><div><label>Alter</label>${zahl("e-age",P.age,18,80)}</div></div>
 <div class="two"><div><label>Fuß</label><select id="e-foot">${opt(["Beidfüßig","Rechts","Links"],P.foot)}</select></div><div><label>Größe (cm)</label>${zahl("e-h",P.height,0,230)}</div></div>
 <div class="two"><div><label>Aktueller Verein</label><input id="e-club" maxlength="40" value="${esc(P.club)}"></div><div><label>Jahre dabei</label>${zahl("e-xp",P.xp,0,60)}</div></div>`)
   +F("suche","Das suchst du",liga("Wunschliga")+rad+vibe+tage)
@@ -1812,7 +1812,7 @@ function saveEdit(){const da=i=>!!$(i),v=i=>$(i)?$(i).value:"",an=i=>$(i)?[...$(
  const name=v("e-name").trim().slice(0,40);if(isV()&&name.length<3)return stop("Trage den Namen des Vereins ein.","e-name");
  P.name=name;P.wish=v("e-wish");P.bio=v("e-bio").trim().slice(0,300);P.rad=num(v("e-rad"),5,60,15);P.vibe=num(v("e-vb"),1,5,3);
  P.days=[...document.querySelectorAll("#e-days button")].map(b=>b.classList.contains("on")?1:0);
- if(da("e-cat"))P.cat=v("e-cat");if(da("e-age"))P.age=num(v("e-age"),16,80,P.age);if(da("e-club"))P.club=v("e-club").trim().slice(0,40);
+ if(da("e-cat"))P.cat=v("e-cat");if(da("e-age"))P.age=num(v("e-age"),18,80,P.age);if(da("e-club"))P.club=v("e-club").trim().slice(0,40);
  if(da("e-cc0"))P.career=[0,1,2,3].map(i=>({y:v("e-cy"+i).trim().slice(0,9),c:v("e-cc"+i).trim().slice(0,40)})).filter(c=>c.c);
  if(isV()){P.club=name;P.vx=vxRein({o:v("e-o"),g:v("e-g"),m:v("e-m"),z:v("e-z"),a:v("e-a"),b:an("e-b"),k:v("e-k"),w})}
  else if(da("e-l")){P.cat="Trainer";P.tx=txRein({l:+v("e-l"),j:v("e-j"),f:v("e-f"),p:an("e-p"),r:an("e-r")})}
@@ -1995,7 +1995,7 @@ function wkSheet(){const v=isV(),t=isT();WF=S.mk==="f"?1:0;WC="";
 <label>Bereich</label><div class="typ" style="grid-template-columns:1fr 1fr;margin-top:0"><button type="button" data-a="wkf" data-v="0" class="${WF?"":"on"}">Herren</button><button type="button" data-a="wkf" data-v="1" class="${WF?"on":""}">Frauen</button></div>
 <label for="wk-o">${v?"Wo spielt ihr?":"Wo wohnst du?"}</label><select id="wk-o"><option value="">Bitte wählen</option>${cityOpts("")}</select>
 ${v||t?"":`<label>Deine Position</label><div class="fps wkp">${CAT.slice(0,4).map(c=>`<button type="button" class="chip" data-a="wkc" data-v="${c}" aria-pressed="false">${c}</button>`).join("")}</div>`}
-<div class="${v?"":"two"}">${v?"":`<div><label for="wk-a">Alter</label><input id="wk-a" type="number" inputmode="numeric" min="16" max="80" placeholder="z. B. 24"></div>`}<div><label for="wk-l">${v?"Eure Liga":"Wunschliga"}</label><select id="wk-l"><option value="">Bitte wählen</option>${lgOpts("",WF)}</select></div></div>
+<div class="${v?"":"two"}">${v?"":`<div><label for="wk-a">Alter</label><input id="wk-a" type="number" inputmode="numeric" min="18" max="80" placeholder="z. B. 24"></div>`}<div><label for="wk-l">${v?"Eure Liga":"Wunschliga"}</label><select id="wk-l"><option value="">Bitte wählen</option>${lgOpts("",WF)}</select></div></div>
 <p class="er" id="wk-e" role="alert"></p><div class="st-a"><button class="btn pr w" data-a="wkok">Los geht’s</button><button class="btn w" data-a="wkx">Später</button></div>`)}
 const wkMerk=()=>{try{localStorage.setItem(wkKey(),"1")}catch(e){}};
 Object.assign(A,{
@@ -2005,7 +2005,7 @@ Object.assign(A,{
  wkok:()=>{const v=isV(),t=isT(),e=$("wk-e"),o=$("wk-o").value,l=$("wk-l").value,a=v?0:+$("wk-a").value;
   if(!CITY[o]){e.textContent="Wähle deine Stadt aus.";return}
   if(!v&&!t&&!WC){e.textContent="Wähle deine Position aus.";return}
-  if(!v&&!(a>=16&&a<=80)){e.textContent="Trage dein Alter ein (ab 16).";return}
+  if(!v&&!(a>=18&&a<=80)){e.textContent="Trage dein Alter ein (ab 18).";return}
   if(!LG.includes(l)){e.textContent="Wähle eine Liga aus.";return}
   S.city=o;S.mk=WF?"f":"h";P.wish=l;if(v){P.vx.o=o;P.club=P.club||P.name.slice(0,40)}else P.age=Math.round(a);if(WC)P.cat=WC;
   wkMerk();save();renderAll();syncProfile();
