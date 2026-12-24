@@ -955,7 +955,7 @@ ${a.k==="v"?`<div class="wh">${wap(waN(a),a.uid,"gr")}<h3>${esc(a.t)}</h3></div>
 ${ring?`<details class="fold"><summary>Warum ${m.t} % Match?${ic("down")}</summary><div>${m.C.map(c=>`<div class="bar"><span>${esc(c.k)}</span><div><i style="width:${c.max?c.pts/c.max*100:0}%"></i></div><b>${c.unk?"–":c.pts+"/"+c.max}</b></div><p class="hint" style="margin:3px 0 0">${esc(c.txt)}</p>`).join("")}</div></details>`:""}
 ${a.mine||a.sample||!a.uid?"":`<a class="lk" role="button" data-a="rpad" data-v="${esc(a.id)}">${ic("flag")}Gesuch melden</a>`}
 ${isS()&&a.k==="v"&&!cv0&&!a.mine?'<p class="hint">Der Verein bekommt deinen Steckbrief und kann dich einladen.</p>':""}
-<div class="st-a sta2">${a.sample?"":`<button class="btn ${a.mine?"pr w":"sq"}" data-a="shad" data-v="${esc(a.id)}" aria-label="Gesuch teilen">${ic("share")}${a.mine?"Gesuch teilen":""}</button>`}${a.mine?`<button class="btn dg sq" data-a="delad" data-v="${esc(a.id)}" aria-label="Gesuch löschen">${ic("bin")}</button>`:!a.sample&&LOG&&!canWrite(a)?`<p class="lock in">${AC.role==="Verein"?"Vereine schreiben hier nur mit Spielern und Trainern.":"Spieler schreiben hier nur mit Vereinen und Trainern."}</p>`:`<button class="btn pr w" data-a="${isS()&&a.k==="v"&&!cv0?"int":"chatad"}" data-v="${esc(a.id)}">${cv0?"Zum Chat":isS()&&a.k==="v"?"Ich hab Interesse":"Nachricht schreiben"}</button>`}</div>`)}
+<div class="st-a sta2">${a.sample?"":`${a.mine&&GMAX?`<button class="btn pr w" data-a="aded" data-v="${esc(a.id)}">${ic("edit")}Bearbeiten</button>`:""}<button class="btn ${a.mine&&!GMAX?"pr w":"sq"}" data-a="shad" data-v="${esc(a.id)}" aria-label="Gesuch teilen">${ic("share")}${a.mine&&!GMAX?"Gesuch teilen":""}</button>`}${a.mine?`<button class="btn dg sq" data-a="delad" data-v="${esc(a.id)}" aria-label="Gesuch löschen">${ic("bin")}</button>`:!a.sample&&LOG&&!canWrite(a)?`<p class="lock in">${AC.role==="Verein"?"Vereine schreiben hier nur mit Spielern und Trainern.":"Spieler schreiben hier nur mit Vereinen und Trainern."}</p>`:`<button class="btn pr w" data-a="${isS()&&a.k==="v"&&!cv0?"int":"chatad"}" data-v="${esc(a.id)}">${cv0?"Zum Chat":isS()&&a.k==="v"?"Ich hab Interesse":"Nachricht schreiben"}</button>`}</div>`)}
 
 /* ---------- Chat-Liste ---------- */
 function renderInbox(){
@@ -1056,7 +1056,7 @@ async function setUser(s){USR=s&&s.user||null;LOG=!!USR;
   if(p){if(p.name)P.name=p.name;if(CAT.includes(p.playing_position))P.cat=p.playing_position;if(p.age)P.age=p.age;if(LG.includes(p.wish_league))P.wish=p.wish_league;if(p.radius_km)P.rad=p.radius_km;P.ready=p.ready!==false;if(AC.role==="Trainer")P.cat="Trainer";if(p.extra&&typeof p.extra==="object")applyExtra(p.extra)}
   LS_UID=USR.id;save();$("au").hidden=true;try{localStorage.setItem("bbseen","1")}catch(e){}}
  else{AC=null;HAS_EXTRA=false}
- await loadData();adStatus();
+ await loadData();adStatus();if(LOG&&!GMAX)sb.rpc("gesuch_max").then(r=>{if(r&&!r.error&&+r.data>=185)GMAX=Math.min(1000,+r.data)},()=>{});
  agbCheck();openDeep();wkCheck();
  if(LOG){await loadChats();listen()}else{unlisten();CV=[];S.th=null;$("th").hidden=true;SEEN={};renderAll()}}
 
@@ -1136,21 +1136,22 @@ async function shareCard(){const W=1080,H=1350,cv=document.createElement("canvas
  await shareFile(blob,"steckbrief.png",vv?"Unser Verein":"Mein Steckbrief",(vv?vName():"Mein Steckbrief")+" auf der Bolzplatzbörse: "+SITE)}
 
 /* ---------- Sheets ---------- */
-let NFR=0;
+let NFR=0,NAE=0,GMAX=0;
+const nxM=()=>GMAX||185;
 const nxT=()=>NT==="v"?["Eure Nachricht","z. B. Wir sind eine lustige Truppe und trainieren dienstags. Nach dem Spiel gibt es Currywurst."]:["Deine Nachricht","z. B. Ich komme zweimal die Woche zum Training und suche ein Team mit guter Stimmung."];
-document.addEventListener("input",e=>{if(e.target.id==="nx"&&$("nxz"))$("nxz").textContent=e.target.value.length+" / 185"});
+document.addEventListener("input",e=>{if(e.target.id==="nx"&&$("nxz"))$("nxz").textContent=e.target.value.length+" / "+nxM()});
 const nwV=()=>isV()&&P.vx.a?{ve:vName(),pz:P.vx.a}:ADS.find(a=>a.mine&&a.ve)||{};
-function newAdSheet(pre){pre=pre||{};NFR=S.mk==="f"?1:0;const ro=AC&&AC.role;NT=ro==="Verein"?"v":ro==="Trainer"?(pre.k||"v"):"s";NV_={tr:pre.tr||P.days.slice(),vb:pre.vb||P.vibe};
- sheet(`<h3>${ro==="Trainer"?"Neues Gesuch":NT==="v"?"Dein Verein sucht":"Du suchst einen Verein"}</h3><div class="typ" style="grid-template-columns:1fr 1fr"${ro==="Trainer"?"":" hidden"}><button data-a="nt" data-v="v" class="${NT==="v"?"on":""}">Mein Verein sucht</button><button data-a="nt" data-v="s" class="${NT==="s"?"on":""}">Ich suche ein Team</button></div>
+function newAdSheet(pre){pre=pre||{};NAE=pre.id||0;NFR=(NAE?pre.f:S.mk==="f")?1:0;const ro=AC&&AC.role;NT=NAE?pre.k:ro==="Verein"?"v":ro==="Trainer"?(pre.k||"v"):"s";NV_={tr:pre.tr||P.days.slice(),vb:pre.vb||P.vibe};
+ sheet(`<h3>${NAE?"Gesuch bearbeiten":ro==="Trainer"?"Neues Gesuch":NT==="v"?"Dein Verein sucht":"Du suchst einen Verein"}</h3><div class="typ" style="grid-template-columns:1fr 1fr"${ro==="Trainer"&&!NAE?"":" hidden"}><button data-a="nt" data-v="v" class="${NT==="v"?"on":""}">Mein Verein sucht</button><button data-a="nt" data-v="s" class="${NT==="s"?"on":""}">Ich suche ein Team</button></div>
 <label>Bereich</label><div class="typ" style="grid-template-columns:1fr 1fr;margin-top:0"><button type="button" data-a="nfr" data-v="0" class="${NFR?"":"on"}">Herren</button><button type="button" data-a="nfr" data-v="1" class="${NFR?"on":""}">Frauen</button></div>
 <label for="nc">${NT==="v"?"Wen sucht ihr?":"Position"}</label><select id="nc">${pre.c?"":'<option value="">Bitte wählen</option>'}${CAT.map(c=>`<option${pre.c===c?" selected":""}>${c}</option>`).join("")}</select>
-<label for="nx" id="nxl">${nxT()[0]}</label><textarea id="nx" rows="4" maxlength="185" placeholder="${nxT()[1]}">${esc(pre.x||"")}</textarea><p class="hint nxh"><span>Mit eigenen Worten. Sie steht direkt auf der Anzeige.</span><b id="nxz">${String(pre.x||"").length} / 185</b></p>
-<div id="nvb"${NT==="v"?"":" hidden"}>${waFeld()}<label for="nve">Verein</label><input id="nve" maxlength="60" value="${esc((isV()&&vName())||nwV().ve||P.club||"")}" placeholder="z. B. SV Musterstadt 04"><label for="npz">Adresse vom Sportplatz (empfohlen)</label><input id="npz" maxlength="90" value="${esc(nwV().pz||"")}" placeholder="Straße und Hausnummer"><p class="hint">Damit zeigt dein Gesuch den Weg zu euch. Ohne Adresse gibt es keine Route.</p></div>
+<label for="nx" id="nxl">${nxT()[0]}</label><textarea id="nx" rows="4" maxlength="${nxM()}" placeholder="${nxT()[1]}">${esc(pre.x||"")}</textarea><p class="hint nxh"><span>Mit eigenen Worten. Sie steht direkt auf der Anzeige.</span><b id="nxz">${String(pre.x||"").length} / ${nxM()}</b></p>
+<div id="nvb"${NT==="v"?"":" hidden"}>${waFeld()}<label for="nve">Verein</label><input id="nve" maxlength="60" value="${esc(NAE?pre.ve||"":(isV()&&vName())||nwV().ve||P.club||"")}" placeholder="z. B. SV Musterstadt 04"><label for="npz">Adresse vom Sportplatz (empfohlen)</label><input id="npz" maxlength="90" value="${esc(NAE?pre.pz||"":nwV().pz||"")}" placeholder="Straße und Hausnummer"><p class="hint">Damit zeigt dein Gesuch den Weg zu euch. Ohne Adresse gibt es keine Route.</p></div>
 <label for="nt">Titel (optional)</label><input id="nt" maxlength="70" value="${esc(pre.t||"")}" placeholder="Schreiben wir sonst für dich">
-<div class="two"><div><label>Liga</label><select id="nl">${lgOpts(pre.l||P.wish,NFR)}</select></div><div><label>Ort</label><select id="no">${cityOpts(isV()&&P.vx.o||S.city)}</select></div></div>
+<div class="two"><div><label>Liga</label><select id="nl">${lgOpts(pre.l||P.wish,NFR)}</select></div><div><label>Ort</label><select id="no">${cityOpts(NAE?pre.o:isV()&&P.vx.o||S.city)}</select></div></div>
 <details class="fold"><summary>Training und Einstellung<small>optional</small>${ic("down")}</summary><div><label>Trainingstage</label><div class="days" id="n-days">${DAYS.map((d,i)=>`<button type="button" data-a="nday" data-v="${i}" class="${NV_.tr[i]?"on":""}">${d}</button>`).join("")}</div>
 <label>Einstellung</label><input type="range" id="n-vb" min="1" max="5" value="${NV_.vb}"><p id="n-vbl" style="margin:0">${VIBE[NV_.vb]}</p></div></details>
-<div class="st-a"><button class="btn pr w" data-a="pub">Gesuch veröffentlichen</button></div>`)}
+<div class="st-a"><button class="btn pr w" data-a="pub">${NAE?"Änderungen speichern":"Gesuch veröffentlichen"}</button></div>`)}
 /* Ohne eigenen Titel: „SV Musterstadt sucht Torwart“ */
 const WEN={Torwart:["Torwart","Torhüterin"],Abwehr:["Verteidiger","Verteidigerin"],Mittelfeld:["Mittelfeldspieler","Mittelfeldspielerin"],Sturm:["Stürmer","Stürmerin"],Trainer:["Trainer","Trainerin"]};
 const autoT=(c,ve)=>{const w=(WEN[c]||["Verstärkung","Verstärkung"])[NFR?1:0];return NT==="v"?ve.slice(0,70-w.length-7)+" sucht "+w:w+" sucht ein Team"};
@@ -1159,8 +1160,11 @@ async function publishAd(){if(!$("nc").value){toast(NT==="v"?"Wähle aus, wen ih
  const tt=$("nt").value.trim()||autoT($("nc").value,$("nve").value.trim());if(tt.length<5){toast("Der Titel braucht mindestens 5 Zeichen.");$("nt").focus();return}
  const ve=NT==="v"?$("nve").value.trim():"",pz=NT==="v"?$("npz").value.trim():"";if(NT==="v"&&ve.length<3){toast("Trage den Namen des Vereins ein.");$("nve").focus();return}
  const tr=[...document.querySelectorAll("#n-days button")].map(b=>b.classList.contains("on")?1:0),vb=num($("n-vb").value,1,5,3);
- const body=("§"+daysStr(tr)+"|"+vb+(NFR?"|f":"")+"§ "+($("nx").value||"").trim()).slice(0,200);
+ const body=("§"+daysStr(tr)+"|"+vb+(NFR?"|f":"")+"§ "+($("nx").value||"").trim().slice(0,nxM()));
  const row={kind:NT==="s"?"spieler_sucht":"verein_sucht",category:$("nc").value,title:tt.slice(0,70),body,league:$("nl").value,city:$("no").value};
+ if(NAE){const id=NAE,{kind,...neu}=row,b=document.querySelector('#sh [data-a="pub"]');if(b)b.disabled=true;const u=await sb.from("ads").update(NT==="v"?{...neu,verein:ve,platz:pz||null}:neu).eq("id",id).select("id");
+  if(u.error||!u.data||!u.data.length){if(b)b.disabled=false;toast("Die Änderungen konnten nicht gespeichert werden.");return}
+  NAE=0;closeSheet();S.mk=NFR?"f":"h";save();await loadData();toast("Gesuch geändert.");openAd("r"+id);return}
  let r=await sb.from("ads").insert(ve?{...row,verein:ve,platz:pz||null}:row);
  if(r.error&&ve&&/verein|platz|column|permission/i.test(r.error.message||""))r=await sb.from("ads").insert(row);
  if(r.error){toast(/rolle/.test(r.error.message||"")?"Spieler können nur einen Verein suchen, Vereine nur Spieler.":"Das Inserat konnte nicht gespeichert werden.");return}
@@ -1186,6 +1190,7 @@ const A={
  chatad:v=>{const a=allAds().find(x=>String(x.id)===String(v));closeSheet();if(!a)return;
   if(a.sample){sheet('<h3>Beispiel-Inserat</h3><p>Das ist ein Beispiel. Chats gibt es nur zu echten Inseraten von echten Nutzern.</p><div class="acts"><button class="btn pr w" data-a="x">Verstanden</button></div>');return}
   if(a.mine){toast("Das ist dein eigenes Inserat.");return}return startChat(a)},
+ aded:v=>{const a=ADS.find(x=>String(x.id)===String(v)&&x.mine);if(!a)return;const w=(WEN[a.c]||["Verstärkung","Verstärkung"])[a.f?1:0],auto=a.k==="v"?a.t===a.ve.slice(0,70-w.length-7)+" sucht "+w:a.t===w+" sucht ein Team";newAdSheet({id:a.rid,k:a.k,f:a.f,c:a.c,t:auto?"":a.t,x:a.x,l:a.l,o:a.o,ve:a.ve,pz:a.pz,tr:a.tr||[0,0,0,0,0,0,0],vb:a.vb||3})},
  delad:v=>sheet(`<h3>Inserat löschen?</h3><p>Das Inserat verschwindet für alle. Bestehende Chats dazu werden ebenfalls gelöscht.</p><div class="acts"><button class="btn w" data-a="x">Abbrechen</button><button class="btn dg w" data-a="deladok" data-v="${esc(v)}">Löschen</button></div>`),
  deladok:async v=>{const a=ADS.find(x=>String(x.id)===String(v));closeSheet();if(!a||!sb)return;const r=await sb.from("ads").delete().eq("id",a.rid);if(r.error)toast("Das Inserat konnte nicht gelöscht werden.");else{toast("Inserat gelöscht.");await loadData();await loadChats()}},
  new:()=>newAdSheet(),nfr:(v,t)=>{NFR=+v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t));const s=$("nl");s.innerHTML=lgOpts(s.value,NFR)},
@@ -2211,7 +2216,7 @@ function tmZeig(){let e=$("tmb");if(!TM){if(e)e.remove();return}if(!e){e=documen
  e.innerHTML=`<div><b>Testmodus</b><button class="btn sm" data-a="tmaus">Beenden</button></div>${LOG&&AC?`<div class="tmr" role="group" aria-label="Ansicht wählen">${["Spieler","Verein","Trainer"].map(r=>`<button data-a="tmr" data-v="${r}" aria-pressed="${myRole()===r}">${r}</button>`).join("")}</div>`:""}`}
 /* Andere Rolle nur ansehen: Solange sie nicht die eigene ist, wird nichts gespeichert oder verschickt */
 const tFremd=()=>!!(TM&&AC&&AC.echt&&AC.echt!==AC.role);
-["pub","tspub","fsave","foff","rdy","pesave","clubsv","alsave","aldel","deladok","tsweg","tsauf","tsdel","tsan","int","chatad","plchat","share","wkok","send","ptsend","ptok","ptno","qcard","inno","rx"].forEach(k=>{const f0=A[k];if(f0)A[k]=(v,t)=>tFremd()&&!/^t([vtp][01]\d$|-)/.test(String(v))?toast("Das ist nur die Testansicht. Hier wird nichts gespeichert."):f0(v,t)});
+["aded","pub","tspub","fsave","foff","rdy","pesave","clubsv","alsave","aldel","deladok","tsweg","tsauf","tsdel","tsan","int","chatad","plchat","share","wkok","send","ptsend","ptok","ptno","qcard","inno","rx"].forEach(k=>{const f0=A[k];if(f0)A[k]=(v,t)=>tFremd()&&!/^t([vtp][01]\d$|-)/.test(String(v))?toast("Das ist nur die Testansicht. Hier wird nichts gespeichert."):f0(v,t)});
 {const s0=syncProfile;syncProfile=async()=>{if(tFremd())return;return s0()}}
 {const r0=renderAll;renderAll=()=>{r0();tmZeig()}}
 A.tmr=async v=>{if(!AC||!["Spieler","Verein","Trainer"].includes(v)||v===AC.role)return;if(!AC.echt)AC.echt=AC.role;AC.role=v;SU.v=0;SU.t="";SU.l=SU.p=SU.q="";SU.c.clear();await loadData();renderAll();window.scrollTo(0,0)};
@@ -2227,7 +2232,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="44843cf7f550";let VZ=0;
+const VERS="bc63b74fadfa";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
