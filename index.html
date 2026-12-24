@@ -906,7 +906,7 @@ const myCard=()=>({ph:LOG&&USR?avUrl(USR.id,P.av):"",name:P.name||"Dein Name",ca
 
 /* ---------- Entdecken ---------- */
 function renderHero(){const nx=nextEvent(),near=mAds().filter(a=>km(a.o)<=P.rad).length;
- $("hero").innerHTML=`<div class="hero"><div class="hc"><div class="hr${isV()&&P.name.length>8?" lang":""}"><h1>Moin${LOG&&P.name?" "+esc(isV()?P.name:first()):""}</h1>${whBanner()}</div><button class="loc" data-a="loc">${ic("pin")}<span>${near} ${vWord(near)} rund um <b>${esc(S.city)}</b></span></button></div>
+ $("hero").innerHTML=`<div class="hero"><div class="hc"><div class="hr${isV()&&P.name.length>8?" lang":""}"><h1>${LOG&&P.name?"Tach "+esc(isV()?P.name:first()):"Glück auf!"}</h1>${whBanner()}</div><button class="loc" data-a="loc">${ic("pin")}<span>${near} ${vWord(near)} rund um <b>${esc(S.city)}</b></span></button></div>
 ${nx?`<button class="nx" data-a="nxt">${ic("cal")}<div><b>${nx.ts?"Testspiel gegen":"Probetraining bei"} ${esc(nx.c.n)}</b><span>${esc(fmtPT(nx.iso))}</span></div>${ic("go","go")}</button>`:""}</div>`}
 const kindT=a=>a.pl?"Wechselbereit":a.k==="v"?"Verein sucht":a.c==="Trainer"?"Trainer sucht":a.f?"Spielerin sucht":"Spieler sucht";
 const mtCls=n=>n>=80?"mt hi":"mt";
@@ -2024,7 +2024,7 @@ function wkCheck(){if(!LOG||!USR||agbOpen()||!$("shw").hidden||S.th)return;let s
  if(s||!wkLeer()||!(Date.now()-new Date(USR.created_at||0)<12096e5))return;wkSheet()}
 let WF=0,WC="";
 function wkSheet(){const v=isV(),t=isT();WF=S.mk==="f"?1:0;WC="";
- sheet(`<h3>Willkommen${v?"":first()?", "+esc(first()):""}!</h3><p>Noch kurz ${v?"zu eurem Verein":"zu dir"}, dann zeigen wir dir, was passt.</p>
+ sheet(`<h3>Glück auf${v?"":first()?", "+esc(first()):""}!</h3><p>Noch kurz ${v?"zu eurem Verein":"zu dir"}, dann zeigen wir dir, was passt.</p>
 <label>Bereich</label><div class="typ" style="grid-template-columns:1fr 1fr;margin-top:0"><button type="button" data-a="wkf" data-v="0" class="${WF?"":"on"}">Herren</button><button type="button" data-a="wkf" data-v="1" class="${WF?"on":""}">Frauen</button></div>
 <label for="wk-o">${v?"Wo spielt ihr?":"Wo wohnst du?"}</label><select id="wk-o"><option value="">Bitte wählen</option>${cityOpts("")}</select>
 ${v||t?"":`<label>Deine Position</label><div class="fps wkp">${CAT.slice(0,4).map(c=>`<button type="button" class="chip" data-a="wkc" data-v="${c}" aria-pressed="false">${c}</button>`).join("")}</div>`}
