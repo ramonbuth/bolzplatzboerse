@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-808CsKwPBJEy5VvSWH3hZMv4RbnAqXaCxK3fPv2Pca0='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-MWQF83aVvZ5nMH+be1eabF0OWLMZKrVkkqOSrcOPmwk='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1550,7 +1550,8 @@ const PH=(k,t)=>ANB[k]?esc(ANB[k]):`<mark>[${t}]</mark>`;
 const A_N=PH("name","Vor- und Nachname"),A_S=PH("strasse","Straße und Hausnummer"),A_O=PH("ort","PLZ und Ort"),A_M=PH("mail","E-Mail-Adresse"),A_R=PH("region","Serverstandort");
 const LGL=t=>(ANB.name&&ANB.strasse&&ANB.ort&&ANB.mail?"":'<p class="lgn">Vorläufige Fassung. Die markierten Angaben werden noch ergänzt.</p>')+t+'<p class="hint" style="margin-top:20px">Stand: Dezember 2026</p>';
 const LEGAL={
- imp:["Impressum",LGL(`<h4>Anbieter</h4><p>${A_N}<br>${A_S}<br>${A_O}</p><h4>Kontakt</h4><p>E-Mail: ${A_M}</p><h4>Inhaltlich verantwortlich</h4><p>${A_N}, Anschrift wie oben</p>
+ imp:["Impressum",LGL(`<h4>Anbieter</h4><p>${A_N}<br>${A_S}<br>${A_O}</p><h4>Kontakt</h4><p>E-Mail: ${A_M}</p><h4>Zentrale Kontaktstelle</h4><p>Für Nutzer und Behörden (Art. 11 und 12 der EU-Verordnung über digitale Dienste, DSA): ${A_M}. Du kannst uns auf Deutsch oder Englisch schreiben. Deine Nachricht liest ein Mensch.</p>
+<h4>Inhaltlich verantwortlich</h4><p>${A_N}, Anschrift wie oben</p>
 <h4>Über dieses Angebot</h4><p>Die Bolzplatzbörse wird von einer Privatperson betrieben. Dahinter steht kein Unternehmen. Das Angebot ist kostenlos und enthält keine Werbung.</p>
 <h4>Inhalte der Nutzer</h4><p>Gesuche, Profile, Testspiele, Vereinsseiten, Bewertungen und Nachrichten stammen von den Nutzern. Rechtswidrige Inhalte kannst du in der App über „Melden“ oder per E-Mail anzeigen. Wir prüfen Hinweise und entfernen rechtswidrige Inhalte.</p>
 <h4>Links</h4><p>Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich.</p>
@@ -2357,7 +2358,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="4b9538f192bd";let VZ=0;
+const VERS="4e8f4beaff7d";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
