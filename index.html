@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-808CsKwPBJEy5VvSWH3hZMv4RbnAqXaCxK3fPv2Pca0='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -772,6 +773,8 @@ body:has(#v2:not([hidden])) main{margin:0}
 @media (min-width:900px) and (min-height:560px){#v1.view{max-width:760px;margin-left:auto;margin-right:auto}}
 </style>
 <script>
+/* Schutz: Die echte App läuft nie versteckt in einer fremden Seite. */
+if(self!==top&&/(^|\.)xn--bolzplatzbrse-rmb\.de$|\.github\.io$/.test(location.hostname)){document.documentElement.style.setProperty("display","none","important");try{top.location.href=location.origin+location.pathname}catch(e){}throw new Error("Rahmen gesperrt")}
 /* Handys mit eingeschalteter "Desktopwebsite" melden eine viel zu breite Seite. Dann Handy-Ansicht erzwingen. */
 (()=>{const f=()=>{const e=document.documentElement,g=document.getElementById("gross"),w=screen.width,z=w?window.innerWidth/w:1,an=navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=600&&window.innerWidth>=700&&z>1.3;
 e.classList.toggle("hd",an);g.media=an?"not all":"all";e.style.zoom=an?z:"";e.style.setProperty("--z",an?z:1)};let l=0;f();addEventListener("resize",()=>{if(innerWidth!==l){l=innerWidth;f()}})})();
@@ -1068,7 +1071,7 @@ try{const s=JSON.parse(localStorage.getItem("bb4")||"null");LS_UID=s&&s.uid||nul
 const BASE=location.origin+location.pathname;
 function amsg(e){const m=String(e&&e.message||"");
  if(PRIV&&/database error|einladungscode/i.test(m))return"Der Einladungscode stimmt nicht.";
- if(/already registered|already been registered/i.test(m))return"Diese E-Mail ist schon registriert. Melde dich an.";
+ if(/already registered|already been registered/i.test(m))return"Das hat nicht geklappt. Melde dich an oder nutze „Passwort vergessen“.";
  if(/invalid login/i.test(m))return"E-Mail oder Passwort stimmt nicht.";
  if(/not confirmed/i.test(m))return"Bitte bestätige zuerst den Link in deiner E-Mail.";
  if(/rate limit|too many|not authorized/i.test(m))return"Gerade können keine Mails verschickt werden. Bitte versuche es später erneut.";
@@ -1090,7 +1093,7 @@ ${up?`<label>Wer bist du?</label><div class="rol" role="group">${[["Spieler","Ic
 <label for="ap">Passwort</label><div class="pwz"><input id="ap" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="mind. 8 Zeichen"><button type="button" data-a="pwz" aria-label="Passwort anzeigen">Zeigen</button></div>
 ${up?''+(PRIV?'<label for="ac">Einladungscode</label><input id="ac" autocomplete="off" autocapitalize="characters" maxlength="30" placeholder="Hast du von uns bekommen"><p class="hint">Die App ist noch im privaten Test. Ohne Code kannst du dich auf die <a class="lk" role="button" tabindex="0" data-a="wl">Warteliste</a> setzen.</p>':"")+'<label class="ck" style="margin-top:18px"><input type="checkbox" id="at"><span>Ich bin mindestens 18 Jahre alt und akzeptiere die <a class="lk" role="button" data-a="lg" data-v="agb">AGB</a>.</span></label><p class="hint">Wie wir mit deinen Daten umgehen, steht im <a class="lk" role="button" data-a="lg" data-v="ds">Datenschutz</a>.</p>':'<a class="lk" role="button" data-a="afg">Passwort vergessen?</a>'}
 <p class="er" id="aer" role="alert"></p><button class="btn pr w" data-a="ago">${up?"Konto erstellen":"Anmelden"}</button>${up?"":`<div class="od"><span>oder</span></div>${gCan()?gBtn():""}<button class="btn w cdb" data-a="cgo">${ic("mail")}Code per E-Mail schicken</button>`}${PRIV&&!up?'<p class="prv">Noch im privaten Test, nur mit Einladung.</p>':""}${PRIV?"":'<button class="btn w" data-a="agu">Als Gast umschauen</button>'}${wlLink()}${legalLinks()}`}
-function auMail(em){$("aub").innerHTML=`<h2 class="cdh">Fast geschafft!</h2><p class="cdp">Wir haben eine E-Mail an <b>${esc(em)}</b> geschickt.</p><ol class="ams"><li>Öffne die E-Mail und tippe auf den Link. Schau auch im Spam-Ordner nach.</li><li>Komm hierher zurück und melde dich an.</li></ol><button class="btn pr w" data-a="aut" data-v="in">Zur Anmeldung</button>${legalLinks()}`;$("au").scrollTop=0}
+function auMail(em){$("aub").innerHTML=`<h2 class="cdh">Fast geschafft!</h2><p class="cdp">Schau in dein Postfach: <b>${esc(em)}</b></p><ol class="ams"><li>Öffne die E-Mail und tippe auf den Link. Schau auch im Spam-Ordner nach.</li><li>Komm hierher zurück und melde dich an.</li></ol><p class="hint">Keine E-Mail bekommen? Vielleicht hast du schon ein Konto. Dann melde dich einfach an oder tippe dort auf „Passwort vergessen?“.</p><button class="btn pr w" data-a="aut" data-v="in">Zur Anmeldung</button>${legalLinks()}`;$("au").scrollTop=0}
 function showAu(m,mode){AM=mode||AM;$("aum").textContent=m||"Der Transfermarkt für Amateure im Ruhrgebiet.";au();$("au").hidden=false;gCheck()}
 
 /* ---------- Daten ---------- */
@@ -1291,6 +1294,8 @@ const A={
   try{if(AM==="up"){const nm=$("an").value.trim();if(!["Spieler","Verein","Trainer"].includes($("ar").value)){er.textContent="Wähle oben aus, wer du bist.";return}if(!nm){er.textContent=$("ar").value==="Verein"?"Bitte gib den Namen des Vereins ein.":"Bitte gib deinen Namen ein.";return}if(!$("at").checked){er.textContent="Bitte bestätige dein Alter (mind. 18) und akzeptiere die Bedingungen.";return}
     if(PRIV&&!$("ac").value.trim()){er.textContent="Bitte gib deinen Einladungscode ein.";return}
     const r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm.slice(0,60),role:$("ar").value,agb:AGBV,...(PRIV?{code:$("ac").value.trim().toUpperCase()}:{})},emailRedirectTo:BASE}});
+    /* Ob es das Konto schon gibt, wird nicht verraten: gleiche Seite wie bei neuen Konten */
+    if(r.error&&/already registered|already been registered/i.test(r.error.message+" ")){AM="in";auMail(em);return}
     if(r.error){er.textContent=amsg(r.error);return}
     if(!r.data.session){AM="in";auMail(em);return}
     await setUser(r.data.session)}
@@ -2352,7 +2357,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="96fff43b09a5";let VZ=0;
+const VERS="4b9538f192bd";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
