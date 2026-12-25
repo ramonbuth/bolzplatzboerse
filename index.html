@@ -713,6 +713,19 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 @media (min-width:900px) and (min-height:560px){.nvg,.nvs{display:none!important}}
 @media (prefers-reduced-motion:reduce){#nv .nvs [class^=g],#nv .ind,#nv button:not(.fab) svg{transition:none!important}}
 #nv .nvs .g3{filter:blur(3px)}#nv .nvs .g2{filter:blur(1px)}
+/* ===== Code-Seite ===== */
+.otk{display:flex;align-items:center;gap:15px}.otk p{min-width:0;color:var(--soft);font-size:15px;line-height:1.4;overflow-wrap:anywhere}.otk b{color:#fff;font-weight:650}
+.otm{position:relative;flex:none;width:60px;height:60px;display:grid;place-items:center;color:#ffb070}.otm>.ic{width:25px;height:25px}.otm>svg:not(.ic){position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:#ffffff1f;stroke-width:3}.otm #otr{stroke:#ff8a2b;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 4px #ff6a1a)}
+.auth .otl{margin-top:20px}.otp{position:relative;height:66px}.otb{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:min(8px,1.800vw);height:100%}
+.auth .otp input{position:absolute;inset:0;height:100%;padding:0;border:0!important;background:none!important;box-shadow:none!important;color:transparent!important;-webkit-text-fill-color:transparent;caret-color:transparent;font-size:16px;letter-spacing:0;opacity:.01}
+.otb i{display:grid;place-items:center;border-radius:13px;font-style:normal;font-size:clamp(20px,7.500vw,29px);font-weight:800;color:#fff;background:linear-gradient(#ffffff17,#ffffff09);border:1.5px solid #ffffff2b;transition:transform .45s cubic-bezier(.5,.05,.2,1),background .25s,border-color .25s,border-radius .45s,opacity .3s,box-shadow .25s}
+.otb i.voll{background:linear-gradient(150deg,#d42e0c,#ff8a2b);border-color:#ffc48a;box-shadow:0 0 20px -5px #ff6a1a}.otb i.neu{animation:otn .38s cubic-bezier(.3,1.6,.5,1)}@keyframes otn{from{transform:scale(.72);background:#ffe2a6;box-shadow:0 0 34px 4px #ff9a3c}}
+.otb i.da{border-color:#ff8a2b;box-shadow:0 0 0 3px rgba(255,106,26,.26)}.otb i.da::after{content:"";width:2px;height:26px;border-radius:2px;background:#ffb070;animation:otc 1s steps(1) infinite}@keyframes otc{50%{opacity:0}}
+.otp.prueft i{transform:translateX(calc(var(--m)*(100% + min(8px,1.800vw)))) scale(1.12) rotate(calc(var(--m)*11deg));border-radius:18px;color:transparent;border-color:transparent;background:linear-gradient(150deg,#d42e0c,#ffb347);animation:otg .7s ease-in-out infinite alternate}@keyframes otg{to{box-shadow:0 0 44px 6px #ff7a22;filter:brightness(1.25)}}
+.otp.falsch{animation:otf .45s}@keyframes otf{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}.otp.falsch i.voll{background:#5b1420;border-color:#ff8f9f;box-shadow:none}
+.auth.code .er{min-height:22px;margin-top:10px}.btn.pr.heiss:not(:disabled){box-shadow:0 0 0 2px #ffc48a,0 8px 30px -4px #ff6a1a}.auth.code #cneu:disabled{color:var(--mute);opacity:1}
+@media (prefers-reduced-motion:reduce){.otb i,.otp.falsch,.otb i.da::after{animation:none!important;transition:none!important}}
+.otp.prueft+.er{visibility:hidden}@keyframes otg{to{box-shadow:0 0 30px 2px #ff7a22;filter:brightness(1.25)}}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -2253,6 +2266,32 @@ function nvGlut(x){if(!nvForm())return;const nv=$("nv"),p=nv.querySelector(".g1"
 if(window.ResizeObserver)new ResizeObserver(()=>nav()).observe($("nv"));else addEventListener("resize",()=>nav());
 
 
+/* ===== Code-Seite: Kästchen, die beim Tippen aufglühen. Darüber liegt ein einziges echtes Eingabefeld, damit Einfügen und Autofill klappen. ===== */
+const OTP={min:6,max:10,n:0,war:""};/* n: bekannte Länge des Codes, wird nach dem ersten Erfolg gemerkt */
+try{const n=+localStorage.getItem("bbotp");if(n>=6&&n<=10)OTP.n=n}catch(e){}
+auCode=m=>{let f0=$("au").classList;f0.add("up","code");auA="code";OTP.war="";$("auh").textContent="Post für dich!";$("aum").textContent="Schau in dein E-Mail-Postfach.";
+ $("aub").innerHTML=`<div class="otk"><span class="otm">${ic("mail")}<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle id="otr" cx="30" cy="30" r="27" pathLength="100"/></svg></span><p>Falls es ein Konto gibt, kommt der Code an <b>${esc(CM)}</b>. Schau auch im Spam-Ordner nach.</p></div>
+<label for="aq" class="otl">Dein Code</label><div class="otp" id="otp"><div class="otb" id="otb" aria-hidden="true"></div><input id="aq" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="24" enterkeyhint="go" spellcheck="false"></div>
+<p class="er${m?" ok-t":""}" id="aer" role="alert">${esc(m||"")}</p>
+<button class="btn pr w" data-a="cok" id="cok">Anmelden</button><button class="btn w" data-a="cneu" id="cneu">Neuen Code senden</button><button class="btn w" data-a="aut" data-v="in">Zurück zur Anmeldung</button>${legalLinks()}`;
+ $("au").scrollTop=0;otBau("");cUhr()};
+cUhr=()=>{clearTimeout(CU);const b=$("cneu");if(!b)return;const r=Math.max(0,Math.ceil((CT-Date.now())/1000));b.disabled=r>0;b.textContent=r>0?"Neuer Code in 0:"+pad(Math.min(59,r)):"Neuen Code senden";const o=$("otr");if(o)o.style.strokeDashoffset=String(100-r/60*100);if(r>0)CU=setTimeout(cUhr,1000)};
+function otBau(v){const b=$("otb");if(!b)return;const n=OTP.n||Math.min(OTP.max,Math.max(OTP.min,v.length)),alt=OTP.war,fo=document.activeElement===$("aq");b.style.setProperty("--n",n);
+ b.innerHTML=Array.from({length:n},(_,i)=>`<i class="${v[i]?"voll":""}${v[i]&&v[i]!==alt[i]?" neu":""}${fo&&i===Math.min(v.length,n-1)&&v.length<n?" da":""}" style="--i:${i};--m:${((n-1)/2-i).toFixed(1)}">${v[i]||""}</i>`).join("");OTP.war=v;const c=$("cok");if(c)c.classList.toggle("heiss",v.length>=(OTP.n||OTP.min))}
+document.addEventListener("input",e=>{const t=e.target;if(t.id!=="aq")return;const alt=OTP.war,v=t.value.replace(/\D/g,"").slice(0,OTP.n||OTP.max);t.value=v;if($("aer").textContent){$("aer").textContent="";$("aer").className="er"}otBau(v);
+ /* Von selbst anmelden: bei bekannter Länge nach der letzten Ziffer, sonst wenn der ganze Code eingefügt wurde */
+ if(!$("cok").disabled&&((OTP.n&&v.length===OTP.n)||(v.length>=OTP.min&&v.length-alt.length>=OTP.min-1)))$("cok").click()});
+for(const k of["focusin","focusout"])document.addEventListener(k,e=>{if(e.target.id==="aq")setTimeout(()=>{if($("aq")&&!$("cok").disabled)otBau($("aq").value)},0)});
+/* Der Zeiger bleibt immer hinter der letzten Ziffer */
+document.addEventListener("selectionchange",()=>{const q=$("aq");if(q&&document.activeElement===q&&q.selectionStart!==q.value.length&&q.selectionStart===q.selectionEnd)q.setSelectionRange(q.value.length,q.value.length)});
+{const c0=A.cok;A.cok=async(v,t)=>{if(t.disabled)return;const q=$("aq"),code=q.value.replace(/\D/g,"");if(code.length<OTP.min)return c0(v,t);
+  const o=$("otp"),t0=Date.now();o.classList.remove("falsch");o.classList.add("prueft");q.readOnly=true;t.textContent="Wird geprüft …";
+  await c0(v,t);if(LOG){try{localStorage.setItem("bbotp",code.length);OTP.n=code.length}catch(e){}return}
+  if(!$("otp"))return;t.disabled=true;await new Promise(r=>setTimeout(r,Math.max(0,700-(Date.now()-t0))));if($("otp")!==o)return;t.disabled=false;t.textContent="Anmelden";q.readOnly=false;o.classList.remove("prueft");o.classList.add("falsch");
+  if(/stimmt nicht/.test($("aer").textContent)){if(OTP.n){OTP.n=0;try{localStorage.removeItem("bbotp")}catch(e){}}setTimeout(()=>{if($("otp")===o&&!o.classList.contains("prueft")){q.value="";otBau("");q.focus()}},650)}}}
+{const a0=au;au=()=>{const c=$("au").classList.contains("code");$("au").classList.remove("code");if(c)$("aum").textContent="Der Transfermarkt für Amateure im Ruhrgebiet.";a0()}}
+
+
 /* ===== Testmodus: erfundene Einträge, nur auf diesem Gerät. Nichts davon liegt in der Datenbank. ===== */
 let T_A=[],T_P=[],T_C=[];const T_W=new Map();
 try{const m=/[?&]test=([01])(&|$)/.exec(location.search);if(m){localStorage.setItem("bbtest",m[1]);history.replaceState(null,"",location.pathname+location.hash)}TM=localStorage.getItem("bbtest")==="1"}catch(e){}
@@ -2299,7 +2338,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="8e786bcd8306";let VZ=0;
+const VERS="bd589f23b960";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
