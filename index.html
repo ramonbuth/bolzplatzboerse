@@ -698,6 +698,21 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 @media (max-height:640px){.auth{--hh:290px}.auth.up{--hh:240px}}
 @media (prefers-reduced-motion:reduce){.lwe path,.lfu i,.auth .box>*,.lwe.schub,.auth .btn.pr:disabled{animation:none!important}.lh,.auth .lg{transition:none}}
 .gzug .w2{fill:#d42e0c}
+/* ===== Menüleiste ===== */
+@media (max-width:899.98px),(max-height:559.98px){
+#nv{height:70px;border-radius:26px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;grid-template-columns:1fr 1fr 96px 1fr 1fr;filter:drop-shadow(0 12px 22px rgba(0,0,0,.75))}
+.nvg{position:absolute;inset:0;background:linear-gradient(rgba(66,44,34,.93),rgba(20,15,13,.96));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#nv .nvs{position:absolute;left:0;top:0;fill:none;overflow:visible;pointer-events:none;z-index:1}.nvs .r{stroke:url(#nvl);stroke-width:1.2}
+#nv .nvs [class^=g]{transition:stroke-dashoffset .6s cubic-bezier(.45,.05,.2,1);stroke-linecap:round}.nvs .g1{stroke:#ffe2b8;stroke-width:3}.nvs .g2{stroke:#ff8a2b;stroke-width:5;opacity:.75}.nvs .g3{stroke:#ff5a1a;stroke-width:11;opacity:.28}
+#nv .ind{width:84px;height:66px;top:2px;transform:translateX(calc(var(--x,40px) - 42px));transition:transform .6s cubic-bezier(.45,.05,.2,1);background:linear-gradient(rgba(255,150,70,.62),rgba(255,100,30,.2) 55%,transparent 92%);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}#nv .ind::after{display:none}
+#nv button{z-index:2;color:#cbbcb2}#nv button em{font-size:12px}#nv button:not(.fab) svg{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+#nv button[aria-current=page]{color:#fff}#nv button[aria-current=page] svg{transform:translateY(-1px) scale(1.12);filter:drop-shadow(0 0 7px #ff8a2b)}
+#nv .fab{width:62px;height:62px;margin:-54px auto 0;align-self:center;background:none;box-shadow:0 0 26px -2px rgba(255,106,26,.85)}#nv .fab svg.bl{width:62px;height:62px}
+#nv .nb{box-shadow:0 0 0 2px #2c1f19;z-index:3}
+}
+@media (min-width:900px) and (min-height:560px){.nvg,.nvs{display:none!important}}
+@media (prefers-reduced-motion:reduce){#nv .nvs [class^=g],#nv .ind,#nv button:not(.fab) svg{transition:none!important}}
+#nv .nvs .g3{filter:blur(3px)}#nv .nvs .g2{filter:blur(1px)}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -2224,6 +2239,20 @@ let auA="";
 function glutZug(){if($("au").hidden||document.hidden||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const e=document.createElement("div");e.className="gzug";e.setAttribute("aria-hidden","true");const w=$("au").querySelector(".lwe").outerHTML.replace(/lw([12])/g,"lz$1").replace(/schub/g,"");e.innerHTML=w+`<div><img src="${LOGO}" alt=""><b>Glück auf!</b></div>`;document.body.append(e);setTimeout(()=>e.remove(),1500)}
 
 
+/* ===== Menüleiste aus Glas mit Mulde für den Ball. Die Glut läuft an der Kante zum aktiven Punkt, darunter leuchtet die Grubenlampe. ===== */
+let NVW=0,NVX=-1;
+function nvForm(){const nv=$("nv"),w=Math.round(nv.clientWidth),h=Math.round(nv.clientHeight);if(!w||h>120)return false;
+ let s=nv.querySelector(".nvs");if(s&&NVW===w+"x"+h)return true;NVW=w+"x"+h;NVX=-1;
+ const c=w/2,r=26,oben=`M0 ${r}Q0 0 ${r} 0H${c-58}C${c-36} 0 ${c-40} 40 ${c} 42C${c+40} 40 ${c+36} 0 ${c+58} 0H${w-r}Q${w} 0 ${w} ${r}`,rund=`${oben}V${h-r}Q${w} ${h} ${w-r} ${h}H${r}Q0 ${h} 0 ${h-r}Z`;
+ if(!s){nv.insertAdjacentHTML("afterbegin",'<div class="nvg"></div><svg class="nvs" aria-hidden="true"><defs><linearGradient id="nvl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe0c8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe0c8" stop-opacity=".1"/></linearGradient></defs><path class="r"/><path class="g3"/><path class="g2"/><path class="g1"/></svg>');s=nv.querySelector(".nvs")}
+ s.setAttribute("viewBox",`0 0 ${w} ${h}`);s.style.width=w+"px";s.style.height=h+"px";s.querySelector(".r").setAttribute("d",rund);["g1","g2","g3"].forEach(k=>s.querySelector("."+k).setAttribute("d",oben));nv.querySelector(".nvg").style.clipPath=`path("${rund}")`;return true}
+/* Stelle auf der Kante über dem aktiven Punkt suchen */
+function nvGlut(x){if(!nvForm())return;const nv=$("nv"),p=nv.querySelector(".g1"),n=p.getTotalLength();let a=0,b=n;for(let i=0;i<14;i++){const m=(a+b)/2;if(p.getPointAtLength(m).x<x)a=m;else b=m}
+ const erst=NVX<0;NVX=a;[["g1",26],["g2",46],["g3",64]].forEach(([k,l])=>{const e=nv.querySelector("."+k);if(erst)e.style.transition="none";e.style.strokeDasharray=`${l} ${Math.ceil(n+100)}`;e.style.strokeDashoffset=String(-(a-l/2));if(erst){void e.getBoundingClientRect();e.style.transition=""}})}
+{const n0=nav;nav=()=>{n0();const b=$("nv").querySelector('[aria-current="page"]');if(b&&$("nv").querySelector(".ind"))nvGlut(b.offsetLeft+b.offsetWidth/2)}}
+if(window.ResizeObserver)new ResizeObserver(()=>nav()).observe($("nv"));else addEventListener("resize",()=>nav());
+
+
 /* ===== Testmodus: erfundene Einträge, nur auf diesem Gerät. Nichts davon liegt in der Datenbank. ===== */
 let T_A=[],T_P=[],T_C=[];const T_W=new Map();
 try{const m=/[?&]test=([01])(&|$)/.exec(location.search);if(m){localStorage.setItem("bbtest",m[1]);history.replaceState(null,"",location.pathname+location.hash)}TM=localStorage.getItem("bbtest")==="1"}catch(e){}
@@ -2270,7 +2299,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="554361c1dde0";let VZ=0;
+const VERS="8e786bcd8306";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
