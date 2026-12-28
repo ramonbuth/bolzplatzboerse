@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-Hr0jjz7fPLN9OmTFEMxxew07CxuKZn5yvayIOlrGWQA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-4H8OEjh3Chi2TKJlCI6M0+aUy+N+HYynhqwSLKCcM6o='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -832,6 +832,7 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 .pfk{overflow:visible}.pfk span{display:none}.pfk.mb>svg{display:none}.pfk.mb span{display:block}.pfk .av,.pfk .wa{width:36px;height:36px;font-size:13px}.pfk[aria-current=page]{box-shadow:0 0 0 2px #ff8a2b,0 0 16px rgba(255,120,40,.6)}
 @media (max-width:899.98px),(max-height:559.98px){#nv button[data-v="3"]{display:none}#nv.ohne .ind,#nv.ohne .nvs [class^=g]{opacity:0}}
 .ptx{display:block;min-height:44px;margin-top:6px;padding:0 2px;font-size:15px;font-weight:650;color:#ffb08a;text-decoration:underline;text-underline-offset:3px}
+#nv button.heut::after{content:"";position:absolute;top:12px;left:calc(50% + 9px);width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 0 2px #2c1f19,0 0 9px #34d399}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -1101,7 +1102,7 @@ const myCard=()=>({ph:LOG&&USR?avUrl(USR.id,P.av):"",name:P.name||"Dein Name",ca
 /* ---------- Entdecken ---------- */
 function renderHero(){const nx=nextEvent(),near=mAds().filter(a=>km(a.o)<=P.rad).length;
  $("hero").innerHTML=`<div class="hero"><div class="hc"><div class="hr${isV()&&P.name.length>8?" lang":""}"><h1>${LOG&&P.name?"Tach "+esc(isV()?P.name:first()):"Glück auf!"}</h1>${whBanner()}</div><button class="loc" data-a="loc">${ic("pin")}<span>${near} ${vWord(near)} rund um <b>${esc(S.city)}</b></span></button></div>
-${nx?`<button class="nx" data-a="nxt">${ic("cal")}<div><b>${nx.ts?"Testspiel gegen":"Probetraining bei"} ${esc(nx.c.n)}</b><span>${esc(fmtPT(nx.iso))}</span></div>${ic("go","go")}</button>`:""}${frKarten()}${vwKarte()}</div>`}
+${frKarten()}${vwKarte()}</div>`}
 const kindT=a=>a.pl?"Wechselbereit":a.k==="v"?"Verein sucht":a.c==="Trainer"?"Trainer sucht":a.f?"Spielerin sucht":"Spieler sucht";
 const mtCls=n=>n>=80?"mt hi":"mt";
 function adCard(a,noL){const m=matchOf(a),ring=isS()||isT()&&a.k==="v",fv=S.fav.includes(a.id);
@@ -2552,7 +2553,7 @@ async function tmAbsageOk(){const X=TMX;if(!X||X.l)return;const c=CV.find(x=>Str
 {const auf=v=>{const i=v.lastIndexOf("|"),id=v.slice(0,i);go(2);openThread(id);return v.slice(i+1)};
  Object.assign(A,{tmx:v=>{const i=v.lastIndexOf("|");tmAbsage(v.slice(0,i),v.slice(i+1))},tmw0:v=>{const c=curCV();if(c)tmAbsage(c.id,v)},tmxx:()=>tmAbsageOk(),tmc:v=>{go(2);openThread(v)},tmja:v=>A.ptok(auf(v)),tmno:v=>A.ptno(auf(v)),tmics:v=>{const i=v.lastIndexOf("|");S.th=v.slice(0,i);A.ics(v.slice(i+1))},tmn:()=>tmWahl(),tmw:v=>{closeSheet();go(2);openThread(v);A.qpt()}});
  const r0=renderInbox;renderInbox=()=>{r0();renderTermine()};
- const n0=nav;nav=()=>{n0();const nv=$("nv"),b=nv.querySelector('button[data-v="4"]'),n=tmOffen();if(b){let x=b.querySelector(".nb");if(n){if(!x){x=document.createElement("span");x.className="nb";b.appendChild(x)}x.textContent=n}else if(x)x.remove()}
+ const n0=nav;nav=()=>{n0();const nv=$("nv"),b=nv.querySelector('button[data-v="4"]'),n=tmOffen();if(b){let x=b.querySelector(".nb");if(n){if(!x){x=document.createElement("span");x.className="nb";b.appendChild(x)}x.textContent=n}else if(x)x.remove();b.classList.toggle("heut",!n&&termine().some(q=>q.art==="fest"&&new Date(q.t).toDateString()===new Date().toDateString()))}
   const pf=$("pfk"),an=S.view===3;nv.classList.toggle("ohne",an);pf.setAttribute("aria-current",an?"page":"false");
   const bild=LOG?isV()?P.wa&&USR?wap(P.name,USR.id,""):"":P.av&&USR?av(P.name||"?","",avUrl(USR.id,P.av)):"":"";if(pf.dataset.b!==bild){pf.dataset.b=bild;pf.querySelector("span").innerHTML=bild;pf.classList.toggle("mb",!!bild)}
   $("pfb").hidden=!(ADM&&ADM.offen)}}
@@ -2604,7 +2605,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="d90d56cc361e";let VZ=0;
+const VERS="297a2e39b24b";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
