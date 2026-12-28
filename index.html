@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-/TBnhnRmZ18LL9rVNDovaXB7Ha+bbUuccxoSJEAhaO4='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-JZ6XjnsPIZIXiPYFWH/8oBP13YYZN0/OGbMpIAm3Sj4='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -839,9 +839,6 @@ body::before{display:none}
 .bc[class]{background:linear-gradient(#221c19,#191412)!important;border:1px solid rgba(255,226,208,.16);box-shadow:none}
 @media (max-width:350px){.hero .hr h1{font-size:19px}.ad.ka.haupt h4{font-size:25px!important}}
 /* ===== App holen ===== */
-.ink{position:relative;display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 44px 14px 14px;border-radius:14px;border:1px solid rgba(255,226,208,.16);background:linear-gradient(#221c19,#191412)}
-.ink img{width:58px;height:58px;border-radius:15px;flex:none}.ink .g{flex:1;min-width:0}.ink b{display:block;font-size:17px;font-weight:750;line-height:1.25}.ink .g>span{display:block;color:var(--mute);font-size:14px;margin:2px 0 9px}
-.inx{position:absolute;right:0;top:0;width:46px;height:46px;display:grid;place-items:center;color:var(--mute)}.inx .ic{width:18px;height:18px}
 .ins{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}.ins li{display:flex;gap:13px;align-items:center;font-size:16px;line-height:1.4}.ins i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center;font-style:normal;font-weight:800}
 .pfk .wa img{width:34px;height:34px;border-radius:50%}
 .empty .btn{display:flex;width:fit-content;max-width:100%}
@@ -2597,22 +2594,16 @@ let INP=null;const INU=navigator.userAgent||"",
  inAnd=/Android/.test(INU),
  inSoc=/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(INU),
  inDa=()=>{try{return inApp()||navigator.standalone===true||!!(window.matchMedia&&matchMedia("(display-mode:standalone)").matches)}catch(e){return false}},
- inGeht=()=>!inDa()&&(!!INP||inIos||inAnd),
- inZu=()=>{try{return localStorage.getItem("bbinst")==="1"}catch(e){return false}},
- inMerk=()=>{try{localStorage.setItem("bbinst","1")}catch(e){}};
-function inKarte(){let d=$("inst");if(!d){d=document.createElement("div");d.id="inst";$("bn").before(d)}
- d.innerHTML=LOG&&inGeht()&&!inZu()?`<div class="ink"><img src="icon-192.png?v=3" alt=""><div class="g"><b>App aufs Handy holen</b><span>Kostenlos und klein</span><button class="btn pr sm" data-a="inst">App holen</button></div><button class="inx" data-a="instx" aria-label="Hinweis schließen">${ic("x")}</button></div>`:""}
+ inGeht=()=>!inDa()&&(!!INP||inIos||inAnd);
 function inWeg(){const s=(n,t)=>`<li><i>${n}</i><span>${t}</span></li>`;
- const L=inSoc?[inIos?"Tippe oben oder unten auf die drei Punkte":"Tippe oben rechts auf die drei Punkte",`Wähle <b>${inIos?"In Safari öffnen":"Im Browser öffnen"}</b>`,"Tippe dort noch einmal auf <b>App holen</b>"]:
+ const L=inSoc?[inIos?"Tippe oben oder unten auf die drei Punkte":"Tippe oben rechts auf die drei Punkte",`Wähle <b>${inIos?"In Safari öffnen":"Im Browser öffnen"}</b>`,"Tippe dort unter <b>Profil, Konto</b> noch einmal auf <b>App aufs Handy holen</b>"]:
   inIos?["Öffne die Seite in <b>Safari</b>","Tippe auf <b>Teilen</b>, das Viereck mit dem Pfeil nach oben","Wähle <b>Zum Home-Bildschirm</b> und dann <b>Hinzufügen</b>"]:
   ["Tippe im Browser auf das <b>Menü</b>, meist drei Punkte oben rechts","Wähle <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>","Bestätige, fertig"];
  sheet(`<h3>App aufs Handy holen</h3><p>${inSoc?"Hier im Browser von Instagram oder TikTok geht das leider nicht. So klappt es:":"Danach liegt die Bolzplatzbörse wie jede andere App auf deinem Handy."}</p><ol class="ins">${L.map((t,i)=>s(i+1,t)).join("")}</ol>${inIos&&!inSoc?'<p class="hint">Beim ersten Öffnen meldest du dich einmal neu an.</p>':""}<div class="acts"><button class="btn w" data-a="x">Alles klar</button></div>`)}
-Object.assign(A,{inst:async()=>{if(!INP){inWeg();return}const p=INP;INP=null;try{p.prompt();const r=await p.userChoice;if(r&&r.outcome==="accepted")inMerk();else INP=null}catch(e){inWeg()}renderProfile();inKarte()},
- instx:()=>{inMerk();inKarte();toast("Du findest es auch unter Profil, Konto.")}});
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();INP=e;inKarte();renderProfile()});
-addEventListener("appinstalled",()=>{INP=null;inMerk();inKarte();renderProfile();toast("Die App ist auf deinem Handy.")});
-{const r0=renderAds;renderAds=()=>{r0();inKarte()};
- const k0=kontoExtra;kontoExtra=()=>(inGeht()?`<div class="list" style="margin-top:14px"><button class="li" data-a="inst">${ic("dl")}<span class="g">App aufs Handy holen<small>Kostenlos, braucht kaum Platz</small></span>${ic("go","go")}</button></div>`:"")+k0()}
+Object.assign(A,{inst:async()=>{if(!INP){inWeg();return}const p=INP;INP=null;try{p.prompt();await p.userChoice;}catch(e){inWeg()}renderProfile()}});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();INP=e;renderProfile()});
+addEventListener("appinstalled",()=>{INP=null;renderProfile();toast("Die App ist auf deinem Handy.")});
+{const k0=kontoExtra;kontoExtra=()=>(inGeht()?`<div class="list" style="margin-top:14px"><button class="li" data-a="inst">${ic("dl")}<span class="g">App aufs Handy holen<small>Kostenlos, braucht kaum Platz</small></span>${ic("go","go")}</button></div>`:"")+k0()}
 
 
 /* ===== Testmodus: erfundene Einträge, nur auf diesem Gerät. Nichts davon liegt in der Datenbank. ===== */
@@ -2661,7 +2652,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="a7107dc4d87f";let VZ=0;
+const VERS="4e859f64b8bf";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
