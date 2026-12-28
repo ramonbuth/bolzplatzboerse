@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-4H8OEjh3Chi2TKJlCI6M0+aUy+N+HYynhqwSLKCcM6o='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-+ExbdxTiW66jQ1gBWLWpaOSvQ5qqusB+CS1or9oI68k='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -751,10 +751,10 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 .kas div{flex:1 1 auto;min-width:0;padding:9px 6px 10px 16px}.kas div+div{border-left:1px solid rgba(255,255,255,.08);padding-left:12px}
 .kas b{display:block;font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap;color:#fff}.kas span{display:block;font-size:13px;color:var(--mute);line-height:1.3;white-space:nowrap}
 .ad.ka .fv{position:absolute;right:0;top:0;margin:0;width:48px;height:48px;display:grid;place-items:center}
-#ads .ka:first-of-type{background:linear-gradient(115deg,#8f1c06,#cf3a0c 62%,#e9691a) padding-box,linear-gradient(145deg,#ffd2b3,#ff8a3c) border-box;box-shadow:0 18px 40px -18px rgba(240,84,20,.9)}
-#ads .ka:first-of-type .kaf{color:rgba(255,236,224,.2)}#ads .ka:first-of-type .kag{background:radial-gradient(closest-side,rgba(255,190,110,.5),transparent)}#ads .ka:first-of-type .kan,#ads .ka:first-of-type .kas span{color:#ffe6d8}#ads .ka:first-of-type .kat2 svg{fill:#1b1412}
+#ads .ka.haupt{background:linear-gradient(115deg,#8f1c06,#cf3a0c 62%,#e9691a) padding-box,linear-gradient(145deg,#ffd2b3,#ff8a3c) border-box;box-shadow:0 18px 40px -18px rgba(240,84,20,.9)}
+#ads .ka.haupt .kaf{color:rgba(255,236,224,.2)}#ads .ka.haupt .kag{background:radial-gradient(closest-side,rgba(255,190,110,.5),transparent)}#ads .ka.haupt .kan,#ads .ka.haupt .kas span{color:#ffe6d8}#ads .ka.haupt .kat2 svg{fill:#1b1412}
 .ka .kaw .wa img{width:80px;height:80px;border-radius:16px}
-#ads .ka:first-of-type .fv{color:#fff}
+#ads .ka.haupt .fv{color:#fff}
 @media (max-width:350px){.kas div{padding-left:12px;padding-right:4px}.kas div+div{padding-left:9px}.kas b{font-size:15px}.kas span{font-size:12px}}
 
 /* Karte mit allen 53 Städten, seitlich wischbar */
@@ -833,6 +833,24 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 @media (max-width:899.98px),(max-height:559.98px){#nv button[data-v="3"]{display:none}#nv.ohne .ind,#nv.ohne .nvs [class^=g]{opacity:0}}
 .ptx{display:block;min-height:44px;margin-top:6px;padding:0 2px;font-size:15px;font-weight:650;color:#ffb08a;text-decoration:underline;text-underline-offset:3px}
 #nv button.heut::after{content:"";position:absolute;top:12px;left:calc(50% + 9px);width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 0 2px #2c1f19,0 0 9px #34d399}
+
+/* ===== Ruhiger: Orange nur noch dort, wo es wichtig ist ===== */
+.bg i:nth-child(1){opacity:.2}.bg i:nth-child(2){opacity:.1}
+body::before{display:none}
+#deko .zbg{opacity:.24}#deko i{opacity:.55;box-shadow:0 0 5px 1px #ff6a1a88}#deko i:nth-of-type(n+5){display:none}
+.hero .hc{padding:4px 2px 0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}.hero .hc::before{display:none}.hero .hr h1{font-size:25px}.hero .hc .loc{color:var(--soft)}
+.whp{background:none}.stk{margin-top:12px}
+#ads .ka.haupt{box-shadow:0 14px 28px -20px rgba(240,84,20,.7)}#ads .ka.haupt .kas div:last-child{padding-right:14px}
+.ad.ka.kl{box-shadow:none;display:flex;align-items:center;gap:14px;padding:12px 44px 12px 14px;margin-top:10px;background:linear-gradient(#211c19,#191513) padding-box,linear-gradient(rgba(255,226,208,.2),rgba(255,226,208,.09)) border-box}
+.kl .kaw{width:54px}.ka.kl .kaw .wa{width:54px;height:61px;filter:none}.ka.kl .kaw .wa b{font-size:17px}.ka.kl .kaw .wa img{width:54px;height:54px;border-radius:12px}
+.kl .kat2{width:56px;height:49px}.kl .kat2 svg{fill:#a4480f;filter:none}.kl .kat2 b{font-size:14px;margin-top:2px}
+.ad.ka.kl .kan{font-size:14px;color:var(--soft);margin:0;-webkit-line-clamp:2}
+.ad.ka.kl h4{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-transform:none;overflow-wrap:anywhere;margin:1px -14px 3px 0!important}
+.kin{display:flex;flex-wrap:wrap;column-gap:10px;margin:0 -34px 0 0!important;font-size:14px;line-height:1.4;color:var(--mute)}.kin b{font-weight:650;color:#ffb48a}
+.kl .kfl{margin-top:6px}.kne{display:inline-block;vertical-align:2px;margin-left:5px;padding:1px 7px;border-radius:6px;background:rgba(255,150,90,.16);font-size:12.5px;line-height:1.4;letter-spacing:0;font-weight:700;color:#ffb48a}
+.ad.ka.kl .kan span{color:var(--mute);font-weight:500}
+.bc[class]{background:linear-gradient(#221c19,#191412)!important;border:1px solid rgba(255,226,208,.16);box-shadow:none}
+@media (max-width:350px){.hero .hr h1{font-size:19px}.ad.ka.haupt h4{font-size:25px!important}}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -953,14 +971,15 @@ const lgN=a=>a.f&&a.l?"Frauen-"+a.l:a.l;
 const CODE={Torwart:"TW",Abwehr:"AB",Mittelfeld:"MF",Sturm:"ST",Trainer:"TR"};
 const STL=["TEM","SCH","PAS","DRI","ABW","PHY"],STN=["Tempo","Schuss","Pass","Dribbling","Abwehr","Physis"];
 const DAYS=["Mo","Di","Mi","Do","Fr","Sa","So"];
-const COL=["#ea580c","#9333ea","#4f46e5","#2563eb","#db2777","#0891b2"];
+/* Ruhrpott-Farben: Stahl, Ziegel, Kohle, Rost, Schiefer, Asche */
+const COL=["#4c5d6b","#8e2a17","#2e2927","#a4480f","#38505a","#6d4b38"];
 const LOGO=document.getElementById("lg").src;
 const col=n=>{let h=0;n=String(n);for(let i=0;i<n.length;i++)h+=n.charCodeAt(i);return COL[h%COL.length]};
 /* Vereinswappen: lädt der Verein selbst hoch, liegt im eigenen Ordner als w.jpg. Ohne Wappen erscheint ein Schild mit Anfangsbuchstaben. */
 const WNO=new Set();
 const waUrl=uid=>/^[0-9a-f-]{36}$/i.test(uid||"")&&!WNO.has(uid)?CFG.URL+"/storage/v1/object/public/avatars/"+uid+"/w.jpg"+(USR&&USR.id===uid&&P.wa?"?v="+(+P.wa):""):"";
 const waN=a=>a.ve||String(a.t||"").split(/ (?:sucht|suchen) /i)[0];
-function wap(n,uid,cls){const u=waUrl(uid),w=String(n||"").split(/\s+/).filter(x=>/^\p{L}/u.test(x)),i=(w.length>1?w.slice(0,3):[String(w[0]||"?").slice(0,2)]).map(x=>w.length>1?x[0]:x).join("").toUpperCase();return `<span class="wa ${cls||""}"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M3 5q11 1 21-4 10 5 21 4v23q0 16-21 25Q3 44 3 28z" fill="${col(n)}"/></svg><b aria-hidden="true">${esc(i)}</b>${u?`<img data-av data-wa="${esc(uid)}" src="${esc(u)}" alt="Wappen ${esc(n)}">`:""}</span>`}
+function wap(n,uid,cls){const u=waUrl(uid),w=String(n||"").split(/\s+/).filter(x=>/^\p{L}/u.test(x)),i=(w.length>1?w.slice(0,3):[String(w[0]||"?").slice(0,2)]).map(x=>w.length>1?x[0]:x).join("").toUpperCase();return `<span class="wa ${cls||""}"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M3 5q11 1 21-4 10 5 21 4v23q0 16-21 25Q3 44 3 28z" fill="${col(n)}" stroke="#f0d9cb" stroke-width="2" stroke-linejoin="round"/></svg><b aria-hidden="true">${esc(i)}</b>${u?`<img data-av data-wa="${esc(uid)}" src="${esc(u)}" alt="Wappen ${esc(n)}">`:""}</span>`}
 const ini=n=>esc(String(n||"?").split(" ").filter(Boolean).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase()||"?");
 const avUrl=(uid,v)=>/^[0-9a-f-]{36}$/i.test(uid||"")&&+v>0?CFG.URL+"/storage/v1/object/public/avatars/"+uid+"/a.jpg?v="+(+v):"";
 const av=(n,cls,url)=>`<div class="av ${cls||""}" style="background:${col(n)}">${ini(n)}${url?`<img data-av src="${esc(url)}" alt="">`:""}</div>`;
@@ -1113,7 +1132,7 @@ const hfTasten=()=>[["h","Herren"],["f","Frauen"]].map(m=>`<button data-a="mk" d
 const passt=A=>A.map((a,i)=>[a,i]).sort((x,y)=>(isBoost(y[0])-isBoost(x[0]))||(matchOf(y[0]).t-matchOf(x[0]).t)||(km(x[0].o)-km(y[0].o))||(x[1]-y[1])).map(x=>x[0]);
 function renderAds(){const A=mAds().filter(a=>!a.mine),E=allAds().filter(a=>a.mine),r=passt(A).slice(0,SMAX),n=A.length,G=hS()&&TSAN?tspOffen().filter(g=>!g.mine&&!!g.f===(S.mk==="f")).slice(0,2):[];
  $("gh").textContent=isV()?"euch":"dir";$("mks").innerHTML=hfTasten();
- $("ads").innerHTML=(r.length?(r.every(a=>a.sample&&!a.test)?`<p class="bsh">${ic("horn")}<span>Hier ist es noch ruhig. Das sind Beispiele.</span></p>`:"")+r.map(a=>adCard(a)).join("")+`<button class="btn w alle" data-a="alle">${n>1?`Alle ${n} ${vWord(n)} ansehen`:"In der Suche ansehen"}${ic("go")}</button>${isT()&&suAnz("p")?`<button class="btn w alle" data-a="vw" data-v="p">${suAnz("p")} ${suAnz("p")===1&&S.mk==="f"?"Spielerin":S.mk==="f"?"Spielerinnen":"Spieler"} ansehen${ic("go")}</button>`:""}`
+ $("ads").innerHTML=(r.length?(r.every(a=>a.sample&&!a.test)?`<p class="bsh">${ic("horn")}<span>Hier ist es noch ruhig. Das sind Beispiele.</span></p>`:"")+r.map((a,i)=>adCard(a,!i)).join("")+`<button class="btn w alle" data-a="alle">${n>1?`Alle ${n} ${vWord(n)} ansehen`:"In der Suche ansehen"}${ic("go")}</button>${isT()&&suAnz("p")?`<button class="btn w alle" data-a="vw" data-v="p">${suAnz("p")} ${suAnz("p")===1&&S.mk==="f"?"Spielerin":S.mk==="f"?"Spielerinnen":"Spieler"} ansehen${ic("go")}</button>`:""}`
   :`<div class="empty"><b>${isV()?"Noch keine "+vWord(0)+" da":"Noch keine Gesuche da"}</b><br>${isV()?"Gib ein Gesuch auf, dann können sie sich bei euch melden.":S.mk==="f"?"Im Frauenfußball sucht gerade niemand.":"Schau bald wieder rein."}<button class="btn pr" data-a="new">${isS()?"Gefunden werden":"Gesuch aufgeben"}</button></div>`)
  +(LOG&&isS()&&!MEL&&r.length?`<button class="fnd" data-a="new">${ic("horn")}<span><b>Sollen Vereine dich finden?</b><small>Mach dich sichtbar, dann schreiben sie dich an.</small></span>${ic("go")}</button>`:"")
  +(E.length?`<h3 class="tkt">${isV()?"Eure":"Deine"} Gesuche</h3>${E.map(a=>adCard(a)).join("")}`:"")
@@ -2477,11 +2496,13 @@ function kaWort(a){if(a.k==="v"){const m=/ (?:sucht|suchen) (.+)$/i.exec(a.t||""
 /* Spielfeld quer: die gesuchte Position leuchtet */
 const KAX={Torwart:26,Abwehr:78,Mittelfeld:164,Sturm:262,Trainer:164};
 const kaFeld=c=>`<svg class="kaf" viewBox="0 0 328 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.500"><path d="M164-10V140M-2 28H46V102H-2M-2 46H18V84H-2M330 28H282V102H330M330 46H310V84H330M46 50q13 15 0 30M282 50q-13 15 0 30"/><circle cx="164" cy="65" r="30"/></g></svg><i class="kag" style="left:${(KAX[c]||164)/3.28}%"></i>`;
-adCard=function(a){const m=matchOf(a),ring=(isS()||isT()&&a.k==="v")&&!a.mine,fv=S.fav.includes(a.id),v=a.k==="v",w=kaWort(a),neu=!a.sample||a.test?Date.now()-new Date(a.at||0)<432e5:false,
+/* top = großer Treffer oben auf Start, sonst die flache Karte */
+adCard=function(a,top){const m=matchOf(a),ring=(isS()||isT()&&a.k==="v")&&!a.mine,fv=S.fav.includes(a.id),v=a.k==="v",w=kaWort(a),neu=!a.sample||a.test?Date.now()-new Date(a.at||0)<432e5:false,
  fs=kaPx(w),
  oben=v?waN(a):a.pl||a.c==="Trainer"?a.t:a.t,
  fl=isBoost(a)?"⚡ Boost":a.sample&&!a.test?"Beispiel":a.mine?frZu(a)?"Ausgeblendet":frAlt(a)?"Noch aktuell?":"Dein Gesuch":isS()&&adConv(a)?"Angefragt":neu?"Neu":"";
- return `<article class="ad ka ${v?"":"s"}" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0" aria-label="${esc(a.t)}">${kaFeld(a.c)}<div class="kao"><div class="kat"><p class="kan">${esc(oben)}</p><h4 style="font-size:${fs}px">${kaTr(w)}</h4>${fl?`<span class="kfl">${fl}</span>`:""}</div><div class="kaw">${v?wap(waN(a),a.uid):`<div class="kat2"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg><b>${CODE[a.c]||"?"}</b></div>`}</div></div>
+ if(top!==true)return `<article class="ad ka kl ${v?"":"s"}" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0" aria-label="${esc(a.t)}"><div class="kaw">${v?wap(waN(a),a.uid):`<div class="kat2"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg><b>${CODE[a.c]||"?"}</b></div>`}</div><div class="kat"><p class="kan">${esc(oben)} <span>· ${esc(a.o)}</span></p><h4>${esc(w)}${fl==="Neu"?' <span class="kne">Neu</span>':""}</h4><p class="kin"><b>${esc(a.l||"Liga offen")}</b><span>${km(a.o)} km</span>${ring?`<span>${m.t} % passt</span>`:a.hz?`<span>Höchste Liga: ${esc(hzKurz(a.hz))}</span>`:""}</p>${fl&&fl!=="Neu"?`<span class="kfl">${fl}</span>`:""}</div><button class="fv ${fv?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${fv}">${ic("heart")}</button></article>`;
+ return `<article class="ad ka haupt ${v?"":"s"}" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0" aria-label="${esc(a.t)}">${kaFeld(a.c)}<div class="kao"><div class="kat"><p class="kan">${esc(oben)}</p><h4 style="font-size:${fs}px">${kaTr(w)}</h4>${fl&&fl!=="Neu"?`<span class="kfl">${fl}</span>`:ring?'<span class="kfl">Passt am besten</span>':fl?`<span class="kfl">${fl}</span>`:""}</div><div class="kaw">${v?wap(waN(a),a.uid):`<div class="kat2"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg><b>${CODE[a.c]||"?"}</b></div>`}</div></div>
 <div class="kas"><div><b>${esc(a.l||"Offen")}</b><span>${a.pl||a.k==="s"?"Wunschliga":"Liga"}</span></div><div><b>${km(a.o)} km</b><span>${esc(a.o)}</span></div>${ring?`<div><b>${m.t} %</b><span>passt</span></div>`:a.hz?`<div class="kah"><b>${esc(hzKurz(a.hz))}</b><span>höchste Liga</span></div>`:""}</div><button class="fv ${fv?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${fv}">${ic("heart")}</button></article>`};
 
 
@@ -2605,7 +2626,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="297a2e39b24b";let VZ=0;
+const VERS="4d4f03d36f18";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
