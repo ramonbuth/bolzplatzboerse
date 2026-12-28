@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-5PzUAprGRwcLuhZZRaTBrXGEZmYZDUqfh9Qzj3puvuI='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-PQbDq+vbpu6rVa0ELPnQqQMUKdVHjFOtrQBUeGAL07E='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -810,6 +810,12 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 .loc{min-height:40px}.stl em{white-space:nowrap}
 .kch{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none}.kch::-webkit-scrollbar{display:none}.kch button{flex:none}
 @media (min-width:760px){.ktw.ganz .kt{max-width:680px}}
+
+/* Aufgeräumtes Profil */
+#prof .pfe{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 16px 19px;overflow:hidden}.pfe .g{flex:1;min-width:0}.pfe b{display:block;font-size:16.5px;font-weight:750}.pfe small{display:block;color:var(--mute);font-size:14.5px;margin-top:1px}.pfe .go{width:18px;height:18px;color:var(--mute)}.pfe .prg{position:absolute;left:16px;right:16px;bottom:9px;height:4px;margin:0;display:block}.pfe .prg i{display:block;height:100%}
+.kac{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.kac button{display:grid;justify-items:start;text-align:left;padding:14px 14px 13px;border-radius:12px;border:1px solid transparent;background:var(--pn) padding-box,var(--bd) border-box;min-height:104px;align-content:start}.kac button:active{filter:brightness(1.25)}.kac .ic{width:25px;height:25px;color:#ff9a66;margin-bottom:9px}.kac b{font-size:16.5px;font-weight:750;line-height:1.2}.kac small{color:var(--mute);font-size:14px;line-height:1.3;margin-top:2px}.kac button:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
+.pga{margin-top:12px}.pga summary{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid transparent;background:var(--pn) padding-box,var(--bd) border-box;cursor:pointer;list-style:none}.pga summary::-webkit-details-marker{display:none}.pga .g{flex:1}.pga summary b{display:block;font-size:16.5px;font-weight:750}.pga summary small{display:block;color:var(--mute);font-size:14.5px;margin-top:1px}.pga summary .ic{width:20px;height:20px;color:var(--mute);transition:transform .2s}.pga[open]>summary .ic{transform:rotate(180deg)}
+.wg span{font-size:13px}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -872,7 +878,6 @@ e.classList.toggle("hd",an);g.media=an?"not all":"all";e.style.zoom=an?z:"";e.st
   <div class="stk"><h2 class="t">Passt zu <span id="gh">dir</span></h2><div class="seg hf" id="mks" role="group" aria-label="Herren oder Frauen"></div></div>
   <div id="ads"></div>
   <div id="bn" class="bn"></div>
-  <div id="led"></div>
  </section>
  <section id="v1" class="view" hidden aria-label="Suche">
   <div class="suK"><button class="ib" id="suz" data-a="sub" aria-label="Zurück zur Auswahl" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="t" id="suT"></h2><div class="seg hf" id="suhf" role="group" aria-label="Herren oder Frauen"></div></div>
@@ -1497,7 +1502,7 @@ function bnItems(){const R=ADS.filter(a=>!a.sample),it=[],now=Date.now();
  if(LOG)it.push({ic:"🎁",tag:"Rückblick",h:"Dein Saison-Rückblick "+seasonLbl(),s:"Deine Zahlen als teilbares Bild.",a:"wrap",c:1});
  else it.push({ic:"🔑",tag:"Los geht's",h:"Melde dich an und schreib Vereinen",s:"Dauert eine Minute.",a:"login",c:1});
  return it.slice(0,10)}
-function renderBn(){const el=$("bn");if(!el)return;const it=bnItems().filter(x=>!["Dein Top-Match","Chat","Probetraining","Im Umkreis","Wechselbereit"].includes(x.tag)&&!(isV()&&["Gefragt","Heißester Ort","Frisch"].includes(x.tag))),sm=seasonMsg(new Date());
+function renderBn(){const el=$("bn");if(!el)return;const it=bnItems().filter(x=>!["Dein Top-Match","Chat","Probetraining","Im Umkreis","Wechselbereit"].includes(x.tag)&&!(isV()&&["Gefragt","Heißester Ort","Frisch"].includes(x.tag))).slice(0,3),sm=seasonMsg(new Date());
  const cards=it.map((x,k)=>`<button class="bc c${x.c}" data-a="${x.a}" data-v="${esc(x.v==null?"":x.v)}"><span class="be" aria-hidden="true">${x.ic}</span><span class="tx"><span class="bt">${esc(x.tag)}</span><b>${esc(x.h)}</b><small>${esc(x.s)}</small></span></button>`).join("");
  const lh=sm?`<div class="led" role="img" aria-label="${esc(sm.h)}"><div class="ledt" aria-hidden="true">${("<span>"+(esc(sm.led)+"   ").repeat(4)+"</span>").repeat(2)}</div></div>`:"";if($("led")&&BN.led!==lh){BN.led=lh;$("led").innerHTML=lh}
  el.hidden=!it.length;const html=`<div class="bnh"><h3>Bolzplatz-News</h3><div class="bnd" id="bnd" aria-hidden="true">${it.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("")}</div></div><div class="bnc" id="bnc">${cards}</div>`;
@@ -1583,8 +1588,8 @@ function wrapStats(){const pts=CV.reduce((n,c)=>n+c.msgs.filter(m=>{const p=pars
  const r=LOG&&USR?ratingOf(USR.id):null;
  return{sp:P.sp,to:P.to,as:P.as,gpg:P.sp?P.to/P.sp:0,ch:CV.length,pts,ads:ADS.filter(a=>a.mine).length,rt:r,typ:P.edited?typeOf(P.st).n:"",ov:ovr(P.st)}}
 function wrapSheet(){const w=wrapStats(),T=[[w.sp,"Spiele"],[w.to,"Tore"],[w.as,"Vorlagen"],[w.ch,"Chats"],[w.pts,"Probetrainings"],[w.ads,"Gesuche"]];
- sheet(`<h3>Dein Rückblick ${seasonLbl()}</h3><p>${esc(P.name||"Du")}${w.typ?" · "+esc(w.typ):""} · Wertung ${w.ov}</p><div class="wg">${T.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
-${w.sp?`<p style="margin-top:10px">${w.gpg.toFixed(2).replace(".",",")} Tore pro Spiel</p>`:""}${w.rt?`<p>${w.rt.avg.toFixed(1).replace(".",",")} ★ aus ${w.rt.n} Bewertungen</p>`:""}<p style="font-size:12.5px;color:var(--mute)">Spiele, Tore und Assists trägst du im Profil selbst ein.</p>
+ sheet(`<h3>Meine Saison ${seasonLbl()}</h3><p>${esc(P.name||"Du")}${w.typ?" · "+esc(w.typ):""} · Wertung ${w.ov}</p><div class="wg">${T.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
+${w.sp?`<p style="margin-top:10px">${w.gpg.toFixed(2).replace(".",",")} Tore pro Spiel</p>`:""}${w.rt?`<p>${w.rt.avg.toFixed(1).replace(".",",")} ★ aus ${w.rt.n} Bewertungen</p>`:""}<p class="hint">Spiele, Tore und Vorlagen trägst du im Profil selbst ein.</p>${isS()?erfolge(strength()):""}
 <div class="acts"><button class="btn pr w" data-a="wrapshare">${ic("share")}Als Bild teilen</button></div>`)}
 async function wrapShare(){const w=wrapStats(),W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
  let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#433831");g.addColorStop(1,"#110e0c");x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -1940,9 +1945,10 @@ function profPunkte(){const g=[!!(isV()?vName():P.name),isV()?"Vereinsname":"Dei
  return[g,[P.av>0,"Dein Foto","basis"],[!!P.club,"Dein Verein","basis"],[P.height>0,"Größe","basis"],b,[P.edited,"Stärken bewerten","staerken"],[P.sp>0,"Zahlen der Saison","saison"],[P.days.some(Boolean),"Trainingstage","suche"],[P.career.length>0,"Deine Stationen","station"],[P.hl.length>0,"Video verlinken","video"]]}
 function strength(){const c=profPunkte();return{sc:Math.round(c.filter(x=>x[0]).length/c.length*100),fehlt:c.filter(x=>!x[0])}}
 
-function erfolge(s){const pts=CV.reduce((n,c)=>n+c.msgs.filter(m=>{const p=parseMsg(m.b);return p.t==="pt"&&ptStatus(c,p.iso)==="ok"}).length,0);
- const B=[["🎯","Torjäger",P.to>=10],["🏟️","Vielspieler",P.sp>=30],["🎁","Vorbereiter",P.as>=10],["📣","Sichtbar",!!MEL],["💬","Gesprächig",CV.length>0],["🤝","Probe\u00adtraining",pts>0],["🎬","Highlight",P.hl.length>0],["⭐","Profil-Profi",s.sc>=80],["🧠","Stärken",P.edited],["📅","Immer bereit",P.days.filter(Boolean).length>=3]],on=B.filter(b=>b[2]).length;
- return `<details class="card fold" style="border:0;padding:4px 16px"><summary>Erfolge<small>${on} von ${B.length}</small>${ic("down")}</summary><div><div class="bg3">${B.sort((x,y)=>(y[2]?1:0)-(x[2]?1:0)).map(b=>`<div class="bd ${b[2]?"on":""}"><span>${b[0]}</span>${b[1]}</div>`).join("")}</div></div></details>`}
+let PGA=false;
+function erfListe(s){const pts=CV.reduce((n,c)=>n+c.msgs.filter(m=>{const p=parseMsg(m.b);return p.t==="pt"&&ptStatus(c,p.iso)==="ok"}).length,0);return [["🎯","Torjäger",P.to>=10],["🏟️","Vielspieler",P.sp>=30],["🎁","Vorbereiter",P.as>=10],["📣","Sichtbar",!!MEL],["💬","Gesprächig",CV.length>0],["🤝","Probe\u00adtraining",pts>0],["🎬","Highlight",P.hl.length>0],["⭐","Profil-Profi",s.sc>=80],["🧠","Stärken",P.edited],["📅","Immer bereit",P.days.filter(Boolean).length>=3]]}
+const erfolge=s=>{const B=erfListe(s);return `<h4>Erfolge<small style="font-weight:400;color:var(--mute);margin-left:8px">${B.filter(b=>b[2]).length} von ${B.length}</small></h4><div class="bg3">${B.sort((x,y)=>(y[2]?1:0)-(x[2]?1:0)).map(b=>`<div class="bd ${b[2]?"on":""}"><span>${b[0]}</span>${b[1]}</div>`).join("")}</div>`};
+Object.assign(A,{pga:()=>{PGA=!PGA}});
 
 function renderProfile(){const T=[["k","Profil"],["a","Konto"]];if(S.tab!=="a")S.tab="k";
  $("ptabs").innerHTML=T.map(t=>`<button data-a="ptab" data-v="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join("");
@@ -1952,8 +1958,10 @@ function renderProfile(){const T=[["k","Profil"],["a","Konto"]];if(S.tab!=="a")S
   h+=`<div>${profKopf(d)}<div class="pa2"><button class="btn pr" data-a="pedit">${ic("edit")}Bearbeiten</button><button class="btn" data-a="share">${ic("share")}Teilen</button></div></div>`;
   h+=isV()?`<div class="list">${li("new","horn","Neues Gesuch",P.vx.a?"Name, Adresse und Trainingstage sind schon eingetragen":"Einen Spieler oder Trainer suchen").replace('data-a="new"','data-a="newad"')}${TSAN?li("tsneu","cal","Testspiel eintragen","Einen Gegner finden"):""}</div>`
    :`<div class="list"><div class="li"><span class="g">${isS()?"Wechselbereit":"Offen für Angebote"}<small>${isS()?MEL?"Vereine und Trainer sehen dich, noch "+plTage()+" Tage":"Vereine und Trainer finden dich gerade nicht":"Steht oben in deinem Profil"}</small></span><button class="sw2" role="switch" aria-checked="${isS()?!!MEL:P.ready}" data-a="rdy" aria-label="${isS()?"Wechselbereit":"Offen für Angebote"}"></button></div>${isS()?"":li("pad","horn","Verein suchen","Gesuch mit deinen Angaben aufgeben")}</div>`;
-  if(s.fehlt.length)h+=`<div class="card fe"><h3>Das fehlt noch<small>${s.sc} % fertig</small></h3><div class="prg"><i style="width:${s.sc}%"></i></div>${s.fehlt.slice(0,3).map(f=>`<button data-a="pedit" data-v="${f[2]}">${ic("plus")}<span class="g">${f[1]}</span></button>`).join("")}</div>`;
-  h+=profTeile(d)+`<div class="list" style="margin-top:12px">${li("favs","heart","Merkliste",S.fav.length?"":"Noch leer")}${li("wh","swap","Wechsel-Helfer","Fristen und Schritte beim Vereinswechsel")}${LOG?li("wu","chat","Was fehlt dir?","Wünsche und Fehler direkt an uns schicken"):""}${isS()?li("wrap","gift","Saison-Rückblick "+seasonLbl()):""}</div>`+(isS()?erfolge(s):"")}
+  if(s.fehlt.length)h+=`<button class="card pfe" data-a="pedit" data-v="${s.fehlt[0][2]}"><span class="g"><b>Profil zu ${s.sc} % fertig</b><small>Als Nächstes: ${s.fehlt[0][1]}</small></span>${ic("go","go")}<i class="prg"><i style="width:${s.sc}%"></i></i></button>`;
+  const ka=(act,i,t,sub)=>`<button data-a="${act}">${ic(i)}<b>${t}</b><small>${sub}</small></button>`,E4=isS()?erfListe(s):null;
+  h+=`<div class="kac">${ka("favs","heart","Merkliste",S.fav.length?S.fav.length+" gemerkt":"Noch leer")}${ka("wh","swap","Wechsel-Helfer","Fristen und Schritte")}${E4?ka("wrap","gift","Meine Saison",E4.filter(b=>b[2]).length+" von "+E4.length+" Erfolgen"):""}${LOG?ka("wu","chat","Was fehlt dir?","Schreib uns"):""}</div>
+<details class="pga"${PGA?" open":""}><summary data-a="pga"><span class="g"><b>${isV()?"Euer ganzes Profil":"Dein ganzes Profil"}</b><small>So sehen es ${isV()?"Spieler und Trainer":isS()?"Vereine und Trainer":"Vereine und Spieler"}</small></span>${ic("down")}</summary><div>${profTeile(d)}</div></details>`}
  else{h+=adKarte();if(LOG&&AC)h+=`<div class="list" style="margin-top:${ADM?12:0}px"><div class="li">${ic("mail")}<span class="g">E-Mail</span><span class="val">${esc(AC.email)}</span></div><div class="li">${ic("user")}<span class="g">Rolle</span><span class="val">${esc(AC.role)}</span></div></div>`;
   h+=kontoExtra()+(LOG?`<div class="list" style="margin-top:28px"><button class="li" data-a="out">${ic("out")}<span class="g">Abmelden</span></button><button class="li red" data-a="delacc">${ic("bin")}<span class="g">Konto löschen</span></button></div>`:"")+legalLinks()}
  $("prof").innerHTML=h}
@@ -2521,7 +2529,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="e7e5f82f3651";let VZ=0;
+const VERS="df0ad300d647";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
