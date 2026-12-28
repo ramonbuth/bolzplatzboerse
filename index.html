@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-4vOG+YOxxAgYVS+TyFRFDahkyayhUtdntM83dk9yG74='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-Hr0jjz7fPLN9OmTFEMxxew07CxuKZn5yvayIOlrGWQA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -831,6 +831,7 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 .tma{display:flex;gap:10px;padding:0 14px 14px}.tma .btn{flex:1}.tmn{margin-top:20px}
 .pfk{overflow:visible}.pfk span{display:none}.pfk.mb>svg{display:none}.pfk.mb span{display:block}.pfk .av,.pfk .wa{width:36px;height:36px;font-size:13px}.pfk[aria-current=page]{box-shadow:0 0 0 2px #ff8a2b,0 0 16px rgba(255,120,40,.6)}
 @media (max-width:899.98px),(max-height:559.98px){#nv button[data-v="3"]{display:none}#nv.ohne .ind,#nv.ohne .nvs [class^=g]{opacity:0}}
+.ptx{display:block;min-height:44px;margin-top:6px;padding:0 2px;font-size:15px;font-weight:650;color:#ffb08a;text-decoration:underline;text-underline-offset:3px}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -1078,7 +1079,7 @@ function parseMsg(b){b=String(b||"");
  const kd=b.startsWith("::CARD::")?"card":b.startsWith("::IN::")?"in":"";if(kd){try{const j=JSON.parse(b.slice(kd==="card"?8:6));const kr=kartenRolle(j);if(kr)return{t:kd,d:kr};return{t:kd,d:{name:String(j.n||"Spieler").slice(0,40),cat:CAT.includes(j.c)?j.c:"Mittelfeld",st:Array.isArray(j.s)&&j.s.length===6?j.s.map(v=>num(v,1,99,60)):null,club:String(j.cl||"").slice(0,40),league:LG.includes(j.l)?j.l:"",hz:hzOk(j.h),age:num(j.a,0,80,0),ready:!!j.r,sp:j.z?num(j.z[0],0,999,0):null,to:j.z?num(j.z[1],0,999,0):null,as:j.z?num(j.z[2],0,999,0):null}}}catch(e){}return{t:"txt",s:kd==="in"?"Interesse":"Steckbrief"}}
  return{t:"txt",s:b}}
 const fmtPT=i=>{const d=isoZ(i);return d.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})+(i.length===10?"":", "+fmtT(d)+" Uhr")};
-function ptStatus(c,i){let s="open";c.msgs.forEach(m=>{const p=parseMsg(m.b);if((p.t==="ok"||p.t==="no")&&p.iso===i)s=p.t});return s}
+function ptStatus(c,i){let s="open";c.msgs.forEach(m=>{const p=parseMsg(m.b);if((p.t==="ok"||p.t==="no")&&p.iso===i)s=p.t;else if(p.t==="pt"&&p.iso===i&&s==="no")s="open"});return s}
 /* Steht für denselben Tag schon eine Uhrzeit fest? */
 const mitZeit=(c,d)=>c.msgs.some(m=>{const p=parseMsg(m.b);return p.t==="pt"&&p.iso.length>10&&p.iso.startsWith(d)&&ptStatus(c,p.iso)==="ok"});
 function nextEvent(){let best=null;const lim=Date.now()-2*36e5;CV.forEach(c=>c.msgs.forEach(m=>{const p=parseMsg(m.b);if(p.t==="pt"&&ptStatus(c,p.iso)==="ok"&&!(p.iso.length===10&&mitZeit(c,p.iso))){const t=isoZ(p.iso).getTime();if(t>lim&&(!best||t<best.t))best={t,iso:p.iso,ort:p.ort,c,ts:p.ts}}}));return best}
@@ -1142,7 +1143,7 @@ function msgsHTML(c){let h="",ld="",prev=null;const RM=reacts(c);
   const ng=!prev||prev.f!==m.f,tk=mine?`<span class="hk${m.rd?" seen":""}" role="img" aria-label="${m.rd?"Gelesen":"Gesendet"}"><svg viewBox="0 0 19 12"><path d="M1.500 6.500l3.500 3.500 7-8${m.rd?"M8 9l1 1 7-8":""}"/></svg></span>`:"",tm=`<span class="tm"><span>${fmtT(d)}</span>${tk}</span>`;
   let inner,cls="";
   if(p.t==="pt"){cls=" kpt";const st=ptStatus(c,p.iso);
-   inner=`<div class="pt"><div class="k">${p.ts?"Testspiel":"Probetraining"}</div><div class="d">${esc(fmtPT(p.iso))}</div>${p.iso.length===10&&!mitZeit(c,p.iso)?'<div class="o">Uhrzeit macht ihr im Chat aus</div>':""}${p.ort?`<div class="o">${esc(p.ort)}</div>`:""}<div class="st ${st==="ok"?"ok":st==="no"?"no":"wa"}">${st==="ok"?"Zugesagt":st==="no"?"Abgesagt":mine?"Warte auf Antwort …":"Wartet auf deine Antwort"}</div>${st==="open"&&!mine?`<div class="a"><button class="btn pr sm" data-a="ptok" data-v="${p.iso}">Zusagen</button><button class="btn sm" data-a="ptno" data-v="${p.iso}">Absagen</button></div>`:""}${st==="ok"?`<div class="a">${p.iso.length===10&&!mitZeit(c,p.iso)?'<button class="btn pr sm" data-a="qpt">Uhrzeit vorschlagen</button>':""}<button class="btn sm" data-a="ics" data-v="${p.iso}">${ic("cal")}In den Kalender</button></div>`:""}${tm}</div>`}
+   inner=`<div class="pt"><div class="k">${p.ts?"Testspiel":"Probetraining"}</div><div class="d">${esc(fmtPT(p.iso))}</div>${p.iso.length===10&&!mitZeit(c,p.iso)?'<div class="o">Uhrzeit macht ihr im Chat aus</div>':""}${p.ort?`<div class="o">${esc(p.ort)}</div>`:""}<div class="st ${st==="ok"?"ok":st==="no"?"no":"wa"}">${st==="ok"?"Zugesagt":st==="no"?"Abgesagt":mine?"Warte auf Antwort …":"Wartet auf deine Antwort"}</div>${st==="open"&&!mine?`<div class="a"><button class="btn pr sm" data-a="ptok" data-v="${p.iso}">Zusagen</button><button class="btn sm" data-a="ptno" data-v="${p.iso}">Absagen</button></div>`:""}${st==="ok"?`<div class="a">${p.iso.length===10&&!mitZeit(c,p.iso)?'<button class="btn pr sm" data-a="qpt">Uhrzeit vorschlagen</button>':""}<button class="btn sm" data-a="ics" data-v="${p.iso}">${ic("cal")}In den Kalender</button></div>`:""}${st!=="no"&&(st==="ok"||mine)&&!thLock(c)&&isoZ(p.iso).getTime()>Date.now()?`<button class="ptx" data-a="tmw0" data-v="${p.iso}">${st==="ok"?"Termin absagen":"Anfrage zurückziehen"}</button>`:""}${tm}</div>`}
   else if(p.t==="in"){cls=" kcd";inner=inHTML(c,p,mine,tm)}
   else if(p.t==="card"){cls=" kcd";inner=`<div class="wn"${mine?' style="text-align:right"':""}>${p.d.ro==="v"?mine?"Euer Vereinsprofil":"Vereinsprofil":mine?"Dein Steckbrief":"Steckbrief"}</div>${p.d.ro?miniRolle(p.d,mine?(P.wa&&USR?USR.id:""):c.pwa?c.pid:""):steck(p.d,true)}${tm}`}
   else{if(EMO.test(p.s.trim()))cls=" big";inner=(cls?`<span class="em">${esc(p.s.trim())}</span>`:esc(p.s))+tm}
@@ -2521,11 +2522,12 @@ function termine(){if(!LOG)return[];const o=new Map(),jetzt=Date.now();
   o.set(c.id+"|"+p.iso,{c,iso:p.iso,ort:p.ort,ts:p.ts,t,art:vor?"alt":st==="ok"?"fest":m.f==="m"?"raus":"rein"})}));
  return[...o.values()].sort((a,b)=>a.t-b.t)}
 const tmOffen=()=>termine().filter(x=>x.art==="rein"&&!thLock(x.c)).length;
-function tmKarte(x){const d=isoZ(x.iso),h=new Date(),mo=new Date();mo.setDate(mo.getDate()+1);const g=y=>d.toDateString()===y.toDateString(),v=esc(x.c.id)+"|"+x.iso,uhr=x.iso.length===10?"Uhrzeit noch offen":fmtT(d)+" Uhr",
-  tag=x.art==="alt"?"":g(h)?"Heute":g(mo)?"Morgen":"";
+function tmKarte(x){const jetzt=Date.now(),d=isoZ(x.iso),h=new Date(),mo=new Date();mo.setDate(mo.getDate()+1);const g=y=>d.toDateString()===y.toDateString(),v=esc(x.c.id)+"|"+x.iso,uhr=x.iso.length===10?"Uhrzeit noch offen":fmtT(d)+" Uhr",
+  weg=t=>thLock(x.c)||x.t<jetzt?"":`<button class="btn sm" data-a="tmx" data-v="${v}">${t}</button>`,tag=x.art==="alt"?"":g(h)?"Heute":g(mo)?"Morgen":"";
  return `<article class="tmk ${x.art}"><button class="tmo" data-a="tmc" data-v="${esc(x.c.id)}"><span class="tmd"><small>${esc(d.toLocaleDateString("de-DE",{weekday:"short"}).replace(".",""))}</small><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString("de-DE",{month:"short"}).replace(".",""))}</small></span><span class="tmi">${tag?`<em>${tag}</em>`:""}<b>${esc(x.c.n)}</b><span>${x.ts?"Testspiel":"Probetraining"} · ${uhr}</span>${x.ort?`<span>${esc(x.ort)}</span>`:""}</span>${ic("go","go")}</button>${
   x.art==="rein"&&!thLock(x.c)?`<div class="tma"><button class="btn pr sm" data-a="tmja" data-v="${v}">Zusagen</button><button class="btn sm" data-a="tmno" data-v="${v}">Absagen</button></div>`:
-  x.art==="fest"?`<div class="tma"><button class="btn sm" data-a="tmics" data-v="${v}">${ic("cal")}In den Kalender</button></div>`:
+  x.art==="fest"?`<div class="tma"><button class="btn sm" data-a="tmics" data-v="${v}">${ic("cal")}Kalender</button>${weg("Absagen")}</div>`:
+  x.art==="raus"?`<div class="tma">${weg("Anfrage zurückziehen")}</div>`:
   x.art==="alt"&&dueRatings().includes(x.c)?`<div class="tma"><button class="btn sm" data-a="rate" data-v="${esc(x.c.id)}">${ic("star")}Bewerten</button></div>`:""}</article>`}
 function renderTermine(){const e=$("tms");if(!e)return;
  if(!LOG){e.innerHTML='<div class="empty"><b>Deine Probetrainings</b><br>Melde dich an, dann siehst du hier alle Termine.<button class="btn pr" data-a="login">Anmelden</button></div>';return}
@@ -2535,8 +2537,20 @@ function renderTermine(){const e=$("tms");if(!e)return;
   (neu?`<button class="btn pr w tmn" data-a="tmn">${ic("cal")}Probetraining ausmachen</button>`:"")}
 const tmChats=()=>CV.filter(c=>c.sp==null&&!thLock(c));
 function tmWahl(){const l=tmChats();sheet(`<h3>Mit wem?</h3><p>Danach wählst du Tag und Uhrzeit.</p><div class="list" style="margin-top:14px">${l.map(c=>`<button class="li" data-a="tmw" data-v="${esc(c.id)}"><span class="g">${esc(c.n)}${c.ad?`<small>${esc(c.ad)}</small>`:""}</span>${ic("go","go")}</button>`).join("")}</div>`)}
+/* Absagen: erst nachfragen, auf Wunsch mit kurzer Nachricht. Beide Seiten sehen es sofort im Chat. */
+let TMX=null;
+function tmAbsage(cid,isoT){const c=CV.find(x=>String(x.id)===String(cid));if(!c||thLock(c))return;const st=ptStatus(c,isoT);if(st==="no"){toast("Der Termin ist schon abgesagt.");return}
+ const m=c.msgs.find(q=>{const p=parseMsg(q.b);return p.t==="pt"&&p.iso===isoT}),fest=st==="ok",ts=m&&parseMsg(m.b).ts||c.sp!=null;TMX={cid:c.id,iso:isoT,l:0};
+ sheet(`<h3>${fest?"Termin absagen?":"Anfrage zurückziehen?"}</h3><p>${ts?"Testspiel":"Probetraining"} mit ${esc(c.n)}, ${esc(fmtPT(isoT))}. ${esc(c.n)} sieht die Absage sofort.</p><label for="tmg">Kurze Nachricht dazu (freiwillig)</label><textarea id="tmg" rows="2" maxlength="200" placeholder="Zum Beispiel: Schaffe es leider nicht. Geht auch nächste Woche?"></textarea><div class="acts"><button class="btn dg w" data-a="tmxx">${fest?"Ja, absagen":"Ja, zurückziehen"}</button></div>`)}
+async function tmAbsageOk(){const X=TMX;if(!X||X.l)return;const c=CV.find(x=>String(x.id)===String(X.cid));if(!c)return;X.l=1;const txt=($("tmg")?$("tmg").value:"").trim().replace(/^::/,""),fest=ptStatus(c,X.iso)==="ok",g=tspZu(c),tg=X.iso.slice(0,10);
+ if(!await sendMsg(c.id,"::NO::"+X.iso)){X.l=0;return}
+ /* Beim Testspiel gehört zur Uhrzeit auch der zugesagte Tag */
+ if(X.iso.length>10&&c.msgs.some(m=>parseMsg(m.b).iso===tg)&&ptStatus(c,tg)==="ok")await sendMsg(c.id,"::NO::"+tg);
+ if(txt)await sendMsg(c.id,txt);await new Promise(r=>setTimeout(r,450));/* zweiter Tipp soll nicht dahinter landen */TMX=null;closeSheet();
+ if(fest&&g&&g.mine&&g.weg&&c.sp!=null){await sb.from("testspiele").update({vergeben:false}).eq("id",g.rid);await loadSpiele()}
+ renderAll();if(S.th)renderMsgs(true);toast(fest?"Abgesagt. Im Handy-Kalender musst du ihn selbst löschen.":"Anfrage zurückgezogen.",4500)}
 {const auf=v=>{const i=v.lastIndexOf("|"),id=v.slice(0,i);go(2);openThread(id);return v.slice(i+1)};
- Object.assign(A,{tmc:v=>{go(2);openThread(v)},tmja:v=>A.ptok(auf(v)),tmno:v=>A.ptno(auf(v)),tmics:v=>{const i=v.lastIndexOf("|");S.th=v.slice(0,i);A.ics(v.slice(i+1))},tmn:()=>tmWahl(),tmw:v=>{closeSheet();go(2);openThread(v);A.qpt()}});
+ Object.assign(A,{tmx:v=>{const i=v.lastIndexOf("|");tmAbsage(v.slice(0,i),v.slice(i+1))},tmw0:v=>{const c=curCV();if(c)tmAbsage(c.id,v)},tmxx:()=>tmAbsageOk(),tmc:v=>{go(2);openThread(v)},tmja:v=>A.ptok(auf(v)),tmno:v=>A.ptno(auf(v)),tmics:v=>{const i=v.lastIndexOf("|");S.th=v.slice(0,i);A.ics(v.slice(i+1))},tmn:()=>tmWahl(),tmw:v=>{closeSheet();go(2);openThread(v);A.qpt()}});
  const r0=renderInbox;renderInbox=()=>{r0();renderTermine()};
  const n0=nav;nav=()=>{n0();const nv=$("nv"),b=nv.querySelector('button[data-v="4"]'),n=tmOffen();if(b){let x=b.querySelector(".nb");if(n){if(!x){x=document.createElement("span");x.className="nb";b.appendChild(x)}x.textContent=n}else if(x)x.remove()}
   const pf=$("pfk"),an=S.view===3;nv.classList.toggle("ohne",an);pf.setAttribute("aria-current",an?"page":"false");
@@ -2574,7 +2588,7 @@ function tmZeig(){let e=$("tmb");if(!TM){if(e)e.remove();return}if(!e){e=documen
  e.innerHTML=`<div><b>Testmodus</b><button class="btn sm" data-a="tmaus">Beenden</button></div>${LOG&&AC?`<div class="tmr" role="group" aria-label="Ansicht wählen">${["Spieler","Verein","Trainer"].map(r=>`<button data-a="tmr" data-v="${r}" aria-pressed="${myRole()===r}">${r}</button>`).join("")}</div>`:""}`}
 /* Andere Rolle nur ansehen: Solange sie nicht die eigene ist, wird nichts gespeichert oder verschickt */
 const tFremd=()=>!!(TM&&AC&&AC.echt&&AC.echt!==AC.role);
-["aded","pub","tspub","fsave","foff","rdy","pesave","clubsv","alsave","aldel","deladok","tsweg","tsauf","tsdel","tsan","int","chatad","plchat","share","wkok","send","ptsend","ptok","ptno","qcard","inno","rx"].forEach(k=>{const f0=A[k];if(f0)A[k]=(v,t)=>tFremd()&&!/^t([vtp][01]\d$|-)/.test(String(v))?toast("Das ist nur die Testansicht. Hier wird nichts gespeichert."):f0(v,t)});
+["aded","pub","tspub","fsave","foff","rdy","pesave","clubsv","alsave","aldel","deladok","tsweg","tsauf","tsdel","tsan","int","chatad","plchat","share","wkok","send","ptsend","ptok","ptno","tmxx","qcard","inno","rx"].forEach(k=>{const f0=A[k];if(f0)A[k]=(v,t)=>tFremd()&&!/^t([vtp][01]\d$|-)/.test(String(v))?toast("Das ist nur die Testansicht. Hier wird nichts gespeichert."):f0(v,t)});
 {const s0=syncProfile;syncProfile=async()=>{if(tFremd())return;return s0()}}
 {const r0=renderAll;renderAll=()=>{r0();tmZeig()}}
 A.tmr=async v=>{if(!AC||!["Spieler","Verein","Trainer"].includes(v)||v===AC.role)return;if(!AC.echt)AC.echt=AC.role;AC.role=v;SU.v=0;SU.t="";SU.l=SU.p=SU.q="";SU.c.clear();await loadData();renderAll();window.scrollTo(0,0)};
@@ -2590,7 +2604,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="99828ae96fc8";let VZ=0;
+const VERS="d90d56cc361e";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
