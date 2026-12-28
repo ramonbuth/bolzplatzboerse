@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-fQD/cxHMgsK6mWTFLPQ136MiOCN/xeM9yAcZm/grcnQ='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2APSsxduOS2lr4krN62IABmRdJnYB7UMC3OzOT8Xalw=' 'sha256-Re6YLTZaX9mKDNoYqkG6HBuLI2CCqaztoQtn6GPEcvM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -151,7 +151,7 @@ h2.t{font-size:28px;font-weight:750;letter-spacing:-.03em;line-height:1.15;margi
 .bub .wn{display:block;font-size:13px;font-weight:650;color:var(--v3)}
 .row.m .bub .wn{color:#f9e7dc}
 .bub .tm{display:flex;justify-content:flex-end;gap:5px;font-size:11.5px;opacity:.75;margin-top:1px;white-space:normal}
-.bub .tk{letter-spacing:-3px;padding-right:3px}.bub .tk.seen{color:#a5e4ff}
+.hk{display:inline-flex;align-items:center}.hk svg{width:17px;height:11px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.hk.seen{color:#a5e4ff}
 .row.kcd .bub,.row.kpt .bub{background:none;padding:0;max-width:86%}
 .row.kcd .wn{margin-bottom:6px;color:var(--mute)!important}
 .sys{align-self:center;text-align:center;font-size:13.5px;font-weight:550;color:#86e8bd;margin:12px 0}
@@ -768,6 +768,22 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 .frk small{display:block;color:#ffb48a;font-weight:750;font-size:14px;margin-bottom:3px}.frk h3{font-size:19px;font-weight:800;line-height:1.2;overflow-wrap:anywhere;margin:0}.frk p{margin:6px 0 14px;color:var(--soft);font-size:15px;line-height:1.4}.frk>div{display:flex;flex-wrap:wrap;gap:8px}.frk .btn{flex:1 1 auto}
 .frk.in{margin:16px 0 0}
 .kas div{overflow:hidden}.kas span,.kas b{overflow:hidden;text-overflow:ellipsis}.kas div:last-child:not(:nth-child(2)){flex:none}
+
+/* Chat: Spielfeld im Hintergrund, klarere Blasen */
+.th{background:linear-gradient(#1a100c,#0b0a0a 45%)}
+.th>header{background:linear-gradient(120deg,#3a170c,#1c1310 60%);border-bottom:1px solid rgba(249,106,34,.45)}.th .who b{font-size:18px;font-weight:800;letter-spacing:-.01em}.th .who small{font-size:13.5px;color:#d9c3b6}
+.ml{background:radial-gradient(90% 45% at 50% 100%,rgba(229,61,19,.2),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640' fill='none' stroke='%23ffd9c2' stroke-opacity='.055' stroke-width='2'%3E%3Cpath d='M14 14H346V626H14zM14 320H346M96 14V104H264V14M96 626V536H264V626M140 14V46H220V14M140 626V594H220V626M142 104q38 34 76 0M142 536q38-34 76 0'/%3E%3Ccircle cx='180' cy='320' r='58'/%3E%3C/svg%3E") center/100% 100% no-repeat;padding:12px 14px 12px}
+.ds{align-self:center;margin:14px 0 8px;padding:4px 13px;border-radius:99px;background:rgba(255,241,232,.09);color:#e6d5cb;font-size:13px;font-weight:600}
+.bub{max-width:82%;padding:10px 14px 7px;font-size:16.5px;border-radius:18px}
+.row.t .bub{background:#2c2522;border:1px solid rgba(255,225,208,.13);border-bottom-left-radius:5px}.row.m .bub{background:linear-gradient(135deg,#d9360f,#b83c10);border-bottom-right-radius:5px;box-shadow:0 8px 18px -12px rgba(240,84,20,.9)}
+.bub .tm{font-size:12px;opacity:1;color:#c9b8ae;align-items:center;gap:5px;margin-top:2px}.row.m .bub .tm{color:#ffe0d1}.row.kcd.m .bub .tm,.row.kpt.m .bub .tm,.row.big.m .bub .tm{color:#c9b8ae}
+.row.kcd .wn{font-size:13.5px;font-weight:650;margin:0 4px 6px;color:#d9c3b6!important}.row.kcd .bub,.row.kpt .bub{box-shadow:none}.row.kcd .tm,.row.kpt .tm{margin:5px 4px 0 0}
+.ctx{background:rgba(255,241,232,.055);border-bottom:1px solid rgba(255,225,208,.09);padding:9px 16px}.ctx small{display:block;font-size:12.5px;line-height:1.25}.ctx b{font-size:15.5px;line-height:1.3}
+.qr{padding:9px 14px 3px}.qr button{height:42px;font-size:15px;font-weight:650;color:#ffe6d8;background:rgba(249,106,34,.13);border:1px solid rgba(249,122,60,.42)}.qr button:active{background:rgba(249,106,34,.35)}.qr .ic{color:#ffb48a}.qr:empty{display:none}
+.cp textarea{background:#231c19;border:1px solid rgba(255,225,208,.2);font-size:16.5px}.cp textarea:focus{border-color:#f96a22}
+.thl{margin:auto;padding:20px 16px;text-align:center;display:grid;justify-items:center}.thl .wa.gr,.thl .av{width:88px;height:95px}.thl .av{height:88px;font-size:28px}.thl .wa.gr img{width:88px;height:88px}.thl h3{font-size:23px;font-weight:800;margin:14px 0 4px;overflow-wrap:anywhere}.thl p{color:var(--soft);max-width:270px;margin:0;line-height:1.45}
+.bub .pt,.bub .int,.row.kcd .bub{white-space:normal}.row.kcd,.row.kpt{margin-top:9px}.th .who .wa{width:44px;height:48px}.th .who .wa img{width:44px;height:44px}
+.pt .st{padding:0;min-height:0;height:auto;margin:8px 0 0;display:block}.th .who .wa b{font-size:13px}
 </style>
 <style id="gross">
 /* ===== Großer Bildschirm: Menü links, Inhalt breit, Chat zweispaltig. Handy bleibt unverändert ===== */
@@ -1059,33 +1075,35 @@ ${a.mine&&frAlt(a)?`<div class="frk in"><p>${frText(a)}</p><button class="btn pr
 function renderInbox(){
  if(!LOG){$("inbox").innerHTML='<div class="empty">Melde dich an, um mit Vereinen und Spielern zu schreiben.<br><br><button class="btn pr" data-a="login">Anmelden</button></div>';return}
  $("inbox").innerHTML=CV.length?'<div class="list" style="margin:0">'+CV.map(c=>{const l=c.msgs.filter(m=>parseMsg(m.b).t!=="re").pop(),d=l?new Date(l.at):null;
-  return `<button class="cv ${c.unread?"un":""}" data-a="open" data-v="${esc(c.id)}">${c.role==="Verein"&&c.pwa?wap(c.n,c.pid,""):av(c.n,"",avUrl(c.pid,c.pav))}<div class="i"><div class="r1"><b>${esc(c.n)}</b><time>${d?(d.toDateString()===new Date().toDateString()?fmtT(d):dayLabel(d)):""}</time></div>${c.ad?`<span class="ra">${esc(c.ad)}</span>`:""}<div class="lm">${l?(l.f==="m"?"Du: ":"")+esc(prevText(l)):"Schreib die erste Nachricht"}</div></div>${c.unread?`<span class="un-b">${c.unread}</span>`:""}</button>`}).join("")+"</div>":`<div class="empty"><b>Noch keine Chats</b><br>${isV()?"Schreib einen Spieler an oder gib ein Gesuch auf. Antworten landen hier.":isT()?"Schreib einen Verein oder Spieler an. Antworten landen hier.":"Such dir ein Gesuch aus und tippe auf „Ich hab Interesse“. Antworten landen hier."}<button class="btn pr" data-a="go" data-v="1">${isV()?"Spieler suchen":isT()?"Zur Suche":"Gesuche ansehen"}</button></div>`}
+  return `<button class="cv ${c.unread?"un":""}" data-a="open" data-v="${esc(c.id)}">${c.role==="Verein"?wap(c.n,c.pwa?c.pid:"",""):av(c.n,"",avUrl(c.pid,c.pav))}<div class="i"><div class="r1"><b>${esc(c.n)}</b><time>${d?(d.toDateString()===new Date().toDateString()?fmtT(d):dayLabel(d)):""}</time></div>${c.ad?`<span class="ra">${esc(c.ad)}</span>`:""}<div class="lm">${l?(l.f==="m"?"Du: ":"")+esc(prevText(l)):"Schreib die erste Nachricht"}</div></div>${c.unread?`<span class="un-b">${c.unread}</span>`:""}</button>`}).join("")+"</div>":`<div class="empty"><b>Noch keine Chats</b><br>${isV()?"Schreib einen Spieler an oder gib ein Gesuch auf. Antworten landen hier.":isT()?"Schreib einen Verein oder Spieler an. Antworten landen hier.":"Such dir ein Gesuch aus und tippe auf „Ich hab Interesse“. Antworten landen hier."}<button class="btn pr" data-a="go" data-v="1">${isV()?"Spieler suchen":isT()?"Zur Suche":"Gesuche ansehen"}</button></div>`}
 
 /* ---------- Chat-Verlauf ---------- */
 function msgsHTML(c){let h="",ld="",prev=null;const RM=reacts(c);
- c.msgs.forEach(m=>{if(parseMsg(m.b).t==="re")return;const d=new Date(m.at),dy=d.toDateString();
+ c.msgs.forEach(m=>{if(parseMsg(m.b).t==="re"||prev&&prev.f===m.f&&prev.b===m.b&&parseMsg(m.b).t==="card")return;const d=new Date(m.at),dy=d.toDateString();
   if(dy!==ld){h+=`<div class="ds">${esc(dayLabel(d))}</div>`;ld=dy;prev=null}
   const p=parseMsg(m.b),mine=m.f==="m";
   if(p.t==="ni"){h+=`<div class="sys no">${mine?"Du hast abgesagt.":"Diesmal passt es leider nicht. Viel Erfolg bei der Suche!"}</div>`;prev=null;return}
   if(p.t==="ok"||p.t==="no"){h+=`<div class="sys ${p.t}">${c.sp!=null?"Testspiel":"Probetraining"} ${p.t==="ok"?"zugesagt":"abgesagt"} · ${esc(fmtPT(p.iso))}</div>`;prev=null;return}
-  const ng=!prev||prev.f!==m.f,tk=mine?`<span class="tk ${m.rd?"seen":""}">${m.rd?"✓✓":"✓"}</span>`:"",tm=`<span class="tm"><span>${fmtT(d)}</span>${tk}</span>`;
+  const ng=!prev||prev.f!==m.f,tk=mine?`<span class="hk${m.rd?" seen":""}" role="img" aria-label="${m.rd?"Gelesen":"Gesendet"}"><svg viewBox="0 0 19 12"><path d="M1.500 6.500l3.500 3.500 7-8${m.rd?"M8 9l1 1 7-8":""}"/></svg></span>`:"",tm=`<span class="tm"><span>${fmtT(d)}</span>${tk}</span>`;
   let inner,cls="";
   if(p.t==="pt"){cls=" kpt";const st=ptStatus(c,p.iso);
    inner=`<div class="pt"><div class="k">${p.ts?"Testspiel":"Probetraining"}</div><div class="d">${esc(fmtPT(p.iso))}</div>${p.iso.length===10&&!mitZeit(c,p.iso)?'<div class="o">Uhrzeit macht ihr im Chat aus</div>':""}${p.ort?`<div class="o">${esc(p.ort)}</div>`:""}<div class="st ${st==="ok"?"ok":st==="no"?"no":"wa"}">${st==="ok"?"Zugesagt":st==="no"?"Abgesagt":mine?"Warte auf Antwort …":"Wartet auf deine Antwort"}</div>${st==="open"&&!mine?`<div class="a"><button class="btn pr sm" data-a="ptok" data-v="${p.iso}">Zusagen</button><button class="btn sm" data-a="ptno" data-v="${p.iso}">Absagen</button></div>`:""}${st==="ok"?`<div class="a">${p.iso.length===10&&!mitZeit(c,p.iso)?'<button class="btn pr sm" data-a="qpt">Uhrzeit vorschlagen</button>':""}<button class="btn sm" data-a="ics" data-v="${p.iso}">${ic("cal")}In den Kalender</button></div>`:""}${tm}</div>`}
   else if(p.t==="in"){cls=" kcd";inner=inHTML(c,p,mine,tm)}
-  else if(p.t==="card"){cls=" kcd";inner=`<div class="wn" style="font-size:11.5px;font-weight:800;color:#f3d2bf;margin-bottom:6px;text-align:${mine?"right":"left"}">${mine?"Du":esc(c.n)} teilt ${p.d.ro==="v"?"das Vereinsprofil":"einen Steckbrief"}</div>${p.d.ro?miniRolle(p.d,mine?(P.wa&&USR?USR.id:""):c.pwa?c.pid:""):steck(p.d,true)}${tm}`}
-  else{if(EMO.test(p.s.trim()))cls=" big";inner=(ng&&!cls?`<span class="wn">${mine?"Du":esc(c.n)}</span>`:"")+(cls?`<span class="em">${esc(p.s.trim())}</span>`:esc(p.s))+tm}
+  else if(p.t==="card"){cls=" kcd";inner=`<div class="wn"${mine?' style="text-align:right"':""}>${p.d.ro==="v"?mine?"Euer Vereinsprofil":"Vereinsprofil":mine?"Dein Steckbrief":"Steckbrief"}</div>${p.d.ro?miniRolle(p.d,mine?(P.wa&&USR?USR.id:""):c.pwa?c.pid:""):steck(p.d,true)}${tm}`}
+  else{if(EMO.test(p.s.trim()))cls=" big";inner=(cls?`<span class="em">${esc(p.s.trim())}</span>`:esc(p.s))+tm}
   const rs=RM[m.id],rk=rs?Object.values(rs).filter(Boolean):[],op=String(S.rx)===String(m.id)&&!thLock(c);
   h+=`<div class="row ${mine?"m":"t"}${cls}${ng?" ng":""}"><div class="bub" data-a="msgt" data-v="${esc(m.id)}">${inner}</div></div>${rk.length?`<div class="rxs ${mine?"m":""}"><button data-a="msgt" data-v="${esc(m.id)}" aria-label="Reaktionen">${[...new Set(rk)].join("")}${rk.length>1?`<b>${rk.length}</b>`:""}</button></div>`:""}${op?`<div class="rxb ${mine?"m":""}">${RX.map(e=>`<button data-a="rx" data-v="${esc(m.id)}|${e}" class="${rs&&rs.m===e?"on":""}" aria-label="Mit ${e} reagieren">${e}</button>`).join("")}</div>`:""}`;prev=m});
- return h||'<div class="empty" style="margin:30px 10px">Noch keine Nachrichten.<br>Sag Hallo 👋 oder schlage direkt ein Probetraining vor.</div>'}
+ return h||`<div class="thl">${c.role==="Verein"?wap(c.n,c.pwa?c.pid:"","gr"):av(c.n,"",avUrl(c.pid,c.pav))}<h3>${esc(c.n)}</h3><p>Schreib die erste Nachricht. Unten findest du fertige Fragen zum Antippen.</p></div>`}
+/* Schnellantworten: Was schon geschickt ist, verschwindet aus der Leiste */
+function qrHTML(c){const da=x=>c.msgs.some(m=>m.f==="m"&&String(m.b).endsWith(x));return `<button data-a="qpt">${ic("cal")}${c.sp!=null?"Uhrzeit vorschlagen":"Probetraining"}</button>${da(kartenJson())?"":`<button data-a="qcard">${ic("card")}${isV()?"Unser Profil":"Mein Steckbrief"}</button>`}${quick().filter(q=>!da(q[1])).map(q=>`<button data-a="q" data-v="${esc(q[1])}">${esc(q[0])}</button>`).join("")}`}
 function renderMsgs(toBottom){const c=curCV(),ml=$("ml");if(!c||!ml)return;const near=ml.scrollHeight-ml.scrollTop-ml.clientHeight<150,top=ml.scrollTop;
- ml.innerHTML=msgsHTML(c);if(toBottom||near)ml.scrollTop=ml.scrollHeight;else ml.scrollTop=top}
+ ml.innerHTML=msgsHTML(c);{const q=$("qr"),h=q?qrHTML(c):"";if(q&&q.dataset.h!==h){const l=q.scrollLeft;q.dataset.h=h;q.innerHTML=h;q.scrollLeft=l}}if(toBottom||near)ml.scrollTop=ml.scrollHeight;else ml.scrollTop=top}
 function buildThread(c){const ad=ADS.find(a=>a.rid===c.adId);
  $("th").hidden=false;S.rx=null;
- $("th").innerHTML=`<header><button class="ib" data-a="back" aria-label="Zurück">${ic("back")}</button><button class="who" data-a="pprof">${c.role==="Verein"&&c.pwa?wap(c.n,c.pid,""):av(c.n,"",avUrl(c.pid,c.pav))}<div style="min-width:0"><b>${esc(c.n)}</b><small>${c.role?esc(c.role)+" · ":""}Profil ansehen</small></div></button><button class="ib" data-a="tmenu" aria-label="Mehr">${ic("dots")}</button></header>
-${c.ad?`<button class="ctx" data-a="ctxad">${ic("horn")}<div><b>${esc(c.ad)}</b></div>${ad?ic("go","go"):""}</button>`:""}
+ $("th").innerHTML=`<header><button class="ib" data-a="back" aria-label="Zurück">${ic("back")}</button><button class="who" data-a="pprof">${c.role==="Verein"?wap(c.n,c.pwa?c.pid:"",""):av(c.n,"",avUrl(c.pid,c.pav))}<div style="min-width:0"><b>${esc(c.n)}</b><small>${c.role?esc(c.role)+" · ":""}Profil ansehen</small></div></button><button class="ib" data-a="tmenu" aria-label="Mehr">${ic("dots")}</button></header>
+${c.ad?`<button class="ctx" data-a="ctxad">${ic("horn")}<div><small>Es geht um</small><b>${esc(c.ad)}</b></div>${ad?ic("go","go"):""}</button>`:""}
 ${rtBanner(c)}<div class="ml" id="ml"></div>
-${thLock(c)?`<p class="lock">${lockTxt(c)}</p>`:`<div class="qr"><button data-a="qpt">${ic("cal")}${c.sp!=null?"Uhrzeit vorschlagen":"Probetraining"}</button><button data-a="qcard">${ic("card")}${isV()?"Unser Profil":"Mein Steckbrief"}</button>${quick().map(q=>`<button data-a="q" data-v="${esc(q[1])}">${esc(q[0])}</button>`).join("")}</div>
+${thLock(c)?`<p class="lock">${lockTxt(c)}</p>`:`<div class="qr" id="qr"></div>
 <div id="emp" class="emp" hidden></div>
 <div class="cp"><button class="emb" data-a="emo" aria-label="Emojis" aria-expanded="false">${ic("smile")}</button><textarea id="mi" rows="1" maxlength="1000" placeholder="Nachricht schreiben …" aria-label="Nachricht"></textarea><button class="snd" data-a="send" aria-label="Senden"><svg viewBox="0 0 24 24"><path d="M3 20.5v-6l9-2.5-9-2.5v-6L22 12z"/></svg></button></div>`}`;
  renderMsgs(true)}
@@ -1167,8 +1185,10 @@ function addMsg(r){if(SEEN[r.id])return;SEEN[r.id]=1;const c=CV.find(x=>String(x
  if(!mine){if(String(S.th)===String(c.id)&&!$("th").hidden)markRead(c.id);else if(parseMsg(r.body).t!=="re"){c.unread++;notify("Neue Nachricht von "+c.n,prevText(c.msgs[c.msgs.length-1]).slice(0,60))}}
  if(String(S.th)===String(c.id))renderMsgs(mine);renderInbox();nav();renderHero();renderProfile()}
 function onMsgUpdate(r){const c=CV.find(x=>String(x.id)===String(r.conversation_id));if(!c)return;const m=c.msgs.find(x=>x.id===r.id);if(m){m.rd=!!r.read_at;if(String(S.th)===String(c.id))renderMsgs(false)}}
-async function sendMsg(cid,text){text=String(text).slice(0,1000);const r=await sb.from("messages").insert({conversation_id:cid,body:text}).select().single();
- if(r.error){toast(/rolle/.test(r.error.message||"")?"Nachrichten gibt es nur zwischen Spielern und Vereinen.":"Die Nachricht konnte nicht gesendet werden.");return false}addMsg(r.data);return true}
+/* Doppeltes Tippen schickt nichts doppelt */
+let SNZ={k:"",t:0},QRT=0;const qrFrei=()=>{const n=Date.now();if(n-QRT<900)return false;QRT=n;return true};
+async function sendMsg(cid,text){text=String(text).slice(0,1000);const sk=cid+"|"+text;if(SNZ.k===sk&&Date.now()-SNZ.t<2000)return true;SNZ={k:sk,t:Date.now()};const r=await sb.from("messages").insert({conversation_id:cid,body:text}).select().single();
+ if(r.error){SNZ={k:"",t:0};toast(/rolle/.test(r.error.message||"")?"Nachrichten gibt es nur zwischen Spielern und Vereinen.":"Die Nachricht konnte nicht gesendet werden.");return false}addMsg(r.data);return true}
 async function loadChats(){if(!sb||!LOG||!USR)return;
  try{const cl=f=>sb.from("conversations").select(f).order("last_message_at",{ascending:false}).limit(50);let c=await cl("id,ad_id,spiel_id,user_a,user_b,last_message_at");if(c.error)c=await cl("id,ad_id,user_a,user_b,last_message_at");
   if(c.error)return;
@@ -1299,7 +1319,7 @@ const A={
  open:v=>openThread(v),
  back:()=>{$("th").hidden=true;$("th").innerHTML="";S.th=null;renderInbox();nav()},
  send:()=>sendInput(),
- q:async v=>{const c=curCV();if(c)await sendMsg(c.id,v)},
+ q:async v=>{const c=curCV();if(c&&qrFrei())await sendMsg(c.id,v)},
  qpt:()=>{if(!curCV()){toast("Öffne zuerst einen Chat.");return}ptSheet()},
  ptd:(v,t)=>{PT.d=v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t))},
  ptt:(v,t)=>{PT.t=v;[...t.parentNode.children].forEach(b=>b.classList.toggle("on",b===t))},
@@ -1307,7 +1327,7 @@ const A={
  ptok:async v=>{const c=curCV();if(c&&await sendMsg(c.id,"::OK::"+v))toast("Zugesagt. Du kannst den Termin in deinen Kalender legen.")},
  ptno:async v=>{const c=curCV();if(c)await sendMsg(c.id,"::NO::"+v)},
  ics:v=>{const c=curCV();if(c)icsFor(c,v)},
- qcard:async()=>{const c=curCV();if(!c)return;await sendMsg(c.id,"::CARD::"+kartenJson())},
+ qcard:async()=>{const c=curCV();if(!c||!qrFrei())return;await sendMsg(c.id,"::CARD::"+kartenJson())},
  pprof:()=>pprof(),
  ctxad:()=>{const c=curCV();const a=c&&ADS.find(x=>x.rid===c.adId);if(a)openAd(a.id)},
  nxt:()=>{const n=nextEvent();if(n){go(2);openThread(n.c.id)}},
@@ -1753,7 +1773,7 @@ const myRole=()=>AC&&AC.role||"Spieler";
 const canWrite=a=>myRole()==="Trainer"||(myRole()==="Verein"?a.k==="s":a.k==="v");
 const thLock=c=>!!(c&&c.sp==null&&c.role&&c.role===myRole());
 const lockTxt=()=>"Nachrichten gibt es nur zwischen Spielern, Trainern und Vereinen, nicht unter "+({Spieler:"Spielern",Verein:"Vereinen",Trainer:"Trainern"}[myRole()]||"Spielern")+".";
-const quick=()=>curCV()&&curCV().sp!=null?[["Trikotfarbe?","Welche Trikotfarbe habt ihr?"],["Schiri?","Kümmert ihr euch um den Schiedsrichter?"],["Ist noch frei?","Ist der Termin noch frei?"]]:myRole()==="Spieler"?[["Wann ist Training?","Wann findet das Training statt?"],["Noch frei?","Ist die Stelle noch frei?"]]:[["Interesse","Wir haben Interesse an dir 👍"],["Noch auf der Suche?","Bist du noch auf der Suche?"],["Letzter Verein?","Wo hast du zuletzt gespielt?"]];
+const quick=()=>curCV()&&curCV().sp!=null?[["Trikotfarbe?","Welche Trikotfarbe habt ihr?"],["Schiri?","Kümmert ihr euch um den Schiedsrichter?"],["Termin noch frei?","Ist der Termin noch frei?"]]:myRole()==="Spieler"||myRole()==="Trainer"&&curCV()&&curCV().role==="Verein"?[["Sucht ihr noch?",myRole()==="Trainer"?"Sucht ihr noch einen Trainer?":"Sucht ihr noch jemanden?"],["Wann ist Training?","Wann ist bei euch Training?"],["Wo trainiert ihr?","Wo trainiert ihr?"]]:[["Interesse",myRole()==="Trainer"?"Ich habe Interesse an dir 👍":"Wir haben Interesse an dir 👍"],["Noch auf der Suche?","Bist du noch auf der Suche?"],["Letzter Verein?","Wo hast du zuletzt gespielt?"]];
 function reacts(c){const R={};c.msgs.forEach(m=>{const p=parseMsg(m.b);if(p.t==="re")(R[p.id]=R[p.id]||{})[m.f]=p.e});return R}
 function emoPanel(i){const e=$("emp");if(!e)return;e.innerHTML=`<div class="emt">${EMOS.map((g,k)=>`<button data-a="emt" data-v="${k}" aria-pressed="${k===i}">${g[0]}</button>`).join("")}</div><div class="emg">${EMOS[i][1].split(" ").map(x=>`<button data-a="emi" data-v="${x}" aria-label="Emoji ${x}">${x}</button>`).join("")}</div>`}
 Object.assign(A,{
@@ -2448,7 +2468,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="247192cd49b2";let VZ=0;
+const VERS="bdb387536a0c";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
