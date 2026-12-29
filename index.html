@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-NokM3Mv8jW4nFo9sBO3Y2AzgKnS38ZBmehoTwIO9IIs='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-ZD8v2/ZboLwMUAkyLYT7R6qNpa0iAMWveec4y1NEwuo='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -846,6 +846,50 @@ body::before{display:none}
 html.hd .bg i:nth-child(1){opacity:.1}html.hd .bg i:nth-child(2){opacity:.05}
 /* Doppeltippen zoomt nicht mehr. Mit zwei Fingern zoomen geht weiter. */
 *{touch-action:manipulation}
+/* ===== Neu dabei und Spielerkarte mit Foto ===== */
+#nd:not(:empty){margin-top:18px}.ndt{margin:0 2px;font-size:17px;font-weight:750;letter-spacing:-.01em}
+.ndr{display:flex;gap:6px;margin:10px -16px 0;padding:3px 13px 4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}.ndr::-webkit-scrollbar{display:none}
+.ndb{flex:none;width:80px;align-content:start;display:grid;justify-items:center;gap:1px;text-align:center}
+.ndk{width:68px;height:68px;margin-bottom:6px;padding:3px;border-radius:50%;background:conic-gradient(from 210deg,#d42e0c,#ff9a3c,#d42e0c);display:grid;place-items:center}
+.ndb.ges .ndk{background:#4a3a33}.ndk>*{width:62px;height:62px;border-radius:50%;border:3px solid #15100e;background:#2a201c;overflow:hidden;display:grid;place-items:center;position:relative}
+.ndk .wa{width:36px;height:41px;filter:none}.ndk .wa b{font-size:12px}.ndk .wa img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.ndb>b{max-width:78px;font-size:14px;font-weight:700;line-height:1.25;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.ndb>small{max-width:78px;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spf{position:relative;display:grid;place-items:center;overflow:hidden;background:#2a201c}.spf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spt{position:relative;display:grid;place-items:center;width:70%}.spt svg{width:100%;fill:#a4480f}.spt b{position:absolute;font-size:12px;font-weight:800;color:#fff;margin-top:3px}
+.kl .kaw .spf{width:54px;height:62px;border-radius:14px}.kl .spt{width:46px}
+.ad.fk{display:block;position:relative;padding:0;overflow:hidden;border-radius:24px;border:1px solid rgba(255,226,208,.2);background:#191412;box-shadow:0 14px 28px -20px rgba(240,84,20,.7)}
+.fkb{position:relative;height:262px;overflow:hidden;background:#2a1710}.fkb>img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}.fkb::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#191412)}
+.fk.ohne .fkb{height:190px;background:linear-gradient(120deg,#9c2008,#e2621f);display:grid;place-items:center;color:rgba(255,255,255,.3)}.fk.ohne .spt{width:120px}.fk.ohne .spt svg{fill:#fff}.fk.ohne .spt b{font-size:28px;color:#b93a0c}
+.fkl{position:absolute;left:14px;top:14px;padding:5px 11px;border-radius:9px;background:linear-gradient(120deg,#d42e0c,#f07a20);color:#fff;font-size:13.500px;font-weight:750}
+.ad.fk .fv{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;background:rgba(20,14,12,.62);display:grid;place-items:center}
+.fkt{position:relative;margin-top:-46px;padding:0 18px 18px}.ad.fk h4{margin:0;font-size:29px;font-weight:850;letter-spacing:-.03em;line-height:1.12;text-transform:none;text-shadow:0 2px 12px #000a}
+.fkt p{margin:3px 0 0;font-size:16px;color:var(--soft)}.fkt p b{color:#ffb48a;font-weight:700}.fkt q{display:block;margin-top:10px;font-size:15.500px;line-height:1.45;color:#eadcd3;quotes:"„" "“"}
+.fkz{display:flex;gap:10px;margin-top:14px}.fkz>div{flex:1;min-width:0;padding:10px 13px;border-radius:13px;background:#2a211d}.fkz b{display:block;font-size:16px;font-weight:750;overflow-wrap:anywhere}.fkz small{font-size:13px;color:var(--mute)}
+.spg{height:230px;width:100%;margin:0 0 14px!important;padding:0!important;border-radius:18px;overflow:hidden;background:#2a1710}.spg img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.ndb.ve{width:92px}.ndb.ve>b,.ndb.ve>small{max-width:90px}.ndb.ve>b{font-size:13.500px}
+.ad.fk::before{display:none!important}.fkb>img{object-position:50% 0}.fkb::after{inset:38% 0 -1px;background:linear-gradient(transparent,#191412ee 72%,#191412)}
+/* ---- zweite Fassung: weniger, ruhiger, freundlicher ---- */
+#bn{display:none}
+.st2{padding:6px 2px 0}.st2 h1{margin:0;font-size:28px;font-weight:850;letter-spacing:-.035em;line-height:1.14;overflow-wrap:anywhere}.st2>p{margin:6px 0 0;font-size:16.500px;line-height:1.4;color:var(--soft)}
+.s2z{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.s2z .whp{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0;padding:0 14px;border-radius:13px;border:0;background:#2a211d;color:#f3e6de;font-size:15px;font-weight:650}.s2z .whp .ic{width:17px;height:17px;color:#ff9a5c}
+#nd:not(:empty){margin-top:24px}.ndt{font-size:19px;font-weight:800;letter-spacing:-.02em}.ndr{gap:8px;margin-top:12px}.ndb{width:82px}.ndk{width:76px;height:76px}.ndk>*{width:70px;height:70px}.ndb>b{font-size:14.500px;font-weight:650}.ndb.ve{width:94px}.ndb.ve>b{font-size:14px}
+.stk{margin-top:26px!important}
+.fkb{height:290px}.fkb::after{inset:46% 0 -1px}.fkt{margin-top:-92px}.ad.fk h4{font-size:31px}.fkt p{font-size:16.500px;color:#f0e2d9}.fkt .btn{margin-top:15px;pointer-events:none}
+.fk.ohne .fkb{height:230px}.fk.ohne .spt{margin-bottom:56px}
+.ad.ka.kl.ein{padding:13px 48px 13px 13px;gap:15px;border-radius:20px}.ein .kaw{width:66px}.ka.ein .kaw .spf{width:66px;height:70px;border-radius:16px}.ka.ein .kaw .wa{width:58px;height:65px;margin:auto}.ein .spt{width:56px}.ein .spf .spt{width:48px}
+.ad.ka.ein h4{font-size:19px;margin:0!important}.ad.ka.ein .kan{font-size:15.500px;color:var(--soft);margin-top:2px;-webkit-line-clamp:1}.ein .kin{margin:1px 0 0!important;font-size:15px}.ein>.go{position:absolute;right:16px;top:50%;margin-top:-9px;width:18px;height:18px;color:var(--mute)}
+.s2k{display:grid;gap:10px;margin-top:22px}.s2k:empty{display:none}.s2l{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;border-radius:20px;background:#211a17;text-align:left}.s2l>span:first-child{flex:none;width:44px;height:44px;border-radius:14px;background:#3a2218;color:#ff9a5c;display:grid;place-items:center}.s2l .g{flex:1;min-width:0}.s2l b{display:block;font-size:16.500px;font-weight:700;line-height:1.3}.s2l small{display:block;font-size:14.500px;color:var(--mute);margin-top:1px}.s2l>.go{width:18px;height:18px;color:var(--mute)}
+.spg{position:relative;height:310px}.spg::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#120c0af2)}.spg>div{position:absolute;left:18px;right:18px;bottom:15px;z-index:1}.spg h3{margin:0;font-size:30px;font-weight:850;letter-spacing:-.03em}.spg p{margin:2px 0 0;font-size:16.500px;color:#f0e2d9}
+.spg.ohne{height:220px;display:grid;place-items:center;background:linear-gradient(120deg,#9c2008,#e2621f);color:rgba(255,255,255,.3)}.spg.ohne .spt{width:112px;margin-bottom:60px}.spg.ohne .spt svg{fill:#fff}.spg.ohne .spt b{font-size:26px;color:#b93a0c}
+.spq{margin:0 2px;font-size:17px;line-height:1.5;color:#f0e2d9}.fkz small{display:block}.spm{display:flex;gap:6px;justify-content:space-between;margin:10px 0 4px}.spm .lk{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:15px}
+@media (max-width:350px){.ndb{width:74px}.ndk{width:68px;height:68px}.ndk>*{width:62px;height:62px}}
+.st2 h1.lg2{font-size:23px}.st2>p{margin-top:4px}.s2z{gap:7px;flex-wrap:nowrap}.s2z .whp{padding:0 11px;font-size:14px;gap:6px;white-space:nowrap;min-width:0}.s2z .whp span{overflow:hidden;text-overflow:ellipsis}
+#nd:not(:empty){margin-top:20px}.ndr{margin-top:10px}.ndk{width:72px;height:72px}.ndk>*{width:66px;height:66px}.stk{margin-top:20px!important}
+.fkb{height:276px}.fkb::after{inset:40% 0 -1px;background:linear-gradient(transparent,#191412e0 58%,#191412)}.spg::after{inset:44% 0 0;background:linear-gradient(transparent,#120c0ae8 62%,#120c0a)}
+.s2k{margin-top:16px}
+@media (max-width:350px){.s2z{flex-wrap:wrap}}
+.spg h3,.ad.fk h4{color:#fff}
+.fos{display:flex;align-items:center;gap:13px;margin-top:16px;padding:13px 14px;border-radius:16px;background:#2a211d}.fos img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}.fos .g{flex:1;min-width:0}.fos b{display:block;font-size:16px;font-weight:700}.fos small{display:block;font-size:14px;line-height:1.4;color:var(--mute)}
 </style>
 <style id="klein" media="(max-width:899.98px),(max-height:559.98px)">
 /* Nur Handy. Eigene Datei, damit hd.js sie auch bei "Desktopwebsite" einschalten kann. */
@@ -1702,7 +1746,7 @@ const LEGAL={
  ds:["Datenschutz",LGL(`<h4>1. Wer ist verantwortlich?</h4><p>${A_N}<br>${A_S}<br>${A_O}<br>E-Mail: ${A_M}</p>
 <h4>2. Welche Daten verarbeiten wir?</h4><p><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Prüfwert gespeichert, nicht lesbar), Name und Rolle.</p><p><b>Profil:</b> Position, Alter, Verein, Wunschliga, bisher höchste Liga, Umkreis, Größe, starker Fuß, Stärken, Kurztext, Stationen, Spielerfahrung, Saisonzahlen, Trainingstage, Links und Suchalarme. Bei Trainern auch Lizenz, Erfahrung, Spielsystem und gesuchte Aufgabe. Bei Vereinen auch Ort, Adresse vom Sportplatz, Trainingszeit, Angebote für Spieler, Ansprechpartner, Website und Wappen. Bis auf Name, Position, Alter, Wunschliga, bisher höchste Liga und Umkreis sind die Angaben freiwillig. Das gilt auch für das Profilfoto.</p><p><b>Testspiele:</b> Verein, Mannschaft, Tag, Ort, Adresse vom Sportplatz und dein Text. Das sehen angemeldete Vereine und Trainer.</p><p><b>Nutzung:</b> Gesuche, Vereinsseiten, Chatnachrichten mit Uhrzeit und Lesestatus, Termine, Bewertungen, Meldungen und Sperren mit Grund. Dazu, dass du die AGB und dein Mindestalter bestätigt hast.</p><p><b>Warteliste:</b> Stadt und Rolle, wenn du dich einträgst. Deine E-Mail-Adresse nur, wenn du sie freiwillig angibst.</p><p><b>Wünsche und Fehler:</b> Schickst du uns über „Was fehlt dir?“ eine Nachricht, speichern wir Text, Art und Zeitpunkt zu deinem Konto.</p><p><b>Verein der Woche:</b> Stellen wir einen Verein vor, zeigen wir mit seinem Einverständnis Name, Wappen, Ort, Liga und einen kurzen Text.</p><p><b>Technik:</b> Beim Aufruf fallen bei unseren Dienstleistern IP-Adresse, Zeitpunkt und Browserdaten an.</p>
 <h4>3. Wofür und auf welcher Grundlage?</h4><p>Konto, Profil, Gesuche, Chat und Bestätigungsmail brauchen wir, um dir die App bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO). Meldungen, Sperren und technische Daten dienen der Sicherheit und dem Schutz vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO). Auch deine Wünsche und Fehlerhinweise nutzen wir auf dieser Grundlage, um die App zu verbessern. Profilfoto und Benachrichtigungen gibt es nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit widerrufen, indem du das Foto entfernst oder die Hinweise abschaltest. Auch die E-Mail auf der Warteliste speichern wir nur mit deiner Einwilligung und nur, um dir den Start in deiner Stadt mitzuteilen. Schreib uns, dann löschen wir sie.</p>
-<h4>4. Wer sieht deine Daten?</h4><p>Gesuche und Vereinsseiten können ${PRIV?"angemeldete Nutzer":"alle Besucher der App"} sehen. Dein Profil sehen Nutzer, mit denen du chattest. Zeigst du Interesse an einem Gesuch, bekommt der Verein deinen Steckbrief. Schaltest du „Wechselbereit“ ein, sehen angemeldete Vereine und Trainer deinen Vornamen, dein Alter, Position, Wunschliga, bisher höchste Liga, Ort, Bereich (Herren oder Frauen) und deinen Kurztext. Das ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO), erst ab 18 Jahren möglich, jederzeit abschaltbar und endet nach 60 Tagen. Bewertungen sehen angemeldete Nutzer. Chats sehen nur die beiden Beteiligten. Meldet einer von euch den Chat, kann der Betreiber die letzten 30 Nachrichten bis zur Meldung lesen, um den Fall zu prüfen. Jeder Zugriff wird notiert. Profilfotos liegen in einem öffentlichen Ordner: Wer den genauen Link kennt, kann das Bild öffnen. </p><p><b>Verwaltung:</b> Der Betreiber kann Konten verwalten. Er sieht dabei Name, Rolle, Anmeldetag, letzte Anmeldung, Profiltext, Bilder, Gesuche, Testspiele, Meldungen und deine Nachrichten aus „Was fehlt dir?“ und kann nach deiner E-Mail-Adresse suchen. Löschungen und Sperren werden mit Grund notiert.</p>
+<h4>4. Wer sieht deine Daten?</h4><p>Gesuche und Vereinsseiten können ${PRIV?"angemeldete Nutzer":"alle Besucher der App"} sehen. Dein Profil sehen Nutzer, mit denen du chattest. Zeigst du Interesse an einem Gesuch, bekommt der Verein deinen Steckbrief. Schaltest du „Wechselbereit“ ein, sehen angemeldete Vereine und Trainer deinen Vornamen, dein Alter, Position, Wunschliga, bisher höchste Liga, Ort, Bereich (Herren oder Frauen) und deinen Kurztext. Dein Foto sehen sie nur, wenn du „Mein Foto zeigen“ einschaltest. Das ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO), erst ab 18 Jahren möglich, jederzeit abschaltbar und endet nach 60 Tagen. Bewertungen sehen angemeldete Nutzer. Chats sehen nur die beiden Beteiligten. Meldet einer von euch den Chat, kann der Betreiber die letzten 30 Nachrichten bis zur Meldung lesen, um den Fall zu prüfen. Jeder Zugriff wird notiert. Profilfotos liegen in einem öffentlichen Ordner: Wer den genauen Link kennt, kann das Bild öffnen. </p><p><b>Verwaltung:</b> Der Betreiber kann Konten verwalten. Er sieht dabei Name, Rolle, Anmeldetag, letzte Anmeldung, Profiltext, Bilder, Gesuche, Testspiele, Meldungen und deine Nachrichten aus „Was fehlt dir?“ und kann nach deiner E-Mail-Adresse suchen. Löschungen und Sperren werden mit Grund notiert.</p>
 <h4>5. Welche Dienstleister nutzen wir?</h4><p><b>Supabase</b> (Supabase Pte. Ltd., Singapur): Datenbank, Anmeldung, Chat und Bilder. Serverstandort: ${A_R}.</p><p><b>GitHub Pages</b> (GitHub Inc., USA): Auslieferung der App.</p><p><b>Brevo</b> (Sendinblue SAS, Frankreich): Versand der Bestätigungsmail. Dafür wird deine E-Mail-Adresse übermittelt.</p><p><b>IONOS</b> (Deutschland): Verwaltung unserer Internetadresse.</p><p>Bei Anbietern mit Sitz außerhalb der EU können Daten auch dorthin gelangen. Grundlage sind dann ein Angemessenheitsbeschluss (für die USA das EU-US Data Privacy Framework) oder die Standardvertragsklauseln der EU-Kommission.</p><p><b>Nachrichten aufs Handy</b> (Android-App: Firebase Cloud Messaging, Google Ireland Ltd., Irland): nur wenn du sie einschaltest (Art. 6 Abs. 1 lit. a DSGVO). Wir speichern dann eine Geräte-Nummer. In der App auf dem iPhone oder im Browser läuft das über den Dienst deines Browsers (Apple, Google, Mozilla oder Microsoft), der Inhalt ist dabei verschlüsselt. In der Android-App bekommt Google diese Nummer, den Namen des Absenders und einen kurzen Hinweis wie „hat dir geschrieben“, bei Terminen auch Tag und Uhrzeit, aber nicht den Text deiner Nachricht. Schaltest du es aus oder meldest dich ab, löschen wir die Nummer.</p><p><b>Google</b> (Google Ireland Ltd., Irland): nur wenn du „Mit Google anmelden“ wählst. Google erfährt dann, dass du dich hier anmeldest. Wir bekommen von Google deine E-Mail-Adresse, deinen Namen und die Adresse deines Profilbilds.</p><p>Tippst du auf „Route öffnen“, wechselst du zu Google Maps. Erst dann werden Start- und Zielort an Google übermittelt.</p>
 <h4>6. Speicher auf deinem Gerät</h4><p>Wir setzen keine Werbe- oder Analyse-Cookies ein. Die App speichert auf deinem Gerät nur, was sie zum Funktionieren braucht: Anmeldung, Standort-Auswahl, Merkliste, Profil, Einstellungen und deine Schritte im Wechsel-Helfer (§ 25 Abs. 2 TDDDG).</p>
 <h4>7. Wie lange speichern wir?</h4><p>Bis du die Inhalte oder dein Konto löschst. Das geht unter Profil → Konto. Gesuche blenden wir für andere aus, wenn du sie 37 Tage lang nicht bestätigst oder änderst. Du siehst sie weiter und kannst sie wieder einblenden oder löschen. Einträge auf der Warteliste löschen wir spätestens nach einem Jahr, Nachrichten aus „Was fehlt dir?“ ebenso. Meldungen und Notizen zu Löschungen und Sperren bewahren wir auf, solange es zum Schutz der Nutzer nötig ist. Dienstleister löschen Protokolle und Sicherungen nach ihren eigenen Fristen.</p>
@@ -1872,7 +1916,7 @@ Object.assign(A,{
 /* ===== Vereine suchen, Spieler zeigen Interesse. Spieler sind nur auf eigenen Wunsch und nur für Vereine und Trainer sichtbar ===== */
 async function loadPlayers(){await loadSpiele();PL=[];const old=MEL;MEL=null;if(!LOG||!USR)return;const r=await sb.from("suchende").select("*").order("seit",{ascending:false}).limit(200);if(r.error||!Array.isArray(r.data)){MEL=old;return}
  r.data.forEach(x=>{if(x.user_id===USR.id){if(Date.now()-new Date(x.seit)<60*864e5)MEL=x;return}
-  if(!CITY[x.ort]||!CAT.includes(x.position))return;PL.push({id:"p"+x.user_id,pl:1,uid:x.user_id,k:"s",c:x.position,t:String(x.vorname||"Spieler")+", "+num(x.jahre,16,80,0),x:x.text||"",l:LG.includes(x.liga)?x.liga:"",hz:hzOk(x.hoechste),o:x.ort,f:x.frauen?1:0,at:x.seit,a:rel(x.seit),tr:null,vb:null})});
+  if(!CITY[x.ort]||!CAT.includes(x.position))return;PL.push({id:"p"+x.user_id,pl:1,uid:x.user_id,k:"s",c:x.position,t:String(x.vorname||"Spieler")+", "+num(x.jahre,16,80,0),x:x.text||"",l:LG.includes(x.liga)?x.liga:"",hz:hzOk(x.hoechste),av:num(x.foto,0,9e12,0),o:x.ort,f:x.frauen?1:0,at:x.seit,a:rel(x.seit),tr:null,vb:null})});
  if(myRole()==="Spieler")P.ready=!!MEL}
 const cardJson=()=>JSON.stringify({n:P.name||"Spieler",c:P.cat,s:P.st,cl:P.club,l:P.wish,h:P.hz,a:P.age,r:1,z:[P.sp,P.to,P.as]});
 const adConv=a=>LOG?CV.find(c=>c.adId!=null&&c.adId===a.rid):null;
@@ -1888,21 +1932,22 @@ async function plChat(uid){const a=PL.find(p=>p.uid===uid);closeSheet();if(!a)re
  await loadChats();const c=CV.find(x=>String(x.id)===String(r.data));if(!c)return;go(2);openThread(c.id);const mi=$("mi");if(mi&&!c.msgs.length)mi.value="Hallo "+a.t.split(",")[0]+", wir suchen für "+a.c+" und würden dich gern kennenlernen."}
 /* Ohne Angabe der höchsten Liga geht kein Interesse raus */
 function hzFrage(v){sheet(`<h3>Kurze Frage vorher</h3><p>Der Verein möchte wissen, was du schon gespielt hast. Das musst du nur einmal angeben.</p><label for="hz-s">Höchste Liga, in der du aktiv warst</label><select id="hz-s">${hzOpts("")}</select><p class="er" id="hz-e" role="alert"></p><div class="st-a"><button class="btn pr w" data-a="hzok" data-v="${esc(v)}">Weiter</button></div>`)}
-let FF=0;
-function findSheet(){if(!LOG)return;FF=MEL?(MEL.frauen?1:0):S.mk==="f"?1:0;const o=(MEL&&CITY[MEL.ort])?MEL.ort:S.city;
+let FF=0,FO=0;
+function findSheet(){if(!LOG)return;FF=MEL?(MEL.frauen?1:0):S.mk==="f"?1:0;FO=MEL&&+MEL.foto>0&&P.av>0?1:0;const o=(MEL&&CITY[MEL.ort])?MEL.ort:S.city;
  sheet(`<h3>Gefunden werden</h3><p>${MEL?`Du bist sichtbar, noch ${plTage()} Tage.`:"Nur angemeldete Vereine und Trainer sehen dich. Andere Spieler nicht."}</p>
 <label>Bereich</label><div class="typ" style="grid-template-columns:1fr 1fr;margin-top:0"><button type="button" data-a="ff" data-v="0" class="${FF?"":"on"}">Herren</button><button type="button" data-a="ff" data-v="1" class="${FF?"on":""}">Frauen</button></div>
 <div class="two"><div><label for="g-c">Position</label><select id="g-c">${CAT.map(c=>`<option${c===(MEL?MEL.position:P.cat)?" selected":""}>${c}</option>`).join("")}</select></div><div><label for="g-a">Alter</label><input id="g-a" type="number" inputmode="numeric" min="18" max="80" value="${MEL?MEL.jahre:P.age}"></div></div>
 <div class="two"><div><label for="g-l">Wunschliga</label><select id="g-l">${lgOpts(MEL?MEL.liga:P.wish,FF)}</select></div><div><label for="g-o">Ort</label><select id="g-o">${cityOpts(o)}</select></div></div>
 <label for="g-h">Höchste Liga, in der du aktiv warst</label><select id="g-h">${hzOpts(P.hz)}</select>
 <label for="g-x">Kurz über dich (optional)</label><textarea id="g-x" rows="2" maxlength="160" placeholder="z. B. Linksfuß, zweimal pro Woche beim Training">${esc(MEL?MEL.text:"")}</textarea>
-<p class="hint" style="margin-top:12px">Vereine und Trainer sehen deinen Vornamen und diese Angaben, kein Foto. Auch dein jetziger Verein kann dich sehen, wenn er hier angemeldet ist. Der Eintrag endet nach 60 Tagen.</p>
+<div class="fos">${P.av>0?`<img data-av src="${esc(avUrl(USR.id,P.av))}" alt=""><span class="g"><b>Mein Foto zeigen</b><small>Vereine und Trainer sehen es in ihrer Liste</small></span><button type="button" class="sw2" role="switch" aria-checked="${!!FO}" data-a="fos" aria-label="Mein Foto zeigen"></button>`:`<span class="g"><b>Mit Foto fällst du mehr auf</b><small>Lade in deinem Profil eins hoch, dann kannst du es hier zeigen.</small></span>`}</div>
+<p class="hint" style="margin-top:12px">Vereine und Trainer sehen deinen Vornamen und diese Angaben. Dein Foto sehen sie nur, wenn du es einschaltest. Auch dein jetziger Verein kann dich sehen, wenn er hier angemeldet ist. Der Eintrag endet nach 60 Tagen.</p>
 <div class="acts"><button class="btn pr w" id="g-b" data-a="fsave">${MEL?"Aktualisieren":"Sichtbar machen"}</button>${MEL?'<button class="btn w" data-a="foff">Ausblenden</button>':""}</div>`)}
 async function findSave(){const a=+$("g-a").value;if(!(a>=18&&a<=80)){toast("Die Spielerliste ist ab 18 Jahren. Trage dein Alter ein.");$("g-a").focus();return}
  const hz=hzOk($("g-h").value);if(!hz){toast("Wähle die höchste Liga aus, in der du aktiv warst.");$("g-h").focus();return}
- const b=$("g-b");b.disabled=true;const row={position:$("g-c").value,jahre:Math.round(a),liga:$("g-l").value,ort:$("g-o").value,frauen:!!FF,text:$("g-x").value.trim()};
+ const b=$("g-b");b.disabled=true;const row={position:$("g-c").value,jahre:Math.round(a),liga:$("g-l").value,ort:$("g-o").value,frauen:!!FF,text:$("g-x").value.trim()},foto=FO&&P.av>0?Math.floor(+P.av):0;
  if(MEL){const d=await sb.from("suchende").delete().eq("user_id",USR.id);if(d.error){b.disabled=false;toast("Das konnte nicht gespeichert werden.");return}}
- let r=await sb.from("suchende").insert({...row,hoechste:hz});if(r.error&&/hoechste|column|permission/i.test(r.error.message||""))r=await sb.from("suchende").insert(row);if(r.error){b.disabled=false;await loadPlayers();toast("Das konnte nicht gespeichert werden.");return}
+ let r=await sb.from("suchende").insert(foto?{...row,hoechste:hz,foto}:{...row,hoechste:hz});if(foto&&r.error&&/foto|column|permission/i.test(r.error.message||""))r=await sb.from("suchende").insert({...row,hoechste:hz});if(r.error&&/hoechste|column|permission/i.test(r.error.message||""))r=await sb.from("suchende").insert(row);if(r.error){b.disabled=false;await loadPlayers();toast("Das konnte nicht gespeichert werden.");return}
  P.cat=row.position;P.age=row.jahre;P.wish=row.liga;P.hz=hz;P.ready=true;save();closeSheet();await loadPlayers();renderAll();syncProfile();toast("Vereine und Trainer können dich jetzt finden.")}
 async function findOff(){const r=await sb.from("suchende").delete().eq("user_id",USR.id);if(r.error){toast("Das hat nicht geklappt. Versuch es noch mal.");return}
  MEL=null;P.ready=false;save();closeSheet();renderAll();syncProfile();toast("Vereine und Trainer sehen dich nicht mehr.")}
@@ -2620,6 +2665,49 @@ addEventListener("appinstalled",()=>{INP=null;renderProfile();toast("Die App ist
 {const k0=kontoExtra;kontoExtra=()=>(inGeht()?`<div class="list" style="margin-top:14px"><button class="li" data-a="inst">${ic("dl")}<span class="g">App aufs Handy holen<small>Kostenlos, braucht kaum Platz</small></span>${ic("go","go")}</button></div>`:"")+k0()}
 
 
+/* ===== Neu dabei: runde Bilder oben auf Start. Vereine und Trainer sehen Spieler, Spieler sehen Vereine. ===== */
+const ND_MIN=5;let NDG=new Set();try{NDG=new Set(JSON.parse(localStorage.getItem("bbneu")||"[]"))}catch(e){}
+/* Foto nur, wenn der Spieler es in seinem Eintrag freigegeben hat */
+const spBild=a=>a.av?avUrl(a.uid,a.av):"";
+const spTr=c=>`<span class="spt"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg><b>${CODE[c]||"?"}</b></span>`;
+const spFoto=a=>{const b=spBild(a);return`<span class="spf">${spTr(a.c)}${b?`<img data-av src="${esc(b)}" alt="">`:""}</span>`};
+function ndListe(){if(!LOG)return[];const f=S.mk==="f";
+ if(hS())return PL.filter(p=>!!p.f===f&&!BL.has(p.uid)).sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,12).map(p=>({id:p.id,n:p.t.split(",")[0],s:p.c,b:spFoto(p),at:p.at,a:"ad",v:p.id}));
+ const o=new Map();mAds().filter(a=>a.k==="v"&&a.ve&&!a.mine).sort((a,b)=>new Date(b.at||0)-new Date(a.at||0)).forEach(a=>{const k=a.ve.toLowerCase();if(!o.has(k)){const c=allClubs().find(c=>c.n.toLowerCase()===k);o.set(k,{id:"v"+k,n:a.ve,s:a.o,b:`<span>${wap(a.ve,a.uid)}</span>`,at:a.at,a:c?"club":"ad",v:c?c.id:a.id})}});
+ return[...o.values()].slice(0,12)}
+function renderNeu(){let d=$("nd");if(!d){d=document.createElement("div");d.id="nd";$("hero").after(d)}const L=ndListe();
+ d.innerHTML=L.length<ND_MIN?"":`<h2 class="ndt">Neu dabei</h2><div class="ndr">${L.map(x=>`<button class="ndb ${NDG.has(x.id)?"ges":""} ${x.a==="ad"&&hS()?"sp":"ve"}" data-a="ndo" data-v="${esc(x.id)}" aria-label="${esc(x.n)}, ${esc(x.s)}"><span class="ndk">${x.b}</span><b>${esc(x.n)}</b></button>`).join("")}</div>`}
+A.ndo=v=>{const x=ndListe().find(q=>q.id===v);if(!x)return;NDG.add(v);try{localStorage.setItem("bbneu",JSON.stringify([...NDG].slice(-200)))}catch(e){}
+ const b=[...document.querySelectorAll("#nd .ndb")].find(q=>q.dataset.v===v);if(b)b.classList.add("ges");A[x.a](x.v)};
+/* Große Karte mit Foto: ein Spieler, ein Knopf */
+const spName=a=>a.t.split(",")[0];
+function fotoKarte(a){const fv=S.fav.includes(a.id),b=spBild(a);
+ return`<article class="ad fk ${b?"":"ohne"}" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0" aria-label="${esc(a.t)}"><div class="fkb">${b?`<img data-av src="${esc(b)}" alt="">`:kaFeld(a.c)+spTr(a.c)}</div><button class="fv ${fv?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${fv}">${ic("heart")}</button>
+<div class="fkt"><h4>${esc(a.t)}</h4><p>${esc(a.c)} aus ${esc(a.o)}</p><span class="btn pr w">${esc(spName(a))} kennenlernen</span></div></article>`}
+/* Kleine Karten: drei Zeilen, mehr nicht */
+function kleinKarte(a){const fv=S.fav.includes(a.id),v=a.k==="v",m=matchOf(a),ring=(isS()||isT()&&v)&&!a.mine,st=a.mine?frZu(a)?"Ausgeblendet":frAlt(a)?"Noch aktuell?":"":isS()&&adConv(a)?"Angefragt":a.sample&&!a.test?"Beispiel":"";
+ return`<article class="ad ka kl ein" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0" aria-label="${esc(a.t)}"><div class="kaw">${a.pl?spFoto(a):v?wap(waN(a),a.uid):spTr(a.c)}</div><div class="kat"><h4>${esc(a.pl?a.t:kaWort(a))}</h4><p class="kan">${esc(a.pl?a.c:v?waN(a):a.t)}</p><p class="kin">${a.pl?`<span>${esc(a.o)}, ${km(a.o)} km</span>`:a.mine?`<span>${esc(a.l||"Liga offen")}</span>`:`<span>${esc(a.l||"Liga offen")}, ${km(a.o)} km</span>${ring?`<b>${m.t} %</b>`:""}`}</p>${st?`<span class="kfl">${st}</span>`:""}</div>${a.mine?ic("go","go"):`<button class="fv ${fv?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${fv}">${ic("heart")}</button>`}</article>`}
+{const c0=adCard;adCard=function(a,top){return top===true?a.pl?fotoKarte(a):c0(a,true):kleinKarte(a)}}
+/* Start: Begrüßung, neue Gesichter, drei Treffer. Alles Weitere ist eine Zeile. */
+renderHero=function(){const L=mAds().filter(a=>km(a.o)<=P.rad&&!a.mine),n=isV()?L.length:new Set(L.filter(a=>a.k==="v").map(waN)).size,w=vWord(n);
+ $("hero").innerHTML=`<div class="hero st2"><h1${isV()&&P.name.length>12?' class="lg2"':""}>${LOG&&P.name?"Tach, "+esc(isV()?P.name:first())+"!":"Glück auf!"}</h1><p>${n?isV()?`${n} ${w} ${n===1?"sucht":"suchen"} in eurer Nähe.`:`${n} ${n===1?"Verein sucht":"Vereine suchen"} in deiner Nähe.`:"In deiner Nähe ist es gerade ruhig."}</p><div class="s2z"><button class="whp" data-a="loc">${ic("pin")}<span>${esc(S.city)}</span></button>${whBanner()}</div>${frKarten()}${vwKarte()}</div>`};
+const s2Zeile=(i,t,u,a,v)=>`<button class="s2l" data-a="${a}"${v?` data-v="${v}"`:""}><span>${ic(i)}</span><span class="g"><b>${t}</b><small>${u}</small></span>${ic("go","go")}</button>`;
+renderAds=function(){const A=mAds().filter(a=>!a.mine),E=allAds().filter(a=>a.mine),r=passt(A).slice(0,3),n=A.length,G=hS()&&TSAN?tspOffen().filter(g=>!g.mine&&!!g.f===(S.mk==="f")).length:0,p=isT()?suAnz("p"):0;
+ $("gh").textContent=isV()?"euch":"dir";$("mks").innerHTML=hfTasten();
+ $("ads").innerHTML=(r.length?(r.every(a=>a.sample&&!a.test)?`<p class="bsh">${ic("horn")}<span>Hier ist es noch ruhig. Das sind Beispiele.</span></p>`:"")+r.map((a,i)=>adCard(a,!i)).join("")+`<button class="btn w alle" data-a="alle">${n>1?`Alle ${n} ${vWord(n)} ansehen`:"In der Suche ansehen"}${ic("go")}</button>`
+  :`<div class="empty"><b>${isV()?"Noch keine "+vWord(0)+" da":"Noch keine Gesuche da"}</b><br>${isV()?"Gib ein Gesuch auf, dann können sie sich bei euch melden.":S.mk==="f"?"Im Frauenfußball sucht gerade niemand.":"Schau bald wieder rein."}<button class="btn pr" data-a="new">${isS()?"Gefunden werden":"Gesuch aufgeben"}</button></div>`)
+ +(E.length?`<h3 class="tkt">${isV()?"Eure":"Deine"} Gesuche</h3>${E.map(a=>adCard(a)).join("")}`:"")
+ +`<div class="s2k">${LOG&&isS()&&!MEL&&r.length?s2Zeile("horn","Lass dich finden","Dann schreiben Vereine dich an","new"):""}${p?s2Zeile("user",`${p} Spieler suchen einen Verein`,"Vielleicht passt einer zu euch","vw","p"):""}${G?s2Zeile("cal",`${G} ${G===1?"Gegner":"Gegner"} fürs Testspiel`,"Vereine aus eurer Nähe","alleg"):""}</div>`;renderNeu()};
+/* Profil eines Spielers: Bild, drei Angaben, ein Knopf */
+openPlayer=function(a){const b=spBild(a),fv=S.fav.includes(a.id);
+ sheet(`<div class="spg ${b?"":"ohne"}">${b?`<img data-av src="${esc(b)}" alt="">`:kaFeld(a.c)+spTr(a.c)}<div><h3>${esc(a.t)}</h3><p>${esc(a.c)} aus ${esc(a.o)}, ${km(a.o)} km</p></div></div>
+${a.x?`<p class="spq">${esc(a.x)}</p>`:""}<div class="fkz">${a.hz?`<div><small>Höchste Liga bisher</small><b>${esc(hzKurz(a.hz))}</b></div>`:""}<div><small>Möchte spielen in</small><b>${esc(lgN(a)||"Offen")}</b></div></div>
+<div class="spm"><button class="lk" data-a="spfav" data-v="${esc(a.id)}">${ic("heart")}${fv?"Gemerkt":"Merken"}</button><button class="lk" data-a="plrep" data-v="${esc(a.uid)}">${ic("flag")}Melden</button></div>
+<div class="st-a sta2"><button class="btn pr w" data-a="plchat" data-v="${esc(a.uid)}">${esc(spName(a))} schreiben</button></div>`)};
+A.fos=(v,t)=>{FO=FO?0:1;const b=t&&t.closest?t.closest(".sw2")||t:document.querySelector(".fos .sw2");if(b)b.setAttribute("aria-checked",!!FO)};
+A.spfav=v=>{A.fav(v);const a=PL.find(p=>p.id===v);if(a)openPlayer(a)};
+
+
 /* ===== Testmodus: erfundene Einträge, nur auf diesem Gerät. Nichts davon liegt in der Datenbank. ===== */
 let T_A=[],T_P=[],T_C=[];const T_W=new Map();
 try{const m=/[?&]test=([01])(&|$)/.exec(location.search);if(m){localStorage.setItem("bbtest",m[1]);history.replaceState(null,"",location.pathname+location.hash)}TM=localStorage.getItem("bbtest")==="1"}catch(e){}
@@ -2666,7 +2754,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="f17c3d0849ad";let VZ=0;
+const VERS="3f46c88413ed";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
