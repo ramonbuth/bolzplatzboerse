@@ -49,7 +49,7 @@ jobs:
           for d in $R/mipmap-*dpi; do cp icon-192.png $d/ic_launcher.png; cp icon-192.png $d/ic_launcher_round.png; done
           cat > $R/values/ic_launcher_background.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
-          <resources><color name="ic_launcher_background">#0b0a0a</color><color name="bb_orange">#f05a16</color></resources>
+          <resources><color name="ic_launcher_background">#0b0a0a</color><color name="bb_orange">#f06414</color></resources>
           EOF
           mkdir -p $R/drawable-xxxhdpi $R/drawable-xxhdpi
           cp app-icon/bb_grund.png app-icon/bb_logo.png $R/drawable-xxxhdpi/
