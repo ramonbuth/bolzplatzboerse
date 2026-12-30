@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-OWmi2aKATvX8Scvw/sW0jpTa1ttIyRDvlSFeljwZD2I='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-lY0TQRlpccve+Fa3bHeMv+la5lSIIZivxRdZAy1jlLY='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -524,7 +524,7 @@ h2.t,.hero h1,.sec h3{font-weight:800}
 @media (max-width:350px){#gh{font-size:16px}#gh span{margin-left:5px}.sec .r{gap:6px}}
 /* Vereinswappen */
 .wa{position:relative;display:grid;place-items:center;flex:none;width:50px;height:54px}.wa svg{position:absolute;inset:0;width:100%;height:100%}.wa b{position:relative;color:#fff;font-size:15px;font-weight:800;margin-top:-4px}
-.wa img{position:absolute;inset:0;width:50px;height:50px;margin:auto;border-radius:14px;background:#fff;object-fit:contain}
+.wa img{position:absolute;inset:0;width:50px;height:50px;margin:auto;border-radius:14px;object-fit:contain}
 .wa.gr{width:72px;height:78px}.wa.gr b{font-size:21px}.wa.gr img{width:72px;height:72px;border-radius:18px}
 .wk{flex:none;width:52px;display:grid;justify-items:center;gap:6px}.wm{font-size:13px;font-weight:750;color:var(--v3);white-space:nowrap}
 .wh{display:flex;align-items:center;gap:14px}.wh h3{min-width:0;overflow-wrap:anywhere}
@@ -937,6 +937,11 @@ html.hd .bg i:nth-child(1){opacity:.1}html.hd .bg i:nth-child(2){opacity:.05}
 .fkb>img,.spg>img{position:absolute;inset:0}
 .spg>div{z-index:2}
 .fkb>img{left:auto;right:0;width:68%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}:is(.fkb,.spg):has(>img)>.sfi{opacity:0}
+
+/* Wappen ohne weißen Rand */
+.wa.mb>svg,.wa.mb>b{display:none}.wa img:not(.fr){opacity:0}.wa img.fr.frei{border-radius:8px!important;object-fit:contain!important}
+.ndk .wa.mb{width:56px;height:56px}.ndk .wa img.fr.frei{width:46px;height:46px}.pfk .wa img.fr.frei{width:30px;height:30px}
+:is(.vwb,.vwk) .wa.mb{height:auto;aspect-ratio:1}
 </style>
 <style id="klein" media="(max-width:899.98px),(max-height:559.98px)">
 /* Nur Handy. Eigene Datei, damit hd.js sie auch bei "Desktopwebsite" einschalten kann. */
@@ -1079,7 +1084,23 @@ const col=n=>{let h=0;n=String(n);for(let i=0;i<n.length;i++)h+=n.charCodeAt(i);
 const WNO=new Set();
 const waUrl=uid=>/^[0-9a-f-]{36}$/i.test(uid||"")&&!WNO.has(uid)?CFG.URL+"/storage/v1/object/public/avatars/"+uid+"/w.jpg"+(USR&&USR.id===uid&&P.wa?"?v="+(+P.wa):""):"";
 const waN=a=>a.ve||String(a.t||"").split(/ (?:sucht|suchen) /i)[0];
-function wap(n,uid,cls){const u=waUrl(uid),w=String(n||"").split(/\s+/).filter(x=>/^\p{L}/u.test(x)),i=(w.length>1?w.slice(0,3):[String(w[0]||"?").slice(0,2)]).map(x=>w.length>1?x[0]:x).join("").toUpperCase();return `<span class="wa ${cls||""}"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M3 5q11 1 21-4 10 5 21 4v23q0 16-21 25Q3 44 3 28z" fill="${col(n)}" stroke="#d8dde3" stroke-width="2" stroke-linejoin="round"/></svg><b aria-hidden="true">${esc(i)}</b>${u?`<img data-av data-wa="${esc(uid)}" src="${esc(u)}" alt="Wappen ${esc(n)}">`:""}</span>`}
+/* Weißer Rand weg: von außen nach innen alles Weiße durchsichtig machen, dann zuschneiden. Weiß im Wappen selbst bleibt stehen. */
+const WFR=new Map();
+function waSchnitt(q,w0,h0){const k=Math.min(1,360/Math.max(w0,h0)),W=Math.max(1,Math.round(w0*k)),H=Math.max(1,Math.round(h0*k)),c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(q,0,0,W,H);
+ const I=x.getImageData(0,0,W,H),d=I.data,N=W*H,m=new Uint8Array(N),st=[],hell=i=>d[i*4+3]<20||Math.min(d[i*4],d[i*4+1],d[i*4+2])>=232,nimm=i=>{if(!m[i]&&hell(i)){m[i]=1;st.push(i)}};
+ for(let i=0;i<W;i++){nimm(i);nimm(N-W+i)}for(let j=0;j<H;j++){nimm(j*W);nimm(j*W+W-1)}
+ while(st.length){const i=st.pop(),a=i%W;if(a)nimm(i-1);if(a<W-1)nimm(i+1);if(i>=W)nimm(i-W);if(i<N-W)nimm(i+W)}
+ let l=W,o=H,re=-1,u=-1,da=0;for(let i=0;i<N;i++)if(!m[i]){const a=i%W,b=(i/W)|0;da++;if(a<l)l=a;if(a>re)re=a;if(b<o)o=b;if(b>u)u=b}
+ if(re-l<8||u-o<8)return{c,frei:false};
+ const bw=re-l+1,bh=u-o+1,frei=da>bw*bh*.3,ecke=[[l,o],[re,o],[l,u],[re,u]].filter(([a,b])=>m[b*W+a]).length>1;
+ if(frei)for(let i=0;i<N;i++){if(m[i]){d[i*4+3]=0;continue}const a=i%W;if((a&&m[i-1])||(a<W-1&&m[i+1])||(i>=W&&m[i-W])||(i<N-W&&m[i+W])){const j=i*4,t=Math.min(1,Math.max(.05,(255-Math.min(d[j],d[j+1],d[j+2]))/110));for(let z=0;z<3;z++)d[j+z]=Math.max(0,Math.min(255,(d[j+z]-255*(1-t))/t));d[j+3]=Math.round(255*t)}}
+ x.putImageData(I,0,0);const g=document.createElement("canvas");g.width=bw;g.height=bh;g.getContext("2d").drawImage(c,l,o,bw,bh,0,0,bw,bh);return{c:g,frei:frei&&ecke}}
+async function waFrei(u){if(!WFR.has(u))WFR.set(u,(async()=>{try{let q,w,h;if(/^data:/.test(u)){q=new Image();q.src=u;await q.decode();w=q.naturalWidth;h=q.naturalHeight}else{let r;try{r=await fetch(u)}catch(e){r=await fetch(u,{cache:"reload"})}if(!r.ok)throw 0;q=await createImageBitmap(await r.blob());w=q.width;h=q.height}
+  const e=waSchnitt(q,w,h),b=await new Promise(f=>e.c.toBlob(f,"image/png"));if(!b)throw 0;const o={u:URL.createObjectURL(b),frei:e.frei};WFR.set(u,o);return o}catch(e){const o={u,frei:false};WFR.set(u,o);return o}})());return WFR.get(u)}
+document.addEventListener("load",async e=>{const t=e.target;if(!t||t.tagName!=="IMG"||t.classList.contains("fr")||!t.closest(".wa"))return;const o=await waFrei(t.getAttribute("src"));t.classList.add("fr");t.classList.toggle("frei",o.frei);t.closest(".wa").classList.add("mb");if(o.u!==t.getAttribute("src"))t.src=o.u},true);
+/* Schon zugeschnittene Wappen sofort zeigen, ohne Aufblitzen */
+const waImg=(u,rest)=>{const o=WFR.get(u),f=o&&o.u;return`<img class="${f?"fr"+(o.frei?" frei":""):""}" src="${esc(f?o.u:u)}" ${rest}>`},waDa=u=>{const o=WFR.get(u);return o&&o.u?" mb":""};
+function wap(n,uid,cls){const u=waUrl(uid),w=String(n||"").split(/\s+/).filter(x=>/^\p{L}/u.test(x)),i=(w.length>1?w.slice(0,3):[String(w[0]||"?").slice(0,2)]).map(x=>w.length>1?x[0]:x).join("").toUpperCase();return `<span class="wa ${cls||""}${u?waDa(u):""}"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M3 5q11 1 21-4 10 5 21 4v23q0 16-21 25Q3 44 3 28z" fill="${col(n)}" stroke="#d8dde3" stroke-width="2" stroke-linejoin="round"/></svg><b aria-hidden="true">${esc(i)}</b>${u?waImg(u,`data-av data-wa="${esc(uid)}" alt="Wappen ${esc(n)}"`):""}</span>`}
 const ini=n=>esc(String(n||"?").split(" ").filter(Boolean).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase()||"?");
 const avUrl=(uid,v)=>/^[0-9a-f-]{36}$/i.test(uid||"")&&+v>0?CFG.URL+"/storage/v1/object/public/avatars/"+uid+"/a.jpg?v="+(+v):"";
 const av=(n,cls,url)=>`<div class="av ${cls||""}" style="background:${col(n)}">${ini(n)}${url?`<img data-av src="${esc(url)}" alt="">`:""}</div>`;
@@ -2633,7 +2654,7 @@ let VW=null,VWF={u:null,tg:7},VWB={k:"",w:""};
 /* Eigenes Wappen zum Verein der Woche: legt der Admin fest, für Vereine ohne Konto. Einmal geladen reicht, bis der Verein wechselt. */
 const vwBildOk=b=>/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(b||"");
 async function vwBild(){if(!VW)return;const v=VW,k=v.n+"|"+v.bis;if(VWB.k!==k){try{const r=await sb.rpc("wochenwappen");if(r.error)return;const d=r.data;VWB={k,w:d&&d.name===v.n&&vwBildOk(d.bild)?d.bild:""}}catch(e){return}}v.w=VWB.w}
-const vwWap=c=>VW.w?wap(VW.n,"",c).replace(/<\/span>$/,`<img src="${VW.w}" alt="Wappen ${esc(VW.n)}"></span>`):wap(VW.n,VW.uid,c);
+const vwWap=c=>VW.w?wap(VW.n,"",c+waDa(VW.w)).replace(/<\/span>$/,waImg(VW.w,`alt="Wappen ${esc(VW.n)}"`)+"</span>"):wap(VW.n,VW.uid,c);
 async function vwLesen(f){const im=await bildLesen(f),S0=360,sc=Math.min(328/im.w,328/im.h),cv=document.createElement("canvas");cv.width=cv.height=S0;const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S0,S0);x.imageSmoothingQuality="high";x.drawImage(im.q,(S0-im.w*sc)/2,(S0-im.h*sc)/2,im.w*sc,im.h*sc);
  let b=cv.toDataURL("image/jpeg",.88);if(b.length>2e5)b=cv.toDataURL("image/jpeg",.6);if(!vwBildOk(b))throw new Error("format");return b}
 async function vwLade(){if(!sb)return;try{const r=await sb.rpc("wochenverein");const d=r.error?null:r.data;VW=d&&d.name?{n:String(d.name),o:CITY[d.ort]?d.ort:"",l:LG.includes(d.liga)?d.liga:"",t:String(d.text||""),uid:d.uid||"",bis:d.bis}:null;await vwBild()}catch(e){VW=null}}
@@ -2865,7 +2886,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="6848422ebf62";let VZ=0;
+const VERS="13278f9ce13d";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
