@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-lY0TQRlpccve+Fa3bHeMv+la5lSIIZivxRdZAy1jlLY='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-GwmuR/+CeIvmHuJ7DySHKV9dpby4ioy69hfu18kLwSY='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse – Ruhrgebiet</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -938,6 +938,9 @@ html.hd .bg i:nth-child(1){opacity:.1}html.hd .bg i:nth-child(2){opacity:.05}
 .spg>div{z-index:2}
 .fkb>img{left:auto;right:0;width:68%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}:is(.fkb,.spg):has(>img)>.sfi{opacity:0}
 
+/* Bestes Gesuch auf Start: Wappen auf dem Bolzplatz */
+.vk .fkb>.wa{position:absolute;right:24px;top:74px;width:108px;height:108px;filter:drop-shadow(0 8px 12px #000a)}.vk .fkb>.wa:not(.mb):not(.tw){width:96px;height:108px}.vk .fkb>.wa img{width:108px;height:108px}.vk .fkb>.wa b{font-size:29px}.vk .fkb>.wa.tw{width:97px;height:108px}
+.ad.fk.vk h4.lg{font-size:22px;line-height:33px}.vk .fkt p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 /* Wappen ohne weißen Rand */
 .wa.mb>svg,.wa.mb>b{display:none}.wa img:not(.fr){opacity:0}.wa img.fr.frei{border-radius:8px!important;object-fit:contain!important}
 .ndk .wa.mb{width:56px;height:56px}.ndk .wa img.fr.frei{width:46px;height:46px}.pfk .wa img.fr.frei{width:30px;height:30px}
@@ -2784,12 +2787,16 @@ function fotoKarte(a){const fv=S.fav.includes(a.id),b=spBild(a);
 /* Kleine Karten: drei Zeilen, mehr nicht */
 function kleinKarte(a){const fv=S.fav.includes(a.id),v=a.k==="v",m=matchOf(a),ring=(isS()||isT()&&v)&&!a.mine,st=a.mine?frZu(a)?"Ausgeblendet":frAlt(a)?"Noch aktuell?":"":isS()&&adConv(a)?"Angefragt":a.sample&&!a.test?"Beispiel":"";
  return`<article class="ad ka kl ein" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0" aria-label="${esc(a.t)}"><div class="kaw">${a.pl?spFoto(a):v?wap(waN(a),a.uid):spTr(a.c)}</div><div class="kat"><h4>${esc(a.pl?a.t:kaWort(a))}</h4><p class="kan">${esc(a.pl?a.c:v?waN(a):a.t)}</p><p class="kin">${a.pl?`<span>${esc(a.o)}, ${km(a.o)} km</span>`:a.mine?`<span>${esc(a.l||"Liga offen")}</span>`:`<span>${esc(a.l||"Liga offen")}, ${km(a.o)} km</span>${ring?`<b>${m.t} %</b>`:""}`}</p>${st?`<span class="kfl">${st}</span>`:""}</div>${a.mine?ic("go","go"):`<button class="fv ${fv?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${fv}">${ic("heart")}</button>`}</article>`}
-{const c0=adCard;adCard=function(a,top){return top===true?a.pl?fotoKarte(a):c0(a,true):kleinKarte(a)}}
+const angefragt=a=>!!(isS()&&!a.sample&&adConv(a));
+function vereinKarte(a){const fv=S.fav.includes(a.id),w=kaWort(a),da=angefragt(a),bsp=a.sample&&!a.test;
+ return`<article class="ad fk ohne vk" data-a="ad" data-v="${esc(a.id)}" role="button" tabindex="0" aria-label="${esc(a.t)}"><div class="fkb">${staBild()}${wap(waN(a),a.uid,"gr")}<span class="fkw">${bsp?"Beispiel":da?"Angefragt":`<i class="puls"></i>${isV()?"Sucht gerade":matchOf(a).t+" % passt"}`}</span></div><button class="fv ${fv?"on":""}" data-a="fav" data-v="${esc(a.id)}" aria-label="Merken" aria-pressed="${fv}">${ic("heart")}</button>
+<div class="fkt"><h4${w.length>10?' class="lg"':""}>${esc(w)}</h4><p>${esc(waN(a))}</p><span class="btn pr">${da?"Ansehen":"Kennenlernen"}</span><div class="fki"><div><small>Liga</small><b>${esc(a.l||"Offen")}</b></div><div><small>Ort</small><b>${esc(a.o)}</b></div><div><small>Weg</small><b>${km(a.o)} km</b></div></div></div></article>`}
+{const c0=adCard;adCard=function(a,top){return top===true?a.pl?fotoKarte(a):a.k==="v"?vereinKarte(a):c0(a,true):kleinKarte(a)}}
 /* Start: Begrüßung, neue Gesichter, drei Treffer. Alles Weitere ist eine Zeile. */
 renderHero=function(){const L=mAds().filter(a=>km(a.o)<=P.rad&&!a.mine),n=isV()?L.length:new Set(L.filter(a=>a.k==="v").map(waN)).size,w=vWord(n),na=isV()&&!(tFremd()&&AC.echt!=="Verein")?P.name:first(),hx=new Date().toDateString(),nh=L.filter(a=>a.at&&new Date(a.at).toDateString()===hx).length,nw=nh||L.filter(a=>a.at&&Date.now()-new Date(a.at)<6048e5).length;
  $("hero").innerHTML=`<div class="hero st2">${HIMMEL}<h1${na.length>12?' class="lg2"':""}>${LOG&&P.name?"Tach, "+esc(na)+"!":"Glück auf!"}</h1><p>${n?nw&&!nh?`<i class="puls"></i><b>${nw} ${isV()||isT()?nw===1&&w==="Spieler"?"neuer":"neue":nw===1?"neues":"neue"} ${isV()||isT()?w:nw===1?"Gesuch":"Gesuche"}</b> diese Woche`:`${nw?`<i class="puls"></i><b>${nw} neu heute</b>, `:""}${n} ${isV()||isT()?w:n===1?"Verein":"Vereine"} in ${isV()?"eurer":"deiner"} Nähe`:"In deiner Nähe ist es gerade ruhig."}</p><div class="s2z"><button class="whp" data-a="loc">${ic("pin")}<span>${esc(S.city)}</span></button>${whBanner()}</div>${frKarten()}${vwKarte()}</div>`};
 const s2Zeile=(i,t,u,a,v)=>`<button class="s2l" data-a="${a}"${v?` data-v="${v}"`:""}><span>${ic(i)}</span><span class="g"><b>${t}</b><small>${u}</small></span>${ic("go","go")}</button>`;
-renderAds=function(){const A=mAds().filter(a=>!a.mine),E=allAds().filter(a=>a.mine),r=passt(A).slice(0,3),n=A.length,G=hS()&&TSAN?tspOffen().filter(g=>!g.mine&&!!g.f===(S.mk==="f")).length:0,p=isT()?suAnz("p"):0;
+renderAds=function(){const A=mAds().filter(a=>!a.mine),E=allAds().filter(a=>a.mine),r=passt(A).sort((a,b)=>angefragt(a)-angefragt(b)).slice(0,3),n=A.length,G=hS()&&TSAN?tspOffen().filter(g=>!g.mine&&!!g.f===(S.mk==="f")).length:0,p=isT()?suAnz("p"):0;
  $("gh").textContent=isV()?"euch":"dir";$("mks").innerHTML=hfTasten();
  $("ads").innerHTML=(r.length?(r.every(a=>a.sample&&!a.test)?`<p class="bsh">${ic("horn")}<span>Hier ist es noch ruhig. Das sind Beispiele.</span></p>`:"")+r.map((a,i)=>adCard(a,!i)).join("")+`<button class="btn w alle" data-a="alle">${n>1?`Alle ${n} ${vWord(n)} ansehen`:"In der Suche ansehen"}${ic("go")}</button>`
   :`<div class="empty"><b>${isV()?"Noch keine "+vWord(0)+" da":"Noch keine Gesuche da"}</b><br>${isV()?"Gib ein Gesuch auf, dann können sie sich bei euch melden.":S.mk==="f"?"Im Frauenfußball sucht gerade niemand.":"Schau bald wieder rein."}<button class="btn pr" data-a="new">${isS()?"Gefunden werden":"Gesuch aufgeben"}</button></div>`)
@@ -2886,7 +2893,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="13278f9ce13d";let VZ=0;
+const VERS="5487b59e470f";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
