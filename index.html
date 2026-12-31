@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-ZAafgn0PsTeTMyKvWbjAQN9jczkyqWu3ji4L3KS0jso='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-9BXenmkbxdH908mn49ZX+8IfZSH4u11CXg/jSpeKJ9k='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse: Verein und Spieler im Ruhrgebiet finden</title>
 <meta name="description" content="Der Transfermarkt für den Amateurfußball im Ruhrgebiet: Spieler finden Vereine, Vereine finden Spieler und Trainer. Kostenlos, zurzeit im privaten Test.">
 <meta name="google-site-verification" content="Lr418oiCwHkjv3zFYaXW4C7P43Kgqyks2iiVXJt2C48">
@@ -999,14 +999,16 @@ html.hd .bg i:nth-child(1){opacity:.1}html.hd .bg i:nth-child(2){opacity:.05}
 .fu i{width:8px;height:8px;margin:-4px}.fu i:nth-child(3n){width:4px;height:13px}
 .pk.mf .pkb,.pk.mf .pkg{height:290px}.pk.mf .pkb>img{object-position:50% 12%}
 /* Echte Bilder statt Zeichnungen */
-@font-face{font-family:Trikot;src:url(bild/trikot.woff2) format("woff2");font-display:block}
 .sta{display:block;background:#23262b url(bild/platz.webp) 50% 38%/cover}
 .st2>.him{height:330px;background:url(bild/abend.webp) 100% 30%/cover;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
 .st2>.him::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0a0ae6 10%,#0b0a0a99 48%,transparent 85%),linear-gradient(#0b0a0a 0,transparent 22%)}
-.sfi text{font-family:Trikot,Impact,sans-serif;font-weight:400}
 .fk.ohne .fkb,.spg.ohne{background:#23262b!important}
 .fk .fkb::after{background:linear-gradient(90deg,#0c0d0ff2 6%,#0c0d0fb0 42%,transparent 70%),linear-gradient(transparent 78%,#141517)}
-.fkb>.sfi{width:168px;height:168px;right:-7px;bottom:4px}
+/* Ohne Foto: Zeichen der Bolzplatzbörse */
+.bbi{position:absolute;inset:0;background:#131416 url(bild/icon.webp) 50%/cover}
+.sfi{background:url(bild/zeichen.webp) 50%/contain no-repeat}
+.fkb>.sfi{width:112px;height:124px;right:30px;bottom:10px}
+#sh .pkb .sfi{width:168px;height:178px;margin-left:-84px;top:19px}
 .ndk>*,.spf{background:radial-gradient(circle at 50% 30%,#50565e,#1d2024 78%)}
 .ndb:not(.ges) .ndk{background:linear-gradient(150deg,#ff9a4d,#e8590c 60%,#ff8a38)!important}
 .suT svg{opacity:.85;color:#c9d0d7}.suT [aria-pressed=true] svg{color:#fff}
@@ -1176,7 +1178,7 @@ const waImg=(u,rest)=>{const o=WFR.get(u),f=o&&o.u;return`<img class="${f?"fr"+(
 function wap(n,uid,cls){const u=waUrl(uid),w=String(n||"").split(/\s+/).filter(x=>/^\p{L}/u.test(x)),i=(w.length>1?w.slice(0,3):[String(w[0]||"?").slice(0,2)]).map(x=>w.length>1?x[0]:x).join("").toUpperCase();return `<span class="wa ${cls||""}${u?waDa(u):""}"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M3 5q11 1 21-4 10 5 21 4v23q0 16-21 25Q3 44 3 28z" fill="${col(n)}" stroke="#d8dde3" stroke-width="2" stroke-linejoin="round"/></svg><b aria-hidden="true">${esc(i)}</b>${u?waImg(u,`data-av data-wa="${esc(uid)}" alt="Wappen ${esc(n)}"`):""}</span>`}
 const ini=n=>esc(String(n||"?").split(" ").filter(Boolean).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase()||"?");
 const avUrl=(uid,v)=>/^[0-9a-f-]{36}$/i.test(uid||"")&&+v>0?CFG.URL+"/storage/v1/object/public/avatars/"+uid+"/a.jpg?v="+(+v):"";
-const av=(n,cls,url)=>`<div class="av ${cls||""}" style="background:${col(n)}">${ini(n)}${url?`<img data-av src="${esc(url)}" alt="">`:""}</div>`;
+const av=(n,cls,url)=>`<div class="av ${cls||""}"><i class="bbi" aria-hidden="true"></i>${url?`<img data-av src="${esc(url)}" alt="">`:""}</div>`;
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.hasAttribute("data-wa"))WNO.add(t.dataset.wa);if(t&&t.tagName==="IMG"&&t.hasAttribute("data-av")){const w=t.closest(".phw");(w||t).remove()}},true);
 const pad=n=>(n<10?"0":"")+n;
 const iso=x=>x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());
@@ -1306,7 +1308,7 @@ const pitch=c=>{const p=PXY[c];return `<svg class="pi" viewBox="0 0 80 116" aria
 const JERSEY="M20 8l8-3c2 5 14 5 16 0l8 3 13 9-6 12-7-3v31H20V26l-7 3-6-12z";
 function steck(d,mini){const inf=[["Position",d.cat],["Starker Fuß",d.foot],["Verein",d.club||(mini?"":"Vereinslos")],["Größe",d.height?d.height+" cm":""],["Erfahrung",d.xp?d.xp+(d.xp===1?" Jahr":" Jahre"):""]].filter(x=>x[1]);
  const st=[[d.sp,"Spiele"],[d.to,"Tore"],[d.as,"Vorlagen"],[d.mi,"Minuten"]].filter((x,i)=>x[0]!=null&&!(mini&&i===3)),has=st.some(x=>x[0]);
- return `<div class="sk${mini?" mini":""}"><div class="skh"><div class="skp"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg>${d.ph?`<img data-av src="${esc(d.ph)}" alt="">`:""}</div><div class="skn"><div class="skt">${CODE[d.cat]?`<span class="cd">${CODE[d.cat]}</span>`:""}${d.ready?'<span class="rdy">Wechselbereit</span>':""}</div><div class="nm">${esc(d.name||"Dein Name")}</div><small>${[d.age?esc(d.age)+" Jahre":"",mini?esc(d.club||""):d.league?esc(d.league):""].filter(Boolean).join(" · ")}</small>${d.hz?`<small>Höchste Liga: ${esc(hzKurz(d.hz))}</small>`:""}</div>${mini?"":`<img class="lgo" src="${LOGO}" alt="">`}</div>
+ return `<div class="sk${mini?" mini":""}"><div class="skh"><div class="skp"><i class="bbi" aria-hidden="true"></i>${d.ph?`<img data-av src="${esc(d.ph)}" alt="">`:""}</div><div class="skn"><div class="skt">${CODE[d.cat]?`<span class="cd">${CODE[d.cat]}</span>`:""}${d.ready?'<span class="rdy">Wechselbereit</span>':""}</div><div class="nm">${esc(d.name||"Dein Name")}</div><small>${[d.age?esc(d.age)+" Jahre":"",mini?esc(d.club||""):d.league?esc(d.league):""].filter(Boolean).join(" · ")}</small>${d.hz?`<small>Höchste Liga: ${esc(hzKurz(d.hz))}</small>`:""}</div>${mini?"":`<img class="lgo" src="${LOGO}" alt="">`}</div>
 ${mini?"":`<div class="skm">${pitch(d.cat)}<div class="ski">${inf.map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join("")}</div></div>`}
 ${(mini?has:st.length)?`${mini?"":`<div class="sks"><span>Saison ${seasonLbl()}</span><small>selbst eingetragen</small></div>`}<div class="skz">${st.map(x=>`<div><b>${+x[0]||0}</b><span>${x[1]}</span></div>`).join("")}</div>`:""}
 ${!mini&&d.career&&d.career.length?`<div class="skc"><span>Stationen</span>${d.career.map(c=>`<div><b>${esc(c.c)}</b><small>${esc(c.y)}</small></div>`).join("")}</div>`:""}</div>`}
@@ -1503,11 +1505,11 @@ async function shareCard(){const W=1080,H=1350,cv=document.createElement("canvas
  const pn=(a,b,w,h,r)=>{rr(a,b,w,h,r);x.fillStyle="rgba(14,12,10,.45)";x.fill();x.strokeStyle="rgba(242,203,180,.35)";x.lineWidth=2;x.stroke()};
  try{const im=new Image();im.src=LOGO;await im.decode();x.save();rr(70,64,92,92,26);x.clip();x.drawImage(im,70,64,92,92);x.restore()}catch(e){}
  T("Bolzplatzbörse",186,126,46,800,"#fff");
- /* Foto, Wappen oder Trikot */
+ /* Foto, Wappen oder Zeichen */
  const vv=isV(),tt=LOG&&myRole()==="Trainer",vx=P.vx,tx=P.tx;
  pn(70,210,270,310,44);let ph=false;
  if(LOG&&USR&&(vv?P.wa:P.av)){try{const pi=new Image();pi.crossOrigin="anonymous";pi.src=vv?waUrl(USR.id):avUrl(USR.id,P.av);await pi.decode();x.save();rr(70,210,270,310,44);x.clip();if(vv){x.fillStyle="#fff";x.fillRect(70,210,270,310)}const sc=(vv?Math.min:Math.max)(270/pi.width,310/pi.height);x.drawImage(pi,70+(270-pi.width*sc)/2,210+(310-pi.height*sc)*(vv?.5:.25),pi.width*sc,pi.height*sc);x.restore();ph=true}catch(e){}}
- if(!ph){x.save();x.translate(97,275);x.scale(3,3);x.fillStyle="#dde1e6";x.fill(new Path2D(JERSEY));x.restore()}
+ if(!ph){try{const bi=new Image();bi.src="bild/icon.webp";await bi.decode();x.save();rr(70,210,270,310,44);x.clip();x.drawImage(bi,50,210,310,310);x.restore()}catch(e){}}
  if(vv){rr(380,222,160,64,20);x.fillStyle="#c8571c";x.fill();T("Verein",460,266,34,800,"#fff","center")}else{rr(380,222,104,64,20);x.fillStyle="#c8571c";x.fill();T(CODE[P.cat]||"",432,267,36,800,"#fff","center")}
  if(!vv&&(isS()?MEL||P.ready:P.ready)){rr(502,222,280,64,32);x.fillStyle="rgba(52,211,153,.2)";x.fill();T(tt?"Offen für Angebote":"Wechselbereit",642,265,32,700,"#9ff0cd","center",250)}
  T((vv?vName():P.name)||"Dein Name",380,374,74,800,"#fff","left",W-450);T(vv?vx.o:P.age+" Jahre",380,436,36,500,"#dadfe5");T(P.wish,380,488,36,500,"#dadfe5");
@@ -2158,7 +2160,7 @@ const stationen=X=>karte("Stationen","",X.career.length?`<div class="stn">${X.ca
 function profKopf(d){const X=d.X,v=d.role==="Verein",t=d.role==="Trainer",vx=X.vx,tx=X.tx;
  const u=v?[lgKurz(d.league),vx.o]:t?["Trainer",d.age?jahreT(d.age):""]:[d.cat,d.age?jahreT(d.age):""];
  const pill=v?(d.ads.length?`<span class="rdy">${d.ads.length===1?"1 Gesuch offen":d.ads.length+" Gesuche offen"}</span>`:""):d.ready?`<span class="rdy">${t?"Offen für Angebote":"Wechselbereit"}</span>`:"";
- return `<div class="sk"><div class="skh">${v?wap(X.wa?"":d.name||"?",X.wa?d.uid:"","gr"):`<div class="skp"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg>${d.ph?`<img data-av src="${esc(d.ph)}" alt="">`:""}</div>`}<div class="skn"><div class="nm">${esc(d.name||(v?"Euer Verein":"Dein Name"))}</div><small>${esc(u.filter(Boolean).join(" · "))}</small>${!v&&X.club?`<small>${esc(X.club)}</small>`:""}${!v&&!t&&X.hz?`<small>Höchste Liga: ${esc(hzKurz(X.hz))}</small>`:""}${pill?`<div class="skt">${pill}</div>`:""}</div></div>
+ return `<div class="sk"><div class="skh">${v?wap(X.wa?"":d.name||"?",X.wa?d.uid:"","gr"):`<div class="skp"><i class="bbi" aria-hidden="true"></i>${d.ph?`<img data-av src="${esc(d.ph)}" alt="">`:""}</div>`}<div class="skn"><div class="nm">${esc(d.name||(v?"Euer Verein":"Dein Name"))}</div><small>${esc(u.filter(Boolean).join(" · "))}</small>${!v&&X.club?`<small>${esc(X.club)}</small>`:""}${!v&&!t&&X.hz?`<small>Höchste Liga: ${esc(hzKurz(X.hz))}</small>`:""}${pill?`<div class="skt">${pill}</div>`:""}</div></div>
 ${v?kachel([[vx.m,vx.m===1?"Team":"Teams"],[vx.g,"Gegründet"],[X.days.filter(Boolean).length?X.days.filter(Boolean).length+"×":"","Training"]]):t?kachel([[tx.l>=0?LIZ[tx.l].replace("-Lizenz","").replace("Keine Lizenz","Keine"):"","Lizenz"],[tx.j,tx.j===1?"Jahr Trainer":"Jahre Trainer"],[tx.f,"System"]]):kachel([[X.foot,"Fuß"],[X.height?X.height+" cm":"","Größe"],[X.xp,X.xp===1?"Jahr dabei":"Jahre dabei"]])}</div>`}
 const lgKurz=l=>LG.includes(l)?l:"";
 
@@ -2280,7 +2282,7 @@ async function pprof(){const c=curCV();if(!c)return;sheet(`<h3>${esc(c.n)}</h3><
 const kartenJson=()=>{const z=isV()?{ro:"v",n:vName(),l:P.wish,o:P.vx.o,m:P.vx.m,b:P.vx.b.slice(0,3)}:LOG&&myRole()==="Trainer"?{ro:"t",n:P.name||"Trainer",c:"Trainer",l:P.wish,a:P.age,cl:P.club,x:{l:P.tx.l,j:P.tx.j,f:P.tx.f}}:null;return z?JSON.stringify(z):JSON.stringify({n:P.name||"Spieler",c:P.cat,s:P.st,cl:P.club,l:P.wish,h:P.hz,a:P.age,r:P.ready?1:0,z:[P.sp,P.to,P.as]})};
 function kartenRolle(j){if(j.ro==="v")return{ro:"v",name:sauber(j.n||"Verein",40),league:lgKurz(j.l),o:CITY[j.o]?j.o:"",m:num(j.m,0,60,0),b:ixe(j.b,BIET,3)};
  if(j.ro==="t")return{ro:"t",name:sauber(j.n||"Trainer",40),league:lgKurz(j.l),club:sauber(j.cl,40),age:num(j.a,0,80,0),tx:txRein(j.x)};return null}
-function miniRolle(d,uid){const v=d.ro==="v";return `<div class="sk mini"><div class="skh">${v?wap(d.name,uid,""):`<div class="skp"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg></div>`}<div class="skn"><div class="nm">${esc(d.name)}</div><small>${esc((v?["Verein",d.o]:["Trainer",d.club||(d.age?jahreT(d.age):"")]).filter(Boolean).join(" · "))}</small>${d.league?`<small>${esc(d.league)}</small>`:""}</div></div>${v?d.b.length?`<div class="fx" style="margin-top:10px">${d.b.map(i=>`<span>${esc(BIET[i])}</span>`).join("")}</div>`:"":kachel([[d.tx.l>0?LIZ[d.tx.l].replace("-Lizenz",""):"","Lizenz"],[d.tx.j,"Jahre"],[d.tx.f,"System"]])}</div>`}
+function miniRolle(d,uid){const v=d.ro==="v";return `<div class="sk mini"><div class="skh">${v?wap(d.name,uid,""):`<div class="skp"><i class="bbi" aria-hidden="true"></i></div>`}<div class="skn"><div class="nm">${esc(d.name)}</div><small>${esc((v?["Verein",d.o]:["Trainer",d.club||(d.age?jahreT(d.age):"")]).filter(Boolean).join(" · "))}</small>${d.league?`<small>${esc(d.league)}</small>`:""}</div></div>${v?d.b.length?`<div class="fx" style="margin-top:10px">${d.b.map(i=>`<span>${esc(BIET[i])}</span>`).join("")}</div>`:"":kachel([[d.tx.l>0?LIZ[d.tx.l].replace("-Lizenz",""):"","Lizenz"],[d.tx.j,"Jahre"],[d.tx.f,"System"]])}</div>`}
 Object.assign(A,{pedit:v=>editSheet(v),ech:(v,t)=>{const p=t.parentNode,an=t.getAttribute("aria-pressed")==="true";if(!an&&p.querySelectorAll('[aria-pressed="true"]').length>=+p.dataset.mx){toast("Wähle höchstens "+p.dataset.mx+" aus.");return}t.setAttribute("aria-pressed",String(!an))}});
 
 /* ===== Suche: erst wählen, wen man sucht, dann Städte auf der Karte antippen, dann die Treffer ansehen ===== */
@@ -2816,16 +2818,9 @@ addEventListener("appinstalled",()=>{INP=null;renderProfile();toast("Die App ist
 const ND_MIN=5;let NDG=new Set();try{NDG=new Set(JSON.parse(localStorage.getItem("bbneu")||"[]"))}catch(e){}
 /* Foto nur, wenn der Spieler es in seinem Eintrag freigegeben hat */
 const spBild=a=>a.av?avUrl(a.uid,a.av):"";
-const spTr=c=>`<span class="spt"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg><b>${CODE[c]||"?"}</b></span>`;
-/* ===== Spieler ohne Foto: eigenes Trikot mit Nummer. Farbe und Nummer hängen am Konto und bleiben gleich. ===== */
-const FIGN={Torwart:[1,12,22],Abwehr:[4,5,3,2],Mittelfeld:[8,10,6,14],Sturm:[9,11,7,19]};
-const figZ=s=>{let h=7;for(const c of String(s))h=(h*33+c.charCodeAt(0))>>>0;return h};
-const TRZ=["#fff","#1b1d20","#fff","#fff","#fff","#17181a","#ff7a26","#fff"];let TRN=0;
-function spFig(a,klein){const h=figZ(a.uid||a.id),N=FIGN[a.c]||[13],nr=N[(h>>>4)%N.length],
- zg=TRZ[h%8],wo=klein?"-6 6 212 212":"0 8 200 200",id="tn"+(++TRN),nm=klein||a.f===void 0&&!a.t?"":String(a.t||"").split(",")[0].trim().slice(0,14).toUpperCase(),
- bi=`<image href="bild/trikot-${h%8}.webp" width="200" height="200"/>`;
- if(klein)return`<svg class="sfi" viewBox="${wo}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${bi}<text x="100" y="146" font-size="82" fill="${zg}">${nr}</text></svg>`;
- return`<svg class="sfi" viewBox="${wo}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${bi}<mask id="${id}"><g fill="#fff">${nm?`<text x="100" y="66" font-size="15.500" letter-spacing="1.100"${nm.length>9?' textLength="82" lengthAdjust="spacingAndGlyphs"':""}>${esc(nm)}</text>`:""}<text x="100" y="${nm?144:140}" font-size="82">${nr}</text></g></mask><g mask="url(#${id})"><path d="M40 40H160V170H40z" fill="${zg}"/><image href="bild/falten.webp" width="200" height="200" style="mix-blend-mode:multiply"/></g></svg>`}
+const spTr=()=>`<span class="spf">${BBI}</span>`;
+/* ===== Leute ohne Foto: das Zeichen der Bolzplatzbörse ===== */
+const BBI='<i class="bbi" aria-hidden="true"></i>',spFig=(a,klein)=>klein?BBI:'<i class="sfi" aria-hidden="true"></i>';
 /* Platz bei Flutlicht und Abendhimmel: eigene Bilder in bild/ */
 const staBild=()=>'<i class="sta"></i>',HIMMEL='<i class="him"></i>';
 const inWort=a=>{const T=[];if(a.hz)T.push(["Bisher",hzKurz(a.hz)]);T.push(["Will in",a.l||"Offen"]);if(a.fuss)T.push(["Fuß",a.fuss]);T.push(["Weg",km(a.o)+" km"]);return`<div class="fki">${T.map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join("")}</div>`};
@@ -2964,7 +2959,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="937e61ae685b";let VZ=0;
+const VERS="8cc78ec23a31";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;

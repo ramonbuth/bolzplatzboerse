@@ -8,4 +8,4 @@
 
 ## Bilder der App
 
-`bild/` enthält eigene, selbst berechnete Bilder: Trikots (8 Farben), Falten für die Nummer, Platz, Abendhimmel und die Schrift Anton (OFL) für die Trikots. index.html braucht sie, nicht löschen.
+`bild/` enthält eigene Bilder: Platz, Abendhimmel und das Zeichen der Bolzplatzbörse (für Leute ohne Foto). index.html braucht sie, nicht löschen.
