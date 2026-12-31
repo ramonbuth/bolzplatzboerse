@@ -957,6 +957,9 @@ html.hd .bg i:nth-child(1){opacity:.1}html.hd .bg i:nth-child(2){opacity:.05}
 .wa.mb>svg,.wa.mb>b{display:none}.wa img:not(.fr){opacity:0}.wa img.fr.frei{border-radius:8px!important;object-fit:contain!important}
 .ndk .wa.mb{width:56px;height:56px}.ndk .wa img.fr.frei{width:46px;height:46px}.pfk .wa img.fr.frei{width:30px;height:30px}
 :is(.vwb,.vwk) .wa.mb{height:auto;aspect-ratio:1}
+/* Suche auf kleinen Handys: „Gesuche ansehen“ bleibt frei über der Leiste */
+@media (max-width:760px) and (max-height:790px){.suT[style*="--n:2"] button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:5px 8px}.suT[style*="--n:2"] svg{width:40px;height:42px}.suT:not([style*="--n:2"]) svg{width:36px;height:38px}.suT:not([style*="--n:2"]) button{padding:6px 2px 7px;gap:2px}#suf{position:sticky;bottom:calc(112px + var(--sb,0px));z-index:3}.suB{min-height:54px;margin-top:4px;padding:5px 18px}.suB b{font-size:17px}}
+@media (max-width:760px) and (max-height:700px){.ktw.ganz .kt{width:90%}}
 </style>
 <style id="klein" media="(max-width:899.98px),(max-height:559.98px)">
 /* Nur Handy. Eigene Datei, damit hd.js sie auch bei "Desktopwebsite" einschalten kann. */
