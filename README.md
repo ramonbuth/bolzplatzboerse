@@ -5,3 +5,7 @@
 - Eigene Seiten: `vereinswechsel/`, `spieler-sucht-verein/`, `verein-sucht-spieler/`, dazu `seite.css`, `robots.txt`, `sitemap.xml`, `vorschau.jpg`.
 - `impressum/` und `datenschutz/` sind Kopien der Texte aus der App und bleiben auf `noindex`. Ändert sich der Text in der App, hier mit ändern.
 - Fristen in `vereinswechsel/` jede Saison prüfen (Spielordnung des WDFV).
+
+## Bilder der App
+
+`bild/` enthält eigene, selbst berechnete Bilder: Trikots (8 Farben), Falten für die Nummer, Platz, Abendhimmel und die Schrift Anton (OFL) für die Trikots. index.html braucht sie, nicht löschen.

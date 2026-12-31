@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-GwmuR/+CeIvmHuJ7DySHKV9dpby4ioy69hfu18kLwSY='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-ZAafgn0PsTeTMyKvWbjAQN9jczkyqWu3ji4L3KS0jso='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse: Verein und Spieler im Ruhrgebiet finden</title>
 <meta name="description" content="Der Transfermarkt für den Amateurfußball im Ruhrgebiet: Spieler finden Vereine, Vereine finden Spieler und Trainer. Kostenlos, zurzeit im privaten Test.">
 <meta name="google-site-verification" content="Lr418oiCwHkjv3zFYaXW4C7P43Kgqyks2iiVXJt2C48">
@@ -957,6 +957,61 @@ html.hd .bg i:nth-child(1){opacity:.1}html.hd .bg i:nth-child(2){opacity:.05}
 .wa.mb>svg,.wa.mb>b{display:none}.wa img:not(.fr){opacity:0}.wa img.fr.frei{border-radius:8px!important;object-fit:contain!important}
 .ndk .wa.mb{width:56px;height:56px}.ndk .wa img.fr.frei{width:46px;height:46px}.pfk .wa img.fr.frei{width:30px;height:30px}
 :is(.vwb,.vwk) .wa.mb{height:auto;aspect-ratio:1}
+.pkk{display:flex;align-items:center;height:44px;margin:-4px 52px 14px 0}
+.pkh{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 13px;border-radius:22px;background:#2b2e32;color:#eef1f4;font-weight:700;font-size:15px}
+.pkh .ic{width:21px;height:21px;transition:fill .15s}
+.pkh.on .ic{fill:#ff7a2e;stroke:#ff7a2e}
+.pkh.pop .ic{animation:pkpop .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pkpop{0%{transform:scale(.5)}55%{transform:scale(1.4)}100%{transform:none}}
+.fu{position:absolute;left:23px;top:22px;width:0;height:0;pointer-events:none}
+.fu i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--f);animation:pkfu .62s cubic-bezier(.12,.7,.3,1) forwards}
+.fu i:nth-child(3n){width:3px;height:11px;border-radius:2px}
+@keyframes pkfu{from{transform:rotate(var(--w)) translateY(-7px);opacity:1}70%{opacity:1}to{transform:rotate(var(--w)) translateY(calc(var(--r)*-1)) scale(.3);opacity:0}}
+/* Sammelkarte: silberner Rahmen, Platz, Trikot, Namensschild */
+.pkw{perspective:900px;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
+.pk{--x:0;--y:0;position:relative;padding:5px;border-radius:22px;transform:rotateX(calc(var(--y)*-9deg)) rotateY(calc(var(--x)*13deg));transition:transform .55s cubic-bezier(.2,.9,.3,1);background:linear-gradient(calc(125deg + var(--x)*40deg),#8f979f,#f6f8fa 22%,#a5adb5 41%,#eceff2 58%,#868e96 76%,#e3e7eb);box-shadow:0 18px 34px -14px #000c}
+.pk.zieh,.pk.zieh *{transition:none!important}
+.pkb{position:relative;height:236px;border-radius:17px 17px 0 0;overflow:hidden;background:#1a1014}
+.pkb>*{transition:transform .55s cubic-bezier(.2,.9,.3,1)}
+.pkb .sta{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);transform:translate(calc(var(--x)*-9px),calc(var(--y)*-7px))}
+.pkb .sfi{position:absolute;left:50%;top:13px;width:216px;height:216px;margin-left:-108px;filter:drop-shadow(calc(var(--x)*-12px) calc(12px - var(--y)*7px) 11px #000a);transform:translate(calc(var(--x)*9px),calc(var(--y)*7px))}
+.pkb>img{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);object-fit:cover;object-position:50% 20%;transform:translate(calc(var(--x)*5px),calc(var(--y)*4px))}
+.pkb:has(>img)>.sfi{opacity:0}
+.pkg{position:absolute;inset:0;border-radius:22px;pointer-events:none;overflow:hidden}
+.pkg::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(112deg,transparent 43%,#fff5 49%,#fff1 53%,transparent 58%);transform:translateX(calc(var(--x)*62%));transition:transform .55s cubic-bezier(.2,.9,.3,1)}
+.pkn{display:flex;align-items:center;gap:12px;min-height:80px;padding:10px 16px 11px;border-radius:0 0 17px 17px;background:repeating-linear-gradient(90deg,#0000 0 2px,#ffffff1c 2px 3px),linear-gradient(#e9ecef,#c3cad0);border-top:4px solid #f06616;color:#15181b}
+.pkn h3{flex:1;min-width:0;margin:0!important;color:#15181b!important;font-size:42px;line-height:1;font-weight:900;letter-spacing:-.045em;overflow-wrap:anywhere}
+.pkn h3.m{font-size:32px}.pkn h3.l{font-size:24px;letter-spacing:-.03em}
+.pkn p{flex:none;margin:0!important;text-align:right;font-size:15px;line-height:1.3;color:#30363c!important;font-weight:600}
+.pkn p b{display:block;font-size:18px;font-weight:850;color:#15181b}
+/* Angaben */
+.pkq{margin:18px 2px 0!important;font-size:18px!important;line-height:1.42!important;color:#f1f3f5!important}
+.pkl{margin:12px 0 0}.pkl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 2px;border-bottom:1px solid #ffffff17}
+.pkl dt{flex:none;color:var(--mute);font-size:15px}.pkl dd{margin:0;text-align:right;font-size:16.500px;font-weight:750;color:#fff}
+.pkm{display:flex;margin-top:6px}.pkm .lk{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:15px}
+#sh .pks{display:flex;gap:10px}#sh .pks .btn{margin:0!important}#sh .pks .pr{flex:1;min-width:0;padding:0 8px;white-space:nowrap}
+#sh .pks .sib{flex:none;width:58px;padding:0;color:#15181b;background:linear-gradient(135deg,#f3f5f7,#b4bcc4);border:0}
+#sh .pks .sib .ic{width:24px;height:24px}
+@media(max-width:345px){#sh .pks .pr{font-size:14.500px}.pkn h3{font-size:35px}}
+@media (prefers-reduced-motion:reduce){.pk{transform:none}.pkb>*,.pkg::after{transform:none!important}}
+.pkg{inset:5px 5px auto;height:220px;border-radius:17px 17px 0 0}.pkb{height:220px}.pkb .sfi{width:204px;height:204px;margin-left:-102px;top:11px}
+.pkl{margin-top:8px}.pkl div{padding:9px 2px}.pkq{margin-top:15px!important}
+.fu i{width:8px;height:8px;margin:-4px}.fu i:nth-child(3n){width:4px;height:13px}
+.pk.mf .pkb,.pk.mf .pkg{height:290px}.pk.mf .pkb>img{object-position:50% 12%}
+/* Echte Bilder statt Zeichnungen */
+@font-face{font-family:Trikot;src:url(bild/trikot.woff2) format("woff2");font-display:block}
+.sta{display:block;background:#23262b url(bild/platz.webp) 50% 38%/cover}
+.st2>.him{height:330px;background:url(bild/abend.webp) 100% 30%/cover;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+.st2>.him::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0a0ae6 10%,#0b0a0a99 48%,transparent 85%),linear-gradient(#0b0a0a 0,transparent 22%)}
+.sfi text{font-family:Trikot,Impact,sans-serif;font-weight:400}
+.fk.ohne .fkb,.spg.ohne{background:#23262b!important}
+.fk .fkb::after{background:linear-gradient(90deg,#0c0d0ff2 6%,#0c0d0fb0 42%,transparent 70%),linear-gradient(transparent 78%,#141517)}
+.fkb>.sfi{width:168px;height:168px;right:-7px;bottom:4px}
+.ndk>*,.spf{background:radial-gradient(circle at 50% 30%,#50565e,#1d2024 78%)}
+.ndb:not(.ges) .ndk{background:linear-gradient(150deg,#ff9a4d,#e8590c 60%,#ff8a38)!important}
+.suT svg{opacity:.85;color:#c9d0d7}.suT [aria-pressed=true] svg{color:#fff}
+#deko .zbg{display:none}#deko i{display:none}
+@media (min-width:900px){.st2>.him{background:url(bild/platz.webp) 50% 34%/cover}}
 /* Suche auf kleinen Handys: „Gesuche ansehen“ bleibt frei über der Leiste */
 @media (max-width:760px) and (max-height:790px){.suT[style*="--n:2"] button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:5px 8px}.suT[style*="--n:2"] svg{width:40px;height:42px}.suT:not([style*="--n:2"]) svg{width:36px;height:38px}.suT:not([style*="--n:2"]) button{padding:6px 2px 7px;gap:2px}#suf{position:sticky;bottom:calc(112px + var(--sb,0px));z-index:3}.suB{min-height:54px;margin-top:4px;padding:5px 18px}.suB b{font-size:17px}}
 @media (max-width:760px) and (max-height:700px){.ktw.ganz .kt{width:90%}}
@@ -1621,9 +1676,9 @@ async function phUp(f){
  if(!/^image\//.test(f.type)){toast("Bitte wähle ein Bild aus.");return}
  if(f.size>25e6){toast("Das Bild ist zu groß.");return}
  try{toast("Foto wird hochgeladen …");
-  const bm=await createImageBitmap(f),W=400,H=560,sc=Math.max(W/bm.width,H/bm.height),cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const bm=await createImageBitmap(f),W=640,H=896,sc=Math.max(W/bm.width,H/bm.height),cv=document.createElement("canvas");cv.width=W;cv.height=H;
   const x=cv.getContext("2d");x.fillStyle="#161718";x.fillRect(0,0,W,H);x.drawImage(bm,(W-bm.width*sc)/2,(H-bm.height*sc)/2,bm.width*sc,bm.height*sc);
-  const tb=q=>new Promise(r=>cv.toBlob(r,"image/jpeg",q));let b=await tb(.85);if(b&&b.size>29e4)b=await tb(.6);
+  const tb=q=>new Promise(r=>cv.toBlob(r,"image/jpeg",q));let b=null;for(const q of[.84,.72,.58,.42]){b=await tb(q);if(!b||b.size<=29e4)break}
   if(!b||b.size>29e4)throw 0;
   const u=await sb.storage.from("avatars").upload(USR.id+"/a.jpg",b,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
   if(u.error)throw 0;
@@ -2234,13 +2289,7 @@ const STADT={"Duisburg":"M397 385l-19 0 -34 -26 -10 1 -17 -13 -9 30 19 18 -5 8 -
 const SU={t:"",v:0,z:0,nah:0,c:new Set(),p:"",l:"",q:"",n:12};
 const GRAD='<defs><linearGradient id="su1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f4f6"/><stop offset="1" stop-color="#ff6d29"/></linearGradient><linearGradient id="su2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f88030"/><stop offset="1" stop-color="#e55613"/></linearGradient></defs>';
 const BALL=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><path d="M${x} ${y-r*.45}l${r*.43} ${r*.31}-${r*.16} ${r*.5}h-${r*.54}l-${r*.16}-${r*.5}z" fill="#3b424a"/><path d="M${x} ${y-r*.45}V${y-r}M${x+r*.43} ${y-r*.14}l${r*.5}-${r*.17}M${x+r*.27} ${y+r*.36}l${r*.31} ${r*.43}M${x-r*.27} ${y+r*.36}l-${r*.31} ${r*.43}M${x-r*.43} ${y-r*.14}l-${r*.5}-${r*.17}" stroke="#3b424a" stroke-width="1.300" fill="none"/>`;
-/* Eigene Bilder: Trikot mit Ball, Taktiktafel, Wappen, Aushang */
-const SUB={
- g:`<g transform="rotate(-9 30 44)"><path d="M12 20l7-3c2 4 11 4 13 0l7 3 9 7-5 9-5-2v26H14V34l-5 2-5-9z" transform="translate(1 0) scale(.92)" fill="url(#su1)"/></g><g transform="translate(46 2) rotate(9 24 44)"><path d="M12 20l7-3c2 4 11 4 13 0l7 3 9 7-5 9-5-2v26H14V34l-5 2-5-9z" transform="scale(.92)" fill="url(#su2)"/></g><circle cx="47" cy="66" r="15" fill="#15171a"/>${BALL(47,66,13)}`,
- p:`<path d="M27 12l9-4c3 6 17 6 20 0l9 4 15 11-8 14-8-4v37H28V33l-8 4-8-14z" fill="url(#su1)"/><path d="M36 8c3 6 17 6 20 0l-3-1.500c-2 4-12 4-14 0z" fill="#e55613"/><text x="46" y="52" text-anchor="middle" font-size="25" font-weight="800" fill="#7e3817">9</text>${BALL(70,64,13)}`,
- t:`<rect x="17" y="12" width="58" height="66" rx="8" fill="url(#su1)"/><rect x="23" y="20" width="46" height="52" rx="4" fill="#3b424a"/><rect x="35" y="7" width="22" height="10" rx="5" fill="#f76420"/><path d="M23 46h46" stroke="#dde1e6" stroke-opacity=".5"/><circle cx="46" cy="46" r="7" fill="none" stroke="#dde1e6" stroke-opacity=".5"/><g stroke="#f88030" stroke-width="2.600" stroke-linecap="round"><path d="M54 27l6 6M60 27l-6 6M29 34l6 6M35 34l-6 6"/></g><g fill="#fff"><circle cx="33" cy="62" r="3.500"/><circle cx="58" cy="60" r="3.500"/></g><path d="M37 60c9-3 14-11 17-20M49 42l5.500-3 2 6" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="none"/>`,
- v:`<path d="M46 6q14 9 30 8v28q0 26-30 38Q16 68 16 42V14q16 1 30-8z" fill="url(#su1)"/><path d="M46 13q12 7 24 7v22q0 21-24 31z" fill="url(#su2)"/><path d="M46 13q-12 7-24 7v22q0 21 24 31z" fill="#7e3817"/>${BALL(46,42,14)}`,
- a:`<rect x="16" y="14" width="60" height="62" rx="8" transform="rotate(-4 46 45)" fill="url(#su2)"/><rect x="18" y="12" width="56" height="60" rx="7" fill="url(#su1)"/><circle cx="46" cy="16" r="5" fill="#ed6c16"/><text x="46" y="39" text-anchor="middle" font-size="10" font-weight="800" fill="#7e3817">GESUCHT</text><path d="M28 48h36M28 56h26" stroke="#e55613" stroke-width="3.500" stroke-linecap="round" stroke-opacity=".55"/>${BALL(68,66,12)}`};
+const SUB={p:`<g transform="translate(14 10) scale(2.750)" fill="none" stroke="currentColor" stroke-width="1.450" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 4L4 6.300 2.500 11l3.300 1V20h12.400V12l3.300-1L20 6.300 15.500 4c-.7 2.300-6.300 2.300-7 0z"/><path d="M10.500 11.500h3L11.500 16.500"/></g>`,g:`<g transform="translate(14 10) scale(2.750)" fill="none" stroke="currentColor" stroke-width="1.450" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M3 5h18v14H3z"/><circle cx="12" cy="12" r="2.800"/><path d="M3 9h2.800v6H3M21 9h-2.800v6H21"/></g>`,t:`<g transform="translate(14 10) scale(2.750)" fill="none" stroke="currentColor" stroke-width="1.450" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.500h12v16H6zM9.500 3h5v3h-5z"/><path d="M9 10l2 2M11 10l-2 2M13 17c2.500-.5 2.500-3.500 1.500-5.500M13 12.500l1.500-1.300 1.300 1.500"/></g>`,v:`<g transform="translate(14 10) scale(2.750)" fill="none" stroke="currentColor" stroke-width="1.450" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.300 1.500 4.700 2.200 7.500 2.200V11c0 5-3 8-7.500 10-4.500-2-7.500-5-7.500-10V5.200C7.300 5.200 9.700 4.500 12 3z"/><path d="M12 3v18M4.700 11h14.600"/></g>`,a:`<g transform="translate(14 10) scale(2.750)" fill="none" stroke="currentColor" stroke-width="1.450" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.500h14v17H5z"/><circle cx="12" cy="9" r="2.200"/><path d="M8.500 15.500c.5-2 2-2.700 3.500-2.700s3 .7 3.500 2.700M8.500 18h7"/></g>`};
 /* Spieler sehen weiter nur Vereine und deren Gesuche */
 const suArten=()=>isV()?[["p","Spieler"],["t","Trainer"],...(TSAN?[["g","Gegner"]]:[]),["v","Vereine"]]:isT()?[["p","Spieler"],["a","Gesuche"],...(TSAN?[["g","Gegner"]]:[]),["v","Vereine"]]:[["a","Gesuche"],["v","Vereine"]];
 function suAlle(t){const fr=S.mk==="f";if(t==="v")return allClubs();if(t==="g")return tspOffen().filter(g=>!!g.f===fr&&!g.mine);const A=allAds().filter(a=>!!a.f===fr&&!a.mine);if(t==="a")return A.filter(a=>a.k==="v");
@@ -2769,20 +2818,16 @@ const ND_MIN=5;let NDG=new Set();try{NDG=new Set(JSON.parse(localStorage.getItem
 const spBild=a=>a.av?avUrl(a.uid,a.av):"";
 const spTr=c=>`<span class="spt"><svg viewBox="0 0 72 62" aria-hidden="true"><path d="${JERSEY}"/></svg><b>${CODE[c]||"?"}</b></span>`;
 /* ===== Spieler ohne Foto: eigenes Trikot mit Nummer. Farbe und Nummer hängen am Konto und bleiben gleich. ===== */
-const FIGF=[["#ef5a12","#fff","#b93d05"],["#f3f5f7","#14171a","#c9d0d7"],["#1e63d6","#fff","#1446a0"],["#148a52","#fff","#0c6239"],["#d32f3c","#fff","#981c27"],["#f6c21c","#17181a","#c99606"],["#2a2e34","#ff9a4d","#141619"],["#6f2dbd","#fff","#4c1a88"]],
- FIGN={Torwart:[1,12,22],Abwehr:[4,5,3,2],Mittelfeld:[8,10,6,14],Sturm:[9,11,7,19]};
+const FIGN={Torwart:[1,12,22],Abwehr:[4,5,3,2],Mittelfeld:[8,10,6,14],Sturm:[9,11,7,19]};
 const figZ=s=>{let h=7;for(const c of String(s))h=(h*33+c.charCodeAt(0))>>>0;return h};
-function spFig(a,klein){const h=figZ(a.uid||a.id),[f,z,d]=FIGF[h%8],N=FIGN[a.c]||[13],nr=N[(h>>>4)%N.length],m=(h>>>7)%3,
- mu=m===1?`<path d="M62 46V196M138 46V196" stroke="${d}" stroke-width="9"/>`:m===2?`<path d="M74 30L42 44 52 92 66 78zM126 30L158 44 148 92 134 78z" fill="${d}" opacity=".8"/>`:"";
- return`<svg class="sfi" viewBox="${klein?"-14 -4 228 228":"0 10 200 200"}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M74 28Q100 50 126 28L160 40 194 84 166 110 151 94V192Q100 202 49 192V94L34 110 6 84 40 40z" fill="${f}" stroke="${d}" stroke-width="3" stroke-linejoin="round"/>${mu}<path d="M14 78L40 103M186 78L160 103" stroke="${d}" stroke-width="7"/><path d="M74 28Q100 52 126 28" fill="none" stroke="${d}" stroke-width="8"/><path d="M151 96V190" stroke="#fff" stroke-width="2.500" opacity=".35"/><text x="100" y="153" font-size="${klein?86:82}" fill="${z}">${nr}</text></svg>`}
-/* Bolzplatz bei Flutlicht */
-const staBild=()=>{const m=(x,s)=>`<g transform="translate(${x} 0) scale(${s} 1)"><path d="M0 34V150" stroke="#0d0b0d" stroke-width="5"/><path d="M-17 20H17V40H-17z" fill="#0d0b0d"/><g fill="#fff6e2"><circle cx="-10" cy="26" r="4"/><circle cy="26" r="4"/><circle cx="10" cy="26" r="4"/><circle cx="-10" cy="35" r="4"/><circle cy="35" r="4"/><circle cx="10" cy="35" r="4"/></g></g>`;
- return`<svg class="sta" viewBox="0 0 328 226" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="stH" x2="0" y2="1"><stop stop-color="#2a1a2b"/><stop offset=".45" stop-color="#8a3417"/><stop offset="1" stop-color="#ff9a45"/></linearGradient><radialGradient id="stL"><stop stop-color="#fff3d8" stop-opacity=".85"/><stop offset=".25" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs><path d="M0 0H328V150H0z" fill="url(#stH)"/><path d="M0 126L20 120 34 124V108H60V122L84 116 96 122H120V112H134V122L190 118 204 124 218 104H240V122L262 116 290 122 304 110 328 118V152H0z" fill="#1a1012"/>${m(44,1)}${m(284,1)}<circle cx="44" cy="30" r="88" fill="url(#stL)"/><circle cx="284" cy="30" r="88" fill="url(#stL)"/><path d="M0 148H328V226H0z" fill="#2f7d3e"/><path d="M60 148H112L92 226H-20zM164 148H216L236 226H164zM268 148H320L380 226H308z" fill="#3a9149"/><path d="M0 149H328" stroke="#eaf5ea" stroke-width="2" opacity=".8"/></svg>`};
-/* Abend über der Zeche, hinter der Begrüßung */
-const HIMMEL=`<svg class="him" viewBox="0 0 360 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs><linearGradient id="hiA" x2="0" y2="1"><stop stop-color="#0b0a0b"/><stop offset=".2" stop-color="#2b1519"/><stop offset=".45" stop-color="#7d2f13"/><stop offset=".72" stop-color="#e2631c"/><stop offset="1" stop-color="#ffb268"/></linearGradient><radialGradient id="hiS"><stop stop-color="#ffe0ae"/><stop offset=".22" stop-color="#ffb35f" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a26" stop-opacity="0"/></radialGradient></defs><path d="M0 0H360V240H0z" fill="url(#hiA)"/><circle cx="238" cy="196" r="120" fill="url(#hiS)"/><g fill="#ffcf9a" opacity=".16"><path d="M20 112q40-12 92-4t96-6q-34 16-92 14T20 112zM196 74q36-10 78-2t86-6v10q-50 8-86 4T196 74z"/></g>
-<g fill="#4a1c10"><path d="M0 206L30 198 52 204 88 190 130 202 170 192 214 204 260 194 300 202 360 188V300H0z"/><path d="M62 200V150H72V200zM80 200V160H89V200z"/><path d="M58 146q-10-16 4-28t2-26q18 12 8 28t0 26z" opacity=".55"/></g>
-<g stroke="#130b0b" fill="none" stroke-linecap="square"><path d="M276 100L250 222M300 100L326 222M288 100V222" stroke-width="5"/><path d="M272 122H304M267 146H309M262 172H314M272 122L309 146M304 122L267 146M267 146L314 172M309 146L262 172M262 172L320 200M314 172L256 200" stroke-width="2.500"/><circle cx="276" cy="92" r="15" stroke-width="4"/><circle cx="303" cy="92" r="15" stroke-width="4"/><path d="M276 77V107M261 92H291M303 77V107M288 92H318" stroke-width="1.800"/><path d="M262 109H318" stroke-width="5"/></g>
-<path d="M0 224H26V212H60V220H96V208L112 200 128 208V222H170V214H206V224H232V206H250V200H344V214H360V300H0z" fill="#130b0b"/><g fill="#ffc878"><path d="M34 217h5v5h-5zM46 217h5v5h-5zM108 211h6v6h-6zM180 218h5v5h-5zM192 218h5v5h-5zM262 206h6v5h-6zM278 206h6v5h-6zM330 206h6v5h-6z"/></g></svg>`;
+const TRZ=["#fff","#1b1d20","#fff","#fff","#fff","#17181a","#ff7a26","#fff"];let TRN=0;
+function spFig(a,klein){const h=figZ(a.uid||a.id),N=FIGN[a.c]||[13],nr=N[(h>>>4)%N.length],
+ zg=TRZ[h%8],wo=klein?"-6 6 212 212":"0 8 200 200",id="tn"+(++TRN),nm=klein||a.f===void 0&&!a.t?"":String(a.t||"").split(",")[0].trim().slice(0,14).toUpperCase(),
+ bi=`<image href="bild/trikot-${h%8}.webp" width="200" height="200"/>`;
+ if(klein)return`<svg class="sfi" viewBox="${wo}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${bi}<text x="100" y="146" font-size="82" fill="${zg}">${nr}</text></svg>`;
+ return`<svg class="sfi" viewBox="${wo}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${bi}<mask id="${id}"><g fill="#fff">${nm?`<text x="100" y="66" font-size="15.500" letter-spacing="1.100"${nm.length>9?' textLength="82" lengthAdjust="spacingAndGlyphs"':""}>${esc(nm)}</text>`:""}<text x="100" y="${nm?144:140}" font-size="82">${nr}</text></g></mask><g mask="url(#${id})"><path d="M40 40H160V170H40z" fill="${zg}"/><image href="bild/falten.webp" width="200" height="200" style="mix-blend-mode:multiply"/></g></svg>`}
+/* Platz bei Flutlicht und Abendhimmel: eigene Bilder in bild/ */
+const staBild=()=>'<i class="sta"></i>',HIMMEL='<i class="him"></i>';
 const inWort=a=>{const T=[];if(a.hz)T.push(["Bisher",hzKurz(a.hz)]);T.push(["Will in",a.l||"Offen"]);if(a.fuss)T.push(["Fuß",a.fuss]);T.push(["Weg",km(a.o)+" km"]);return`<div class="fki">${T.map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join("")}</div>`};
 
 const spFoto=a=>{const b=spBild(a);return`<span class="spf">${spFig(a,1)}${b?`<img data-av src="${esc(b)}" alt="">`:""}</span>`};
@@ -2817,14 +2862,25 @@ renderAds=function(){const A=mAds().filter(a=>!a.mine),E=allAds().filter(a=>a.mi
   :`<div class="empty"><b>${isV()?"Noch keine "+vWord(0)+" da":"Noch keine Gesuche da"}</b><br>${isV()?"Gib ein Gesuch auf, dann können sie sich bei euch melden.":S.mk==="f"?"Im Frauenfußball sucht gerade niemand.":"Schau bald wieder rein."}<button class="btn pr" data-a="new">${isS()?"Gefunden werden":"Gesuch aufgeben"}</button></div>`)
  +(E.length?`<h3 class="tkt">${isV()?"Eure":"Deine"} Gesuche</h3>${E.map(a=>adCard(a)).join("")}`:"")
  +`<div class="s2k">${LOG&&isS()&&!MEL&&r.length?s2Zeile("horn","Lass dich finden","Dann schreiben Vereine dich an","new"):""}${p?s2Zeile("user",`${p} Spieler suchen einen Verein`,"Vielleicht passt einer zu euch","vw","p"):""}${G?s2Zeile("cal",`${G} ${G===1?"Gegner":"Gegner"} fürs Testspiel`,"Vereine aus eurer Nähe","alleg"):""}</div>`;renderNeu()};
-/* Profil eines Spielers: Bild, drei Angaben, ein Knopf */
-openPlayer=function(a){const b=spBild(a),fv=S.fav.includes(a.id);
- sheet(`<div class="spg ohne">${staBild()+spFig(a)}${b?`<img data-av src="${esc(b)}" alt="">`:""}<div><h3>${esc(a.t)}</h3><p>${esc(a.c)} aus ${esc(a.o)}, ${km(a.o)} km</p></div></div>
-${a.x?`<p class="spq">${esc(a.x)}</p>`:""}<div class="fkz">${a.hz?`<div><small>Höchste Liga bisher</small><b>${esc(hzKurz(a.hz))}</b></div>`:""}<div><small>Möchte spielen in</small><b>${esc(lgN(a)||"Offen")}</b></div></div>
-<div class="spm"><button class="lk" data-a="spfav" data-v="${esc(a.id)}">${ic("heart")}${fv?"Gemerkt":"Merken"}</button><button class="lk" data-a="plrep" data-v="${esc(a.uid)}">${ic("flag")}Melden</button></div>
-<div class="st-a sta2"><button class="btn pr w" data-a="plchat" data-v="${esc(a.uid)}">${esc(spName(a))} schreiben</button></div>`)};
+/* Profil eines Spielers als Sammelkarte: kippt mit dem Finger, darunter die Angaben */
+openPlayer=function(a){const b=spBild(a),fv=S.fav.includes(a.id),n=spName(a),al=(a.t.split(",")[1]||"").trim(),kr=Object.keys(KR).find(k=>KR[k].includes(a.o)),
+ Z=[["Möchte spielen in",lgN(a)||"Offen"],a.hz?["Höchste Liga bisher",hzKurz(a.hz)]:0,["Wohnt in",`${a.o}, ${km(a.o)} km`],kr?["Fußballkreis",kr]:0].filter(Boolean);
+ sheet(`<div class="pkk"><button class="pkh ${fv?"on":""}" data-a="spfav" data-v="${esc(a.id)}" aria-pressed="${fv}">${ic("heart")}<span>${fv?"Gemerkt":"Merken"}</span></button></div>
+<div class="pkw"><div class="pk ${b?"mf":""}"><div class="pkb">${staBild()+spFig(a)}${b?`<img data-av src="${esc(b)}" alt="">`:""}</div><div class="pkn"><h3 class="${n.length>11?"l":n.length>7?"m":""}">${esc(n)}</h3><p><b>${esc(a.c)}</b>${al?esc(al)+" Jahre":""}</p></div><div class="pkg"></div></div></div>
+${a.x?`<p class="pkq">${esc(a.x)}</p>`:""}<dl class="pkl">${Z.map(z=>`<div><dt>${z[0]}</dt><dd>${esc(z[1])}</dd></div>`).join("")}</dl>
+<div class="pkm"><button class="lk" data-a="plrep" data-v="${esc(a.uid)}">${ic("flag")}Melden</button></div>
+<div class="st-a sta2 pks"><button class="btn pr" data-a="plein" data-v="${esc(a.uid)}">Zum Probetraining einladen</button><button class="btn sib" data-a="plchat" data-v="${esc(a.uid)}" aria-label="${esc(n)} schreiben">${ic("chat")}</button></div>`);pkDreh()};
+function pkDreh(){const w=document.querySelector("#sh .pkw");if(!w)return;const k=w.firstElementChild,set=(x,y)=>{k.style.setProperty("--x",x.toFixed(3));k.style.setProperty("--y",y.toFixed(3))},g=n=>Math.max(-1,Math.min(1,n)),
+ los=()=>{k.classList.remove("zieh");set(0,0)};let an=0;
+ w.onpointerdown=e=>{an=1;try{w.setPointerCapture(e.pointerId)}catch(q){}w.onpointermove(e)};
+ w.onpointermove=e=>{if(!an&&e.pointerType!=="mouse")return;const r=w.getBoundingClientRect();if(e.type==="pointermove")k.classList.add("zieh");set(g((e.clientX-r.left)/r.width*2-1),g((e.clientY-r.top)/r.height*2-1))};
+ w.onpointerup=w.onpointercancel=w.onpointerleave=()=>{an=0;los()};
+ setTimeout(()=>{if(!an)set(.7,-.2)},260);setTimeout(()=>{if(!an)set(-.5,.1)},720);setTimeout(()=>{if(!an)los()},1180)}
+A.spfav=(v,t)=>{A.fav(v);const on=S.fav.includes(v),h=document.querySelector("#sh .pkh");if(!h)return;h.classList.toggle("on",on);h.classList.remove("pop");h.setAttribute("aria-pressed",on);h.querySelector("span").textContent=on?"Gemerkt":"Merken";
+ if(on){void h.offsetWidth;h.classList.add("pop");const F=["#ff7a2e","#f3f5f7","#ffb268","#b4bcc4"],f=document.createElement("div");f.className="fu";f.innerHTML=Array.from({length:14},(_,i)=>`<i style="--w:${i*25.700}deg;--r:${30+i%3*9}px;--f:${F[i%4]}"></i>`).join("");h.append(f);setTimeout(()=>f.remove(),700)}};
+/* Einladen: Chat öffnen und gleich Tag und Uhrzeit wählen */
+A.plein=async v=>{if(/^t-/.test(v))return A.plchat(v);await plChat(v);const c=curCV();if(c&&c.pid===v&&!thLock(c))ptSheet()};
 A.fos=(v,t)=>{FO=FO?0:1;const b=t&&t.closest?t.closest(".sw2")||t:document.querySelector(".fos .sw2");if(b)b.setAttribute("aria-checked",!!FO)};
-A.spfav=v=>{A.fav(v);const a=PL.find(p=>p.id===v);if(a)openPlayer(a)};
 
 /* ===== Besucher: Ein Spieler sieht, welcher Verein oder Trainer sein Profil geöffnet hat. Andersherum gibt es das bewusst nicht. ===== */
 IC.eye='<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>';
@@ -2854,7 +2910,7 @@ function besSheet(){const s=bsSeit(),L=BSL;
  if(L.length){try{localStorage.setItem(bsKey(),String(Math.max(...L.map(b=>+new Date(b.am)))))}catch(e){}renderNeu();renderProfile()}}
 /* Verein oder Trainer öffnet einen Spieler: Besuch melden und offen dazuschreiben */
 const bsHinweis=a=>`${ic("eye")}<span>${BSZ?`${esc(spName(a))} sieht, dass ${isV()?"ihr":"du"} hier ${isV()?"wart":"warst"}.`:`${isV()?"Ihr schaut":"Du schaust"} unsichtbar.`} <a class="lk" role="button" tabindex="0" data-a="bssw" data-v="${esc(a.id)}">${BSZ?"Ausschalten":"Einschalten"}</a></span>`;
-{const o0=openPlayer;openPlayer=function(a){o0(a);if(!bsDarf()||isS()||!a.uid)return;const z=document.querySelector("#sh .sta2");if(z)z.insertAdjacentHTML("beforebegin",`<p class="bsh2">${bsHinweis(a)}</p>`);
+{const o0=openPlayer;openPlayer=function(a){o0(a);if(!bsDarf()||isS()||!a.uid)return;const z=document.querySelector("#sh .pkm");if(z)z.insertAdjacentHTML("beforebegin",`<p class="bsh2">${bsHinweis(a)}</p>`);
  if(BSZ&&a.bsg!==BSU){a.bsg=BSU;sb.rpc("besuch_melden",{p:a.uid}).then(()=>{},()=>{})}}}
 let BSB=false;
 Object.assign(A,{bes:()=>{if(bsDarf()&&isS())besSheet()},
@@ -2908,7 +2964,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="5487b59e470f";let VZ=0;
+const VERS="937e61ae685b";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
