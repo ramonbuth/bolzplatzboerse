@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-9PIicOcL2wXvpEMTRNC7Ko/LVJZ+I9sTbyV1nApJCeM='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-q2R6K7xnw8aTmgNDtQaMJAhRKZKJOL8DYTvmTzdITHw=' 'sha256-7w4X6TaFibTvv511Iv4r2YGLwkTr5Qq5YoDjjgEPFM4='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse: Verein und Spieler im Ruhrgebiet finden</title>
 <meta name="description" content="Der Transfermarkt für den Amateurfußball im Ruhrgebiet: Spieler finden Vereine, Vereine finden Spieler und Trainer. Kostenlos, zurzeit im privaten Test.">
 <meta name="google-site-verification" content="Lr418oiCwHkjv3zFYaXW4C7P43Kgqyks2iiVXJt2C48">
@@ -689,12 +689,6 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 /* ===== Anmeldung ===== */
 .auth{--hh:348px;background:#0b0a0a;padding:0 22px 30px}.auth.up{--hh:262px}
 .lh{position:absolute;left:0;right:0;top:0;height:var(--hh);overflow:hidden;z-index:-1;transition:height .5s cubic-bezier(.3,.8,.3,1)}
-.lh>.pott{position:absolute;left:0;bottom:0;height:348px;transform:scaleX(-1)}.lh::after{content:"";position:absolute;inset:0 0 70px;background:linear-gradient(90deg,rgba(11,10,10,.72),rgba(11,10,10,.15) 75%)}
-.lwe{position:absolute;left:0;bottom:-1px;width:100%;height:112px;overflow:visible;z-index:1;transform-origin:50% 100%}
-.lwe path{animation:fl 18s linear infinite}.lwe .w1{animation-duration:30s;animation-direction:reverse}.lwe .w2{animation-duration:22s}.lwe .w3{animation-duration:14s;animation-direction:reverse}.lwe .w4{animation-duration:14s;animation-direction:reverse}
-.lwe{width:200%}@keyframes fl{to{transform:translateX(-720px)}}
-.lwe.schub{animation:schub .8s cubic-bezier(.3,.7,.3,1)}@keyframes schub{35%{transform:scaleY(1.7)}}
-.lfu{position:absolute;inset:0;z-index:1}.lfu i{position:absolute;bottom:60px;width:var(--w);height:var(--w);border-radius:50%;background:#ffb56b;box-shadow:0 0 8px 1px #ff7c22;opacity:0;animation:lfu 5s linear infinite}@keyframes lfu{8%{opacity:1}65%{opacity:.7}to{transform:translate(var(--x),-270px);opacity:0}}
 .auth .lg{display:flex;flex-direction:column;height:calc(var(--hh) - 104px);margin:0;padding-top:calc(20px + var(--st));transition:height .5s cubic-bezier(.3,.8,.3,1)}
 .lbr{display:flex;align-items:center;gap:11px;font-size:18px}.lbr b{font-weight:750}.auth .lg .lbr img{width:46px;height:46px;border-radius:13px;box-shadow:0 0 24px -2px #ff721a}
 .auth .lg h1{margin:auto 0 0;font-size:clamp(38px,12.500vw,50px);line-height:1;background:none;color:#fff;-webkit-text-fill-color:currentColor;text-shadow:0 3px 24px #0b0a0a}.auth .lg p{margin-top:8px;color:#fff;font-size:16.5px;line-height:1.35;text-shadow:0 1px 10px #0b0a0a,0 0 3px #0b0a0a}.auth.up .lg h1{font-size:clamp(33px,10.500vw,42px)}
@@ -706,10 +700,10 @@ body::before{background-image:repeating-linear-gradient(58deg,rgba(255,255,255,.
 .auth input:focus{box-shadow:0 0 0 3px rgba(255,114,26,.280)}.auth .er:empty{margin:0;min-height:0}
 .auth .btn.pr{height:54px;font-size:17px}.auth .btn.pr:disabled{opacity:1;background:linear-gradient(100deg,#d4490c 20%,#ffb56b 50%,#d4490c 80%);background-size:250% 100%;animation:gluh 1s linear infinite}@keyframes gluh{from{background-position:125% 0}to{background-position:-125% 0}}
 .auth .hint{margin-top:7px}.auth .prv{margin:16px 0 0;padding:0;background:none;border:0;color:var(--soft);text-align:center;font-size:14.5px}.auth .wll{margin-top:4px}.wll b{display:inline-block}
-.gzug{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden;background:linear-gradient(#d4490c,#ff862b);animation:gzug 1.45s cubic-bezier(.6,0,.3,1) forwards}.gzug .lwe{bottom:auto;top:-111px}.gzug .w4,.gzug .w3{display:none}.gzug{overflow:visible}.gzug>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:#fff;font-size:34px;letter-spacing:-.03em}.gzug img{width:104px;height:104px;border-radius:26px}
-@keyframes gzug{0%{transform:translateY(115%)}35%,62%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.gzug{position:fixed;inset:0;z-index:95;pointer-events:none;background:linear-gradient(#0b0a0ab0,#0b0a0a66),#0b0a0a url(bild/ball.webp) 70% 100%/cover;animation:gzug 1.45s ease-in forwards}.gzug>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:#fff;font-size:34px;letter-spacing:-.03em}.gzug img{width:104px;height:104px;border-radius:26px}
+@keyframes gzug{60%{opacity:1}to{opacity:0}}
 @media (max-height:640px){.auth{--hh:290px}.auth.up{--hh:240px}}
-@media (prefers-reduced-motion:reduce){.lwe path,.lfu i,.auth .box>*,.lwe.schub,.auth .btn.pr:disabled{animation:none!important}.lh,.auth .lg{transition:none}}
+@media (prefers-reduced-motion:reduce){.auth .box>*,.auth .btn.pr:disabled{animation:none!important}.lh,.auth .lg{transition:none}}
 .gzug .w2{fill:#d4490c}
 /* ===== Menüleiste ===== */
 @media (prefers-reduced-motion:reduce){#nv .nvs [class^=g],#nv .ind,#nv button:not(.fab) svg{transition:none!important}}
@@ -1016,6 +1010,15 @@ html.hd .bg i:nth-child(1){opacity:.1}html.hd .bg i:nth-child(2){opacity:.05}
 @media (min-width:900px){.st2>.him{background:url(bild/platz.webp) 50% 34%/cover}}
 /* Ratgeber: ruhige Zeile unter Impressum */
 .lgl.rtg{margin:-6px -12px 10px;font-size:13px}@media(max-width:345px){.lgl.rtg{font-size:12px}}.lgl.rtg .lk{text-decoration:none}
+/* Anmeldung: Foto oben, Schrift im Himmel, Ball daneben */
+.auth{--hh:calc(238px + 30vw)}.auth.up{--hh:278px}
+.lh{height:calc(var(--hh) + 84px);background:#0b0a0a url(bild/ball.webp) 50% 0/100% auto no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.lh::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0a0aeb,#0b0a0a8c 24%,#0b0a0a4d 42%,transparent 56%),linear-gradient(90deg,#0b0a0a99,transparent 60%)}
+.auth .lg{height:var(--hh)}.auth .lg h1{margin:24px 0 0}.auth .lg p{max-width:200px}.auth .box{padding-top:0}
+.auth.up .lg h1{margin-top:20px}.auth.up .lg p{max-width:165px}.auth.up .lh{background-position:50% -18px}
+@media (max-height:690px){.auth{--hh:306px}.auth.up{--hh:262px}.lh{background-position:50% -34px}}
+@media (min-width:480px){.auth{--hh:380px}.lh{background-size:cover;background-position:50% 30%}}
+@media (min-width:900px){.auth .lg{height:auto;margin-bottom:26px}.lh{height:100%;background-position:50% 62%;position:fixed;-webkit-mask:none;mask:none}.auth .in{background:#131416f0}.auth .lg p{max-width:none}}
 /* Suche auf kleinen Handys: „Gesuche ansehen“ bleibt frei über der Leiste */
 @media (max-width:760px) and (max-height:790px){.suT[style*="--n:2"] button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:5px 8px}.suT[style*="--n:2"] svg{width:40px;height:42px}.suT:not([style*="--n:2"]) svg{width:36px;height:38px}.suT:not([style*="--n:2"]) button{padding:6px 2px 7px;gap:2px}#suf{position:sticky;bottom:calc(112px + var(--sb,0px));z-index:3}.suB{min-height:54px;margin-top:4px;padding:5px 18px}.suB b{font-size:17px}}
 @media (max-width:760px) and (max-height:700px){.ktw.ganz .kt{width:90%}}
@@ -1062,7 +1065,7 @@ main{max-width:1120px;padding:26px 36px 60px}
 .th{left:var(--sbw)}body:has(#v2:not([hidden])) .th{left:calc(var(--sbw) + var(--cl) + 60px);border-left:1px solid var(--line)}
 body:has(#v2:not([hidden])) main{margin:0}
 /* Anmelden */
-.auth{padding-top:max(40px,calc(50vh - 400px))}.auth .in{max-width:440px;padding:34px;border-radius:30px;background:linear-gradient(#202225cc,#131416cc);border:1px solid var(--line)}.auth .lg{height:auto}.auth .lg h1{margin-top:26px}.auth .box{padding-top:26px}.auth{--hh:430px}.auth.up{--hh:430px}.lh>.pott{height:100%}
+.auth{padding-top:max(40px,calc(50vh - 400px))}.auth .in{max-width:440px;padding:34px;border-radius:30px;background:linear-gradient(#202225cc,#131416cc);border:1px solid var(--line)}.auth .lg{height:auto}.auth .lg h1{margin-top:26px}.auth .box{padding-top:26px}.auth{--hh:430px}.auth.up{--hh:430px}
 }
 @media (min-width:1180px) and (min-height:560px){
 #ads{columns:2;column-gap:18px}#ads .ka{margin:0 0 14px;break-inside:avoid}#ads>.empty{column-span:all}.lga .ad{break-inside:avoid}.lgh{break-after:avoid;break-inside:avoid}.lga+.lga{margin-top:0;padding-top:16px}
@@ -2609,17 +2612,14 @@ Object.assign(A,{scha:()=>schachtSheet(),
   e.style.setProperty("--d",ms+"ms");e.style.setProperty("--k",zu);e.classList.remove("faehrt");void e.offsetWidth;if(ms)e.classList.add("faehrt");B.forEach((b,k)=>b.setAttribute("aria-pressed",k===zu));SU.l=v;SU.n=12;suNeu();clearTimeout(SZT);SZT=setTimeout(()=>{if(document.querySelector("#sh .sch")===e)closeSheet()},ms+(ruhe||!d?0:260))}});
 
 
-/* ===== Anmeldung: glühende Zeche mit fließender Glut ===== */
-{const W=(y,h)=>{let d=`M0 ${y}`;for(let i=0;i<7;i++)d+=`q90 -${h} 180 0t180 0`;return d+"V130H0z"},R=n=>Math.random()*n;
- $("au").querySelector(".zau").remove();
- $("au").insertAdjacentHTML("afterbegin",`<div class="lh" aria-hidden="true">${pottBild("za")}<div class="lfu">${Array.from({length:18},()=>`<i style="left:${R(100).toFixed(1)}%;--w:${(2+R(4)).toFixed(1)}px;--x:${(R(80)-40).toFixed(0)}px;animation-duration:${(3.5+R(4)).toFixed(1)}s;animation-delay:-${R(7).toFixed(1)}s"></i>`).join("")}</div>
-<svg class="lwe" viewBox="0 0 1440 130" preserveAspectRatio="none"><defs><linearGradient id="lw1" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" x2="1440" y1="0" y2="0"><stop offset="0" stop-color="#d4490c"/><stop offset=".25" stop-color="#ff862b"/><stop offset=".5" stop-color="#d4490c"/><stop offset=".75" stop-color="#ff862b"/><stop offset="1" stop-color="#d4490c"/></linearGradient><linearGradient id="lw2" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" x2="1440" y1="0" y2="0"><stop offset="0" stop-color="#ffaf7a"/><stop offset=".25" stop-color="#ff7c22"/><stop offset=".5" stop-color="#ffaf7a"/><stop offset=".75" stop-color="#ff7c22"/><stop offset="1" stop-color="#ffaf7a"/></linearGradient></defs><path class="w1" d="${W(46,44)}" fill="#3a4048"/><path class="w2" d="${W(62,38)}" fill="url(#lw1)"/><path class="w3" d="${W(82,32)}" fill="url(#lw2)"/><path class="w4" d="${W(92,32)}" fill="#0b0a0a"/></svg></div>`);
+/* ===== Anmeldung: Ball auf dem nassen Platz bei Flutlicht ===== */
+{$("au").querySelector(".zau").remove();$("au").insertAdjacentHTML("afterbegin",'<div class="lh" aria-hidden="true"></div>');
  const lg=$("au").querySelector(".lg"),im=lg.querySelector("img"),h=lg.querySelector("h1");const br=document.createElement("div");br.className="lbr";br.innerHTML="<b>Bolzplatzbörse</b>";br.prepend(im);lg.prepend(br);h.id="auh"}
 let auA="";
 {const a0=au;au=()=>{const up=AM==="up";a0();$("au").classList.toggle("up",up);$("auh").textContent=up?"Rein in den Pott.":"Glück auf!";
- if(auA&&auA!==AM){const w=$("au").querySelector(".lwe");w.classList.remove("schub");void w.getBoundingClientRect();w.classList.add("schub")}auA=AM}}
+ auA=AM}}
 /* Nach dem Anmelden zieht die Glut einmal über den Bildschirm */
-function glutZug(){if($("au").hidden||document.hidden||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const e=document.createElement("div");e.className="gzug";e.setAttribute("aria-hidden","true");const w=$("au").querySelector(".lwe").outerHTML.replace(/lw([12])/g,"lz$1").replace(/schub/g,"");e.innerHTML=w+`<div><img src="${LOGO}" alt=""><b>Glück auf!</b></div>`;document.body.append(e);setTimeout(()=>e.remove(),1500)}
+function glutZug(){if($("au").hidden||document.hidden||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const e=document.createElement("div");e.className="gzug";e.setAttribute("aria-hidden","true");e.innerHTML=`<div><img src="${LOGO}" alt=""><b>Glück auf!</b></div>`;document.body.append(e);setTimeout(()=>e.remove(),1500)}
 
 
 /* ===== Menüleiste aus Glas mit Mulde für den Ball. Die Glut läuft an der Kante zum aktiven Punkt, darunter leuchtet die Grubenlampe. ===== */
@@ -2961,7 +2961,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="112e54cd7ad0";let VZ=0;
+const VERS="0ad995adfd33";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;

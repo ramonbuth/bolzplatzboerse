@@ -8,4 +8,4 @@
 
 ## Bilder der App
 
-`bild/` enthält eigene Bilder: Platz, Abendhimmel und das Zeichen der Bolzplatzbörse (für Leute ohne Foto). index.html braucht sie, nicht löschen.
+`bild/` enthält eigene Bilder: Platz, Abendhimmel, Ball (Startseite und Anmeldung) und das Zeichen der Bolzplatzbörse (für Leute ohne Foto). index.html braucht sie, nicht löschen.
