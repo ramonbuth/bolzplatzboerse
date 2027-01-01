@@ -9,3 +9,7 @@
 ## Bilder der App
 
 `bild/` enthält eigene Bilder: Platz, Abendhimmel, Ball (Startseite und Anmeldung) und das Zeichen der Bolzplatzbörse (für Leute ohne Foto). index.html braucht sie, nicht löschen.
+
+## Bot-Schutz
+
+Cloudflare Turnstile bei Anmelden, Registrieren, Code per E-Mail und Passwort zurücksetzen (`tsTok` in index.html). Im Code steht nur der öffentliche Site Key, der Secret Key gehört allein in Supabase (Authentication, Attack Protection). Prüfen: Seite mit `?bot-test` öffnen.
