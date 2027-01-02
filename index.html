@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-F+Wa4dfnziJGlnfEvM0G149LnNLHkbVxcSncXr+bcpI=' 'sha256-6mtiYSAJTnrpLUVAK44TduQWIckTbnWsgb1uXQ7LQ48='; style-src 'unsafe-inline'; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com 'sha256-F+Wa4dfnziJGlnfEvM0G149LnNLHkbVxcSncXr+bcpI=' 'sha256-Fw251g8W2I4SEYGodQ9bCIb/rK2X1O1qkzthfaxyIW4='; style-src 'unsafe-inline'; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob: https://yjzimvjhfwmnugmidrzx.supabase.co; connect-src 'self' https://yjzimvjhfwmnugmidrzx.supabase.co wss://yjzimvjhfwmnugmidrzx.supabase.co; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Bolzplatzbörse: Verein und Spieler im Ruhrgebiet finden</title>
 <meta name="description" content="Der Transfermarkt für den Amateurfußball im Ruhrgebiet: Spieler finden Vereine, Vereine finden Spieler und Trainer. Kostenlos, zurzeit im privaten Test.">
 <meta name="google-site-verification" content="Lr418oiCwHkjv3zFYaXW4C7P43Kgqyks2iiVXJt2C48">
@@ -1023,6 +1023,8 @@ html.hd .bg i:nth-child(1){opacity:.1}html.hd .bg i:nth-child(2){opacity:.05}
 .auth.up .lg h1{margin-top:18px}.auth.up .lg p{max-width:165px}.auth.up .lhb{background-position:50% -58px}
 @media (max-height:690px){.auth{--hh:322px}.auth.up{--hh:286px}.lhb{background-position:50% -62px}}
 @media (min-width:480px){html:not(.hd) .auth{--hh:390px}html:not(.hd) .lhb{background-size:cover;background-position:50% 30%}}
+/* Seite nach der Anmeldung: ohne Bild, darum ohne Platz dafür */
+#agbw .lg{height:auto;margin-bottom:22px}#agbw .lg p{max-width:none}#agbw .hint{margin-top:7px}
 /* Bot-Schutz */
 .tsb{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:#0b0a0ae0;visibility:hidden;pointer-events:none}.tsb.an{visibility:visible;pointer-events:auto}.tsb>div{width:min(340px,100%);padding:22px 9px 14px;border-radius:22px;background:#1d2024;border:1px solid var(--line);display:grid;gap:14px;justify-items:center}.tsb b{font-size:18px}.tsw{min-height:65px}
 /* Suche auf kleinen Handys: „Gesuche ansehen“ bleibt frei über der Leiste */
@@ -1470,7 +1472,7 @@ async function syncProfile(){if(!sb||!LOG||!USR)return;
 async function setUser(s){USR=s&&s.user||null;LOG=!!USR;
  if(LOG){let p=null;try{const r=await sb.from("profiles").select("*").eq("id",USR.id).maybeSingle();p=r.data}catch(e){}
   if(LS_UID!==USR.id){P=defP()}
-  AC={email:USR.email,role:(p&&p.role)||"Spieler"};
+  AC={email:USR.email,role:(p&&p.role)||"Spieler"};ROF=!!(p&&p.rolle_offen===true);
   HAS_EXTRA=!!p&&("extra" in p);
   if(p){if(p.name)P.name=p.name;if(CAT.includes(p.playing_position))P.cat=p.playing_position;if(p.age)P.age=p.age;if(LG.includes(p.wish_league))P.wish=p.wish_league;if(p.radius_km)P.rad=p.radius_km;P.ready=p.ready!==false;if(AC.role==="Trainer")P.cat="Trainer";if(p.extra&&typeof p.extra==="object")applyExtra(p.extra)}
   LS_UID=USR.id;save();glutZug();$("au").hidden=true;try{localStorage.setItem("bbseen","1")}catch(e){}}
@@ -2058,9 +2060,20 @@ function openDeep(){if(!DEEP||(!LOG&&!GUEST)||agbOpen())return;const id=DEEP;DEE
 
 /* ===== AGB: bestehende Konten bestätigen einmal ===== */
 const AGBV="2026-12-ab18";
+/* Neu mit Google: einmal Rolle und Name wählen. Danach ist die Rolle fest, das prüft auch die Datenbank. */
+let ROF=false;
+const ROL=[["Spieler","Ich suche einen Verein"],["Verein","Wir suchen Spieler oder Trainer"],["Trainer","Ich suche ein Team oder Spieler"]];
+function rolSeite(d){const m=USR.user_metadata||{},vn=String(m.given_name||m.full_name||m.name||"").trim().split(/\s+/)[0]||"";
+ d.innerHTML=`<div class="in"><div class="lg"><img src="${LOGO}" alt=""><h1>Fast drin!</h1><p>Sag uns noch kurz, wer du bist.</p></div><div class="box"><div class="rol" role="group" aria-label="Wer bist du?">${ROL.map(x=>`<button type="button" data-a="grol" data-v="${x[0]}" aria-pressed="false"><b>${x[0]}</b><small>${x[1]}</small></button>`).join("")}</div><label for="gn" id="gnl">Dein Name</label><input id="gn" autocomplete="off" maxlength="40" value="${esc(vn.slice(0,40))}" data-vn="${esc(vn.slice(0,40))}"><p class="hint" id="gnh">Dein Vorname reicht. So sehen dich die Vereine.</p><label class="ck"><input type="checkbox" id="agb-c"><span>Ich bin mindestens 18 Jahre alt und akzeptiere die <a class="lk" role="button" data-a="lg" data-v="agb">AGB</a>.</span></label><p class="hint">Wie wir mit deinen Daten umgehen, steht im <a class="lk" role="button" data-a="lg" data-v="ds">Datenschutz</a>.</p><p class="er" id="agb-e" role="alert"></p><button class="btn pr w" data-a="grok">Los geht’s</button><button class="btn w" data-a="out">Abmelden</button><p class="hint" style="margin-top:16px">Die Rolle kannst du später nicht mehr ändern. Doch nicht dabei? <a class="lk" role="button" data-a="delacc">Konto löschen</a></p></div></div>`}
+async function rolOk(t){const e=$("agb-e"),g=document.querySelector('#agbw [data-a=grol][aria-pressed=true]'),r=g&&g.dataset.v,n=$("gn").value.trim();e.textContent="";
+ if(!r){e.textContent="Wähle oben aus, wer du bist.";return}if(!n){e.textContent=r==="Verein"?"Bitte gib den Namen des Vereins ein.":"Bitte gib deinen Namen ein.";return}if(!$("agb-c").checked){e.textContent="Bitte bestätige dein Alter (mind. 18) und akzeptiere die AGB.";return}
+ t.disabled=true;try{const q=await sb.rpc("rolle_waehlen",{r,n:n.slice(0,60)});if(q.error||!q.data)throw q.error||0;AC.role=q.data;P.name=n.slice(0,60);if(q.data==="Trainer")P.cat="Trainer";
+  const a=await sb.auth.updateUser({data:{agb:AGBV}});if(a.error)throw a.error;USR=a.data&&a.data.user||USR;USR.user_metadata={...USR.user_metadata,agb:AGBV};ROF=false;save();await loadData();renderAll();go(0);agbCheck();glutZug();openDeep();wkCheck()}
+ catch(x){e.textContent="Das hat nicht geklappt. Bitte versuche es erneut."}finally{t.disabled=false}}
+Object.assign(A,{grok:(v,t)=>rolOk(t),grol:(v,t)=>{const i=$("gn"),ver=v==="Verein";[...t.parentNode.children].forEach(b=>b.setAttribute("aria-pressed",b===t));$("gnl").textContent=ver?"Vereinsname":"Dein Name";$("gnh").textContent=ver?"So heißt ihr für Spieler und Trainer.":"Dein Vorname reicht. So sehen dich die Vereine.";if(ver&&i.value===i.dataset.vn)i.value="";else if(!ver&&!i.value)i.value=i.dataset.vn;$("agb-e").textContent=""}});
 const agbOpen=()=>!!document.getElementById("agbw");
-function agbCheck(){const ok=!LOG||!USR||(USR.user_metadata&&USR.user_metadata.agb===AGBV),w=$("agbw");if(ok){if(w)w.remove();return}
- if(w)return;const d=document.createElement("div");d.id="agbw";d.className="auth";d.style.zIndex=82;
+function agbCheck(){const ok=!LOG||!USR||(!ROF&&USR.user_metadata&&USR.user_metadata.agb===AGBV),w=$("agbw");if(ok){if(w)w.remove();return}
+ if(w)return;const d=document.createElement("div");d.id="agbw";d.className="auth";d.style.zIndex=82;if(ROF){rolSeite(d);document.body.appendChild(d);return}
  d.innerHTML=`<div class="in"><div class="lg"><img src="${LOGO}" alt=""><h1>Kurz bestätigen</h1><p>Die Bolzplatzbörse ist jetzt ab 18, und wir haben die AGB angepasst. Bitte bestätige das einmal, dann geht es weiter.</p></div><div class="box"><label class="ck"><input type="checkbox" id="agb-c"><span>Ich bin mindestens 18 Jahre alt und akzeptiere die <a class="lk" role="button" data-a="lg" data-v="agb">AGB</a>.</span></label><p class="hint">Wie wir mit deinen Daten umgehen, steht im <a class="lk" role="button" data-a="lg" data-v="ds">Datenschutz</a>.</p><p class="er" id="agb-e" role="alert"></p><button class="btn pr w" data-a="agbok">Weiter</button><button class="btn w" data-a="out">Abmelden</button><p class="hint" style="margin-top:16px">Du bist noch nicht 18? Dann kannst du die App leider nicht mehr nutzen. <a class="lk" role="button" data-a="delacc">Konto löschen</a></p></div></div>`;
  document.body.appendChild(d)}
 async function agbOk(t){const e=$("agb-e");e.textContent="";if(!$("agb-c").checked){e.textContent="Bitte setze den Haken.";return}t.disabled=true;
@@ -2990,7 +3003,7 @@ tmZeig();
 
 
 /* ===== Neue Version selbst erkennen: beim Öffnen und beim Zurückkommen in die App ===== */
-const VERS="4bf71297a5c0";let VZ=0;
+const VERS="99038b6aa1be";let VZ=0;
 const vFrei=()=>$("shw").hidden&&$("th").hidden&&!document.getElementById("agbw")&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")&&![...document.querySelectorAll("#au input,#adz input,#adz textarea")].some(i=>i.type!=="hidden"&&i.type!=="checkbox"&&i.value&&i.offsetParent);
 async function vCheck(){if(location.protocol!=="https:"||document.hidden||Date.now()-VZ<6e4)return;VZ=Date.now();
  try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===VERS)return;
